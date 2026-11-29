@@ -1,0 +1,1094 @@
+# Bearbejdning - tidyverse dag 1 {#data}
+
+```{r, echo=FALSE,fig.width = 1,fig.height=1,comment=FALSE,warning=FALSE,out.width="15%"}
+# Bigger fig.width
+library(png)
+library(knitr)
+include_graphics("plots/hex-tidyverse.png")
+iris <- datasets::iris
+```
+
+"Du kan have data uden information, men du kan ikke have information uden data." -- Daniel Keys Moran
+
+## Idéen med tidyverse
+
+**Tidyverse** er en samling af pakker i R, som man bruger til at bearbejde datasæt. Formålet er ikke nødvendigvis at erstatte funktionaliteten i base-pakken, men at bygge videre på den. Vi kommer til at se i detaljer, at **tidyverse** faktisk deler mange af de samme principper som **ggplot2** – men i stedet for at bruge `+` til at opbygge komponenter i et plot, bruger man `%>%` (udtales 'pipe') til at kæde forskellige funktioner sammen.
+
+![Most common tidyverse packages](plots/tidyverse2_packages.png){width=45%}
+
+__Læringsmål og tjekliste__
+
+:::goals
+I skal være i stand til at:
+
+* Beskrive overordnet, hvad R-pakken `tidyverse` kan bruges til.
+* Beskrive en **tibble** og genkende, hvornår et datasæt betragtes som "tidy".
+* Bruge nogle centrale `tidyverse`-funktioner til at bearbejde data (`filter()`, `select()`, `mutate()`, `rename()`, `arrange()`, `recode()`).
+* Bruge `%>%`-pipen til at kæde `tidyverse`-funktioner sammen og overføre data til et plot.
+:::
+
+
+:::checklist
+Tjekliste til Kapitel 6: bearbejdning med tidyverse (dag 1)
+
+* Læs "Principper for 'tidy' data" og "Lidt om tibbles"
+* Se videoerne
+* Kig igennem kursusnotaterne
+* Lav "Quiz tidyverse dag 1"
+* Gå igennem problemstillingerne
+:::
+
+## Videoressourcer
+
+<!-- * Video 1 - introduktion til uge, hvad er den `tidyverse`-pakke? Hvad er en tibble? -->
+
+<!-- Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/547107062 -->
+<!-- ```{r,echo=FALSE} -->
+<!-- library("vembedr") -->
+
+<!-- embed_url("https://vimeo.com/547107062") -->
+<!-- ``` -->
+
+* __Start med at læse "Principper for 'tidy' data" og "Lidt om tibbles" nedenfor, og se derefter følgende videoer.__
+
+* Video 1: Ryd op i datasættet `titanic` med `select()` og `drop_na()`
+
+```{r,echo=FALSE}
+library("vembedr")
+
+#Link her hvis det ikke virker nedenunder: #https://player.vimeo.com/video/706266697
+
+#embed_url("https://vimeo.com/546910795") #2021
+embed_url("https://vimeo.com/706266697") #2022
+```
+
+<!-- * Video 3 - introduktion til `%>%`  -->
+
+
+<!-- Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/546910781 -->
+<!-- ```{r,echo=FALSE} -->
+<!-- library("vembedr") -->
+
+<!-- embed_url("https://vimeo.com/546910781") -->
+<!-- ``` -->
+
+* Video 2: `tidyverse`-funktioner: `select()` og `filter()`
+
+```{r,echo=FALSE}
+library("vembedr")
+
+#Link her hvis det ikke virker nedenunder: #https://player.vimeo.com/video/705136725
+
+#embed_url("https://vimeo.com/546910758") #2021
+embed_url("https://vimeo.com/705136725") #2022
+```
+
+
+* Video 3: Flere `tidyverse`-funktioner:
+  + Oprette en ny kolonne med `mutate()`
+  + Ændre variabelnavne med `rename()`
+  + Ændre på værdierne med `recode()` 
+  + Ændre rækkefølgen af observationerne med `arrange()`
+  + Bruge `tidyverse`-kommandoer som input i `ggplot2`
+
+
+```{r,echo=FALSE}
+library("vembedr")
+
+#Link her hvis det ikke virker nedenunder: #https://player.vimeo.com/video/706266885
+
+#embed_url("https://vimeo.com/546910712") #2021
+embed_url("https://vimeo.com/706266885") #2022
+```
+
+## Oversigt over pakker
+
+Lad os starte med at indlæse pakken **tidyverse**. Vær opmærksom på, at hvis du ikke allerede har pakken på din computer, kan det tage lidt tid at installere den, fordi **tidyverse** er afhængig af mange andre pakker, som også skal installeres eller opdateres. __Hvis du allerede har pakken installeret, men oplever problemer, skal du tjekke, om du har den seneste version af pakkerne og R på dit system.__
+
+```{r,warning=F}
+#install.packages("tidyverse)
+library(tidyverse)
+```
+
+Du kan se, at `tidyverse` ikke kun er én, men otte pakker, som blev indlæst i R. Det er muligt at indlæse hver pakke individuelt ved at bruge f.eks. `library(dplyr)`, men det er meget bekvemt at indlæse dem alle på én gang ved at bruge `library(tidyverse)`. Her er en kort beskrivelse af hver pakke:
+
+Pakke | Kort beskrivelse
+--- | ---
+`readr` | Indlæsning af data
+`ggplot2` | Plotning af data
+`tibble` | Oprettelse af "tibbles" – ***tidyverse***'s svar på datarammer (`data.frame`).
+`tidyr` | Transformation af data til forskellige formater (f.eks. fra 'long'- til 'wide'-format eller omvendt)
+`purrr` | Funktionel programmering ("functional programming")
+`dplyr` | Bearbejdning af tibbles – valg af delmængder, oprettelse af nye variabler, beregning af oversigtsstatistikker osv.
+`stringr` | Bearbejdning af tekststrenge (ikke en del af kurset)
+`forcats` | Håndtering af faktorvariabler (også kaldet kategoriske variabler)
+
+## Principper for 'tidy' data
+
+Idéen bag __tidyverse__ er, at hvis alle datasæt følger præcis den samme struktur, så er det enkelt at bearbejde dem på præcis den samme strukturerede måde med de samme funktioner. Et datasæt med denne struktur kaldes "tidy data". For at betragte et datasæt som "tidy" skal det opfylde tre kriterier:
+
+* Hver variabel i datasættet har sin egen kolonne
+* Hver observation i datasættet har sin egen række
+* Hver værdi i datasættet har sin egen celle
+
+Et godt eksempel på et datasæt i **tidy format** er `iris`-datasættet:
+
+```{r}
+data(iris)
+head(iris)
+```
+
+I datasættet har hver variabel (`Sepal.Length`, `Sepal.Width`, `Petal.Length`, `Petal.Width` og `Species`) sin egen kolonne, og hver observation (f.eks. observation 1, 2, 3 osv.) har sin egen række. Derudover har hver celle sin egen værdi, hvilket gør datasættet meget overskueligt og let at forstå bare ved at se på det.
+
+![Principper for tidy data](plots/tidy-1.png){width=100%}
+
+Det forholder sig sådan, at de fleste datasæt i dette kursus hører til kategorien "tidy data", især i disse notater, hvor vi bruger en del af de indbyggede datasæt. Nogle gange er det dog nødvendigt at transformere et datasæt til "tidy data". R-pakkerne **dplyr** og **tidyr** er velegnede til at hjælpe med at transformere et datasæt til "tidy data". Derefter kan man analysere datasættet på den sædvanlige måde. Bemærk dog, at bare fordi et datasæt er "tidy", betyder det ikke nødvendigvis, at det er klar til analysen. Der kan stadig være behov for yderligere bearbejdning med pakkerne **dplyr** og **tidyr** – f.eks. for at fjerne `NA`-værdier.
+
+## Lidt om `tibbles`
+
+En `tibble` er ***tidyverse***'s objekttype til at gemme informationer i tabelform og ligner `data.frame`-objektet fra base-R. Forskellene mellem disse er ikke altid synlige i praksis, men der er nogle forbedrede funktioner i en `tibble`. For eksempel bruger en `tibble` ikke `row.names`, og når man udskriver en `tibble` i R Markdown, får man lidt ekstra oplysninger såsom dimensioner og datatyper. Det er vigtigt at bemærke, at de fleste `tidyverse`-funktioner fungerer lige så godt, uanset om man bruger en `tibble` eller en `data.frame`. Fremover anvender vi i vores tekster ordet "dataframe" for både base-R `data.frame`- og `tibble`-objekter.
+
+Man kan oprette sin egen `tibble` på samme måde som en `data.frame`.
+
+```{r}
+tibble(x = 1:3, y = c("a", "b", "c"))
+```
+
+Man kan også oprette en `tribble`, som er det samme som en `tibble`, men har en lidt anderledes måde at indtaste data på. For eksempel svarer følgende til den tidligere `tibble`:
+
+```{r}
+tribble(~x, ~y,
+       1, "a",
+       2, "b",
+       3, "c")
+```
+
+Man kan omdanne en `data.frame` til en `tibble` ved at bruge funktionen `as_tibble()`, som vist nedenfor:
+
+```{r}
+as_tibble(iris)
+```
+
+## Transition fra base-R til tidyverse
+
+Vi introducerer **tidyverse** med et meget berømt datasæt kaldet **Titanic**. Det er ikke biologiske data, men det er stadig ret interessant og spændende at arbejde med.
+
+**Titanic**-datasættet er blevet brugt som en del af en åben konkurrence på Kaggle, hvor mindst 31.000 personer hidtil har arbejdet på at lave den bedste model til at forudsige, hvem der overlevede katastrofen. Du kan læse mere om baggrunden for datasættet og konkurrencen på dette link: https://www.kaggle.com/c/titanic.
+
+### Om **Titanic**-datasættet
+
+Man kan downloade datasættet, der hedder `titanic_train`, direkte fra Kaggle. Men der er faktisk en R-pakke kaldet `titanic`, som gør det mere bekvemt og tilgængeligt:
+
+```{r}
+#install.packages("titanic") #hvis ikke allerede installerede
+library(titanic)
+```
+
+Her er beskrivelsen af pakken:
+
+_**titanic** is an R package containing data sets providing information on the fate of passengers on the fatal maiden voyage of the ocean liner "Titanic", summarized according to economic status (class), sex, age and survival. These data sets are often used as an introduction to machine learning on Kaggle._
+
+Vi vil gerne bruge `titanic_train`-datasættet, fordi det er det datasæt, der bliver brugt på Kaggle til at træne maskinlæringsmodeller (som derefter bliver testet på `titanic_test`-datasættet for at evaluere, hvor god modellen er). For at gøre analyserne nemmere omdøber vi `titanic_train` til `titanic` og bruger funktionen `glimpse()` fra `dplyr`-pakken til at se på datasættet.
+
+```{r}
+titanic <- as_tibble(titanic_train)
+glimpse(titanic)
+```
+
+Vi har også kopieret forklaringer på alle variablerne her:
+
+* PassengerId: unique index for each passenger
+* Survived: Whether or not the passenger survived. 0 = No, 1 = Yes.
+* Pclass: Ticket class: 1 = 1st Class, 2 = 2nd Class, 3 = 3rd Class.
+* Name: A character string containing the name of each passenger.
+* Sex: Character strings for passenger sex ("male"/ "female").
+* Age: Age in years.
+* SibSp: The number of siblings/spouses aboard the titanic with the passenger
+* Parch: The number of parents/children aboard the titanic with the passenger
+* Ticket: Another character string containing the ticket ID of the passenger.
+* Fare: The price paid for tickets in pounds Sterling (Keep in mind that unskilled workers made around 1 pound a week - these were expensive tickets!)
+* Cabin: The cabin number of the passengers (character).
+* Embarked: Where passengers boarded the titanic. (C = Cherbourg, Q = Queenstown, S = Southampton).
+
+### Titanic: Rengøring
+
+Før vi kan fortsætte med analysen, er der noget oprydning, der skal foretages i datasættet. Vi kan se ud fra `glimpse(titanic)`-kommandoen, at der er 891 observationer. De fleste passagerer (687) har faktisk ingen oplysninger i variablen `Cabin`:
+
+```{r}
+sum(titanic$Cabin == "") # ingen information i variablen 'Cabin'
+```
+
+Andre passagerer har mere end én kahyt ("cabin"). Det ser ikke særlig **tidy** ud, og det er heller ikke særlig relevant for analysen, så vi vælger at fjerne hele kolonnen med funktionen `select()`:
+
+```{r}
+titanic_no_cabin <- select(titanic, -Cabin) 
+```
+
+`select()` er en af de grundlæggende funktioner i **tidyverse**. Her angiver vi, hvilke kolonner vi ønsker at beholde eller fjerne fra datasættet. I dette tilfælde har vi specificeret `-Cabin`, hvilket betyder, at vi ønsker at fjerne variablen `Cabin`, mens vi beholder resten af kolonnerne. Prøv selv at køre `select(titanic, Cabin)` i stedet – kun variablen `Cabin` er tilbage, mens resten af variablerne er fjernet.
+
+```{r}
+glimpse(titanic_no_cabin)
+```
+
+Det næste skridt er at undersøge, om der er manglende værdier i datasættet – "not available" eller kort `NA`. Som det fremgår af følgende kode, har de fleste variabler ingen `NA`-værdier, mens variablen `Age` har 177.
+
+```{r}
+colSums(is.na(titanic_no_cabin))
+```
+
+Her vælger vi at fjerne alle passagerer med manglende aldersoplysninger (`NA`) i stedet for at estimere eller imputere deres alder. Til dette formål bruger vi funktionen `drop_na()`, som fjerner alle observationer/rækker, der indeholder `NA` i mindst én variabel.
+
+```{r,tidy=FALSE}
+titanic_clean <- drop_na(titanic_no_cabin)
+colSums(is.na(titanic_clean))
+```
+
+Nu kan vi tjekke, hvor mange observationer og variabler der er tilbage.
+
+```{r}
+glimpse(titanic_clean)
+```
+
+Vi har beholdt 714 observationer og 11 variabler, og datasættet opfylder kravene for at være **tidy**.
+
+### Pipe
+
+Man kan faktisk opnå det samme som i ovenstående eksempel ved at bruge pipen `%>%`:
+
+```{r,tidy=FALSE}
+titanic_clean <- titanic %>% # vi tager titanic-datasættet
+    select(-Cabin) %>% # udvælger de ønskede kolonner
+    drop_na() # fjerner alle observationer med manglende værdier
+```
+
+Man bruger pipen `%>%` til at kombinere forskellige `tidyverse`-funktioner i samme kommando. Linjen slutter med `%>%`, som fortæller, at vi skal bruge resultatet fra den foregående linje som input i den næste linje. Logikken er således, at vi starter med en dataframe, udfører én handling ad gangen og slutter med en ny dataframe (som vi kan gemme med `<-`).
+
+Bemærk, at denne proces ligner den, man bruger i **ggplot2**, men forskellen er, at man bruger `%>%` i stedet for `+`. Bemærk også, at vi skriver koden over flere linjer ligesom i **ggplot2**. Det er ikke et krav, men det gør det nemmere at læse og forstå koden.
+
+For at illustrere logikken kan man se, at følgende to linjer svarer til hinanden:
+
+```{r,tidy=FALSE,eval=FALSE}
+#tag x og anvend en funktion f
+f(x)    #traditionelt tilgang
+x %>% f #tidyverse tilgang
+```
+
+I begge tilfælde starter vi med `x` og anvender derefter funktionen `f` på `x`. En stor fordel ved **tidyverse**-tilgangen er, at 1) man undgår at bruge mange parenteser, når man har flere funktioner, og at 2) funktionernes rækkefølge læses fra venstre til højre i stedet for omvendt, som i følgende eksempel:
+
+```{r,tidy=FALSE,eval=FALSE}
+#tag x, anvend f, så g og til sidst h
+h(g(f(x)))          #traditionelt tilgang
+x %>% f %>% g %>% h #tidyverse tilgang
+```
+
+På samme måde som i vores oprydning af `titanic` kan man både indlejre funktionen `select()` i `drop_na()` eller bruge `tidyverse`-tilgangen – begge eksempler giver samme resultat: Først fjerner vi kolonnen `Cabin` ved hjælp af `select()`, og derefter fjerner vi alle rækker, som har mindst én `NA`, ved hjælp af `drop_na()`.
+
+```{r,eval=FALSE,tidy=FALSE}
+titanic_clean <- drop_na(select(titanic,-Cabin))
+
+titanic_clean <- titanic %>% 
+    select(-Cabin) %>%
+    drop_na() 
+```
+
+## Bearbejdning af data: `dplyr`
+
+Pakken `dplyr` er nok den mest anvendte pakke til at bearbejde dataframes. Vi gennemgår nogle af de mest almindelige muligheder med pakken, og der findes også et "cheatsheet", som du kan downloade som reference: https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf. Vi starter med følgende funktioner og dækker flere gennem de forskellige øvelser og øvrige emner:
+
+dplyr verbs | beskrivelse
+--- | ---
+`select()` | udvælge kolonner (_variabler_) 
+`filter()` | udvælge rækker (_observationer_)
+`arrange()` | sortere rækker
+`mutate()` | tilføje nye eller ændre eksisterende kolonner
+`rename()` | ændre variablers navne
+`recode()` | ændre selve værdierne i en variabel
+`group_by()` | opdele datasættet efter en variabel
+`summarise()` | sammenfatte (aggregere) rækker, bruges ofte sammen med `group_by()` 
+
+Bemærk, at alle disse funktioner tager udgangspunkt i en dataframe, og man får altid en ny dataframe som output. Ved at kunne bruge disse funktioner og kombinere dem (ved hjælp af `%>%`) kan man nemt bearbejde næsten alle dataframes.
+
+### dplyr verbs: `select()`
+
+Som vi lige har set ovenfor, udvælger man med `select()` bestemte __variabler__ i en dataframe. Vi kan vælge at beholde, fjerne eller ændre rækkefølgen af variablerne. Som et eksempel kan vi nøjes med at beholde variablerne `Name` og `Age` i `titanic_clean`-dataframen ved at bruge følgende kode:
+
+```{r}
+titanic_clean %>% 
+  select(Name, Age) %>%
+  glimpse()
+```
+
+Hvis vi ønsker at fjerne en variabel fra en dataframe, kan vi bruge et minustegn. I nedenstående eksempel fjerner vi `Name` og `Age` fra `titanic_clean`-dataframen:
+
+```{r}
+titanic_clean %>% 
+  select(-Name, -Age) %>%
+  glimpse()
+```
+
+#### Hjælpefunktioner til `select()`
+
+Hjælpefunktioner til funktionen `select()` kan være nyttige, hvis man vil udvælge bestemte variabler efter visse kriterier. Nedenfor har jeg samlet nogle (men ikke alle!) hjælpefunktioner og inddrager eksempler med dem i problemstillingerne.
+
+select-hjælpefunktion | beskrivelse
+--- | ---
+`starts_with()` | starter med et særligt præfiks
+`ends_with()` | slutter med et særligt suffiks
+`contains()` | indeholder en defineret tekststreng
+`matches()` | matcher et regulært udtryk
+`num_range()` | et numerisk interval såsom x01, x02, x03
+`one_of()` | variabler i en karaktervektor
+`everything()` | alle variabler
+`where()` | tager en funktion og returnerer alle variabler, hvor funktionen returnerer `TRUE`
+
+For eksempel:
+
+```{r}
+titanic_clean %>% select(starts_with("P"))
+```
+
+Specielt brugbar til statistiske metoder, der kun kræver numeriske variabler, er `where()`, når den kombineres med `is.numeric`. For eksempel udvælger man i følgende kode kun numeriske variabler fra datasættet `titanic_clean`:
+
+```{r}
+titanic_clean %>% select(where(is.numeric))
+```
+
+### dplyr verbs: `filter()`
+
+Med funktionen `select()` udvælger man bestemte **variabler** gemt i kolonner. Til gengæld anvender man funktionen `filter()` til at udvælge bestemte **observationer** fordelt på rækker i en dataframe. I nedenstående eksempel beholder vi kun de rækker, hvor variablen `Age` er 50. Bemærk, at vi bevarer alle andre variabler i dataframen.
+
+```{r}
+titanic_clean %>% 
+  filter(Age == 50) %>%
+  glimpse()
+```
+
+Man kan også vælge et interval for en variabel – for eksempel hvis man vil udvælge alle, der er i halvtredserne:
+
+```{r}
+titanic_clean %>% 
+  filter(Age >= 50 & Age < 60) %>%
+  head()
+```
+
+Man kan også kombinere betingelser fra forskellige kolonner; for eksempel udvælger vi i nedenstående eksempel alle personer, som er kvinder, **og** som rejste på første klasse:
+
+```{r}
+titanic_clean %>% 
+    filter(Sex == 'female' & Pclass == 1) %>%
+    head()
+```
+
+Vi kan også kombinere flere betingelser med forskellige operatorer. For eksempel udvælger vi i nedenstående eksempel personer, som er kvinder, **og** som rejste på **enten** første eller anden klasse, **og** som er **i** trediverne. Husk at sætte runde parenteser omkring de to `Pclass`-betingelser – prøv selv at fjerne dem og se, hvad der sker.
+
+```{r}
+titanic_clean %>% 
+    filter(Sex == 'female' & (Pclass == 1 | Pclass == 2) & Age %in% c(30:39)) %>%
+    glimpse()
+```
+
+
+### Sammenligningsoperatorer
+
+Her er en tabel over sammenligningsoperatorer, som kan bruges i både `filter()` og base-R (da konceptet er det samme, blot er syntaksen anderledes).
+
+Sammenligningsoperator | Beskrivelse
+--- | ---
+`<` | mindre end
+`>` | større end
+`<=` | mindre end eller lig med
+`>=` | større end eller lig med
+`==` | lig med
+`!=` | forskellig fra
+`&` | og
+`%in%` | indeholdt i
+`|` | eller
+
+### Kombinere `filter()` og `select()`
+
+Man kan også kombinere `filter()` og `select()` i samme kommando, som i følgende eksempel:
+
+```{r}
+titanic_clean %>% 
+    filter(Sex == 'female' & (Pclass == 1 | Pclass == 2) & Age %in% c(30:39)) %>%
+    select(Name, Fare)  %>% 
+    glimpse()
+```
+
+Bemærk, at man skal være opmærksom på rækkefølgen af de anvendte funktioner. Hvis man bytter rundt på `filter()` og `select()` i ovenstående eksempel, vil der opstå en fejl. Prøv selv at køre følgende kode:
+
+```{r,eval=FALSE,tidy=FALSE,warning=FALSE}
+##virker ikke!!!!!#####
+titanic_clean %>% 
+    select(Name, Fare)  %>% 
+    filter(Sex == 'female' & (Pclass == 1 | Pclass == 2) & Age %in% c(30:39)) %>%
+    glimpse()
+```
+
+Grunden til det er følgende: Hvis man først vælger kun at beholde variablerne `Name` og `Fare`, så er de øvrige variabler ikke længere tilgængelige i den resulterende dataframe, som sendes videre til funktionen `filter()`. Derfor kan man ikke filtrere på variablerne `Pclass`, `Sex` og `Age`.
+
+### dplyr verbs: `mutate()`
+
+Man kan bruge funktionen `mutate()` til at tilføje en ny variabel til en dataframe. I nedenstående eksempel opretter jeg en ny variabel med navnet `Adult`, der angiver, om personen betragtes som voksen (hvis vedkommende er mindst 18 år gammel).
+
+```{r}
+titanic_with_Adult <- titanic_clean %>% 
+    mutate(Adult = Age>=18)
+
+titanic_with_Adult %>% select(Adult) %>% glimpse()
+```
+
+Så kan man se, at der var `r sum(titanic_with_Adult$Adult)` voksne og `r sum(!titanic_with_Adult$Adult)` børn blandt passagererne på skibet.
+
+Bemærk, at vi gemmer resultatet som en ny dataframe, der hedder `titanic_with_Adult`, og derefter bruger vi `glimpse()` på det nye objekt `titanic_with_Adult` for at se, hvordan den nye dataframe ser ud. I de forudgående eksempler gemte vi ikke resultatet – vi brugte kun `glimpse()` til at vise resultatet på skærmen. Hvis du gerne vil arbejde videre med din resulterende dataframe, skal du huske at gemme den (ved hjælp af `<-`-operatoren).
+
+__Funktionen `ifelse()` inden i `mutate()`__
+
+Vi kan oprette variablen `Adult` på en mere informativ måde end blot med `TRUE` eller `FALSE`. Vi bruger funktionen `ifelse()` til at få teksten `"adult"`, hvis `Age>=18` er sandt, og ellers får vi teksten `"child"`:
+
+```{r,eval=F,echo=T}
+ifelse(Age>=18,"adult","child")
+```
+
+Funktionen `ifelse()` bruges inden i `mutate()`-funktionen, fordi vi er i gang med at oprette en ny variabel – `Adult`. Funktionen `ifelse()` giver os mulighed for at definere, hvilke værdier den nye variabel skal indeholde.
+
+<!-- mere informativ Adult kolonne -->
+```{r}
+titanic_clean %>% 
+    mutate(Adult = ifelse(Age>=18,"adult","child")) %>%
+    select(Age,Adult) %>%
+    glimpse()
+```
+
+Så er variablen lidt mere sigende end før.
+
+___Opret nye variabler baseret på andre variabler___
+
+Man kan også oprette nye kolonner baseret på kombinationer af de eksisterende kolonner. For eksempel vil vi gerne have en ny kolonne, der viser summen af variablerne `Fare` og `Age`, én der viser gennemsnittet af de to variabler, og én der hedder `Fare_per_year`. Det vises i følgende eksempel:
+
+```{r}
+titanic_clean %>% 
+  mutate("Fare_Age_sum" = Fare + Age,
+         "Fare_Age_mean" = Fare_Age_sum / 2,
+         "Fare_per_year" = Fare / Age) %>%
+  select(Age, Fare, Fare_Age_sum, Fare_Age_mean, Fare_per_year) %>%
+  glimpse()
+```
+
+Det er klart, at fortolkningen af `Fare_Age_mean` måske ikke er særlig meningsfuld, men der findes mange situationer, hvor man gerne vil kombinere kolonner til relevante beregninger.
+
+### `rename()`
+
+Man kan bruge `rename()` til at ændre navnet på en eller flere variabler i datasættet. F.eks. bruger vi `rename()` til at give en variabel navnet `Years` i stedet for `Age` (bemærk, at variablen `Age` derefter ikke findes længere under det gamle navn).
+
+```{r}
+titanic_clean %>%
+  rename(Years = Age) %>%
+  glimpse()
+```
+
+Man kan også ændre navnene på flere kolonner på én gang. I følgende kode oversætter vi f.eks. variabelnavne fra engelsk til dansk:
+
+<!-- Ændre navne på flere kolonner på én gang -->
+```{r}
+titanic_clean_dansk <- titanic_clean %>%
+  rename(Overlevede = Survived,
+         Navn = Name,
+         Klasse = Pclass)
+```
+
+Den nye dataframe kaldes `titanic_clean_dansk`, så vores danske version bliver gemt.
+
+Hjælpefunktionen `tolower()` ændrer alle bogstaver i variablernes navne til små bogstaver. Vi tager udgangspunkt i den danske version og anvender `rename_with()` i kombination med `tolower`:
+
+<!-- Ændre navne til små bogstaver -->
+```{r}
+titanic_clean_dansk %>%
+  rename_with(tolower) %>% # alle variablernes navne er kun små bogstaver
+  glimpse()
+```
+
+Prøv også at erstatte `tolower` med `toupper`.
+
+### dplyr verbs: `recode()`
+
+Med `recode()` kan man ændre værdierne i en bestemt variabel. F.eks. kan man ændre `"male"`/`"female"` til `0`/`1`:
+
+```{r} 
+ titanic_clean %>%
+   mutate(Sex = recode(Sex,  "male" = 0, "female" = 1)) %>%
+   select(PassengerId,Name,Sex) %>% glimpse()
+```
+
+Bemærk, at funktionen `recode()` er blevet brugt inden i funktionen `mutate()`. Vi oprettede en variabel med samme navn, men med opdaterede værdier.
+
+Hvis man ønsker at ændre `0`/`1`-værdier tilbage til `"male"`/`"female"`, sætter man ``1`` og ``0`` i backticks (`` ` ``) for at angive, at der er tale om numeriske værdier, som skal omdannes til tekstværdier som f.eks. `"male"`/`"female"`:
+
+```{r} 
+#recodes variable Sex and then recodes it back to original form again
+ titanic_clean %>%
+   mutate(Sex = recode(Sex,  male = 1, female = 0)) %>%
+   mutate(Sex = recode(Sex,  `1` = "male", `0` = "female")) %>% #note use of `` in the numbers 
+   select(PassengerId,Name,Sex) %>% glimpse()
+```
+
+Bemærk brugen af backticks (`` `` ``) omkring tallene.
+
+### dplyr verbs: `arrange()`
+
+Man anvender `arrange()` til at sortere rækkefølgen af observationerne. I nedenstående eksempel tager vi vores dataframe `titanic_clean` og sorterer observationerne efter variablen `Fare`. Det betyder, at personer, der har betalt mindst, står øverst i den resulterende dataframe, mens personer, der har betalt mest, står nederst.
+
+```{r}
+# Arrange by increasing Fare
+titanic_clean %>%
+  arrange(Fare) %>%
+  glimpse()
+```
+
+Hvis man gerne vil have det omvendt – så personer, der har betalt mest, står øverst i dataframen – kan man bruge `desc()` omkring `Fare`:
+
+```{r}
+# Arrange by decreasing Fare
+titanic_clean %>%
+  arrange(desc(Fare)) %>%
+  glimpse()
+```
+
+## Visualisering: bruge som input i ggplot2
+
+Når man har udført databearbejdning med `tidyverse`-kommandoer, kan man sende den resulterende dataframe direkte videre som input til funktionen `ggplot()`. Man bruger `%>%`-operatoren til at forbinde `dplyr`-kommandoerne med `ggplot()`-funktionen, og i dette tilfælde behøver man ikke at angive navnet på dataframen inde i `ggplot()` – `data`-parameteren udelades. I nedenstående eksempel tager vi udgangspunkt i `titanic_clean` og laver et søjlediagram, som viser antallet af passagerer, der rejste på hver af de tre klasser.
+
+<!-- Tag titanic_clean og lave et barplot -->
+```{r,fig.width=3,fig.height=4}
+titanic_clean %>% 
+  ggplot(aes(x=Pclass,fill=as.factor(Pclass))) + 
+  geom_bar(stat="count") +
+  theme_minimal()
+```
+
+Vi gør det lidt mere avanceret i følgende eksempel, hvor vi tager udgangspunkt i `titanic_clean`, opretter en ny kolonne kaldet `Adult` ved at bruge `mutate()`, og derefter sender den resulterende dataframe videre til `ggplot()`-funktionen for at lave et plot, der tæller antallet af voksne og børn:
+
+<!-- Lave Adult kolon og lave et barplot -->
+```{r,fig.width=3,fig.height=4}
+titanic_clean %>% 
+   mutate(Adult = ifelse(Age>=18,"Adult","Child")) %>% 
+   ggplot(aes(x=Adult,fill=Adult)) + 
+   geom_bar(stat="count") + 
+   theme_minimal()
+```
+
+Så kan man se, at der var omkring 600 voksne og lidt over 100 børn om bord på skibet.
+
+
+## Ekstra funktioner, som er nyttige at kende
+
+### Pull
+
+I `tidyverse` arbejder vi primært med dataframes. Tilgangen er, at man tager udgangspunkt i en dataframe, får en ny dataframe som resultat og arbejder videre med den. Nogle gange kan det dog være nødvendigt at udtrække en enkelt variabel som en vektor fra en dataframe, f.eks. hvis man vil bruge den i en bestemt statistisk test.
+
+Her er et eksempel, hvor man udtrækker variablen `Age` for `"male"` og `"female"` (variablen `Sex`) og bruger de resulterende vektorer i en t-test:
+
+```{r}
+ages_male <- titanic_clean %>% filter(Sex=="male") %>% pull(Age)
+ages_female <- titanic_clean %>% filter(Sex=="female") %>% pull(Age)
+t.test(ages_male,ages_female)
+```
+
+Så kan man se, at mænd og kvinder i gennemsnit har signifikant forskellige aldre (hvor mændene er ældre end kvinderne).
+
+### Slice
+
+Med funktionen `slice()` kan man udvælge specifikke rækker i en dataframe. Følgende eksempel viser de to passagerer, der har betalt mest for deres billet (variablen `Fare`).
+
+```{r}
+titanic %>% 
+  arrange(desc(Fare)) %>%
+  select(Name,Age) %>% 
+  slice(1,2)
+```
+Se flere muligheder her: https://dplyr.tidyverse.org/reference/slice.html
+
+## Problemstillinger
+
+__Problem 1__) Lav quizzen på Absalon – "Quiz - tidyverse dag 1"
+
+---
+
+*Vi øver os med datasættet Titanic. Indlæs datasættet, og fjern unødvendige oplysninger med følgende kode:*
+
+```{r,echo=TRUE,eval=FALSE,comment=FALSE,message=FALSE,warning=FALSE}
+library(tidyverse)
+library(titanic)
+titanic <- as_tibble(titanic_train)
+
+titanic_clean <- titanic %>% 
+  select(-Cabin) %>% 
+  drop_na() %>% 
+  mutate(Adult = ifelse(Age>=18,"adult","child")) %>%
+  mutate(Survived = recode(Survived,  `1` = "yes", `0` = "no"))
+    
+glimpse(titanic_clean) #take a look!
+```
+
+---
+
+__Problem 2__) *`select()`*.
+
+Tag udgangspunkt i `titanic_clean`, og fjern variablen `Name` (du behøver ikke at gemme din nye dataframe).
+
+```{r,tidy=FALSE,echo=TRUE,eval=FALSE}
+titanic_clean %>% 
+  select(...) #rediger her
+```
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  select(-Name)
+```
+
+  * Tilføj også `glimpse()` for at få et hurtigt overblik (man kan også bruge `head()`).
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  select(-Name) %>%
+  glimpse()
+```
+
+---
+
+__Problem 3__) *`select()`*.
+
+Lav en ny dataframe baseret på `titanic_clean`, som kun indeholder variablerne `Name`, `Pclass` og `Fare` (du behøver ikke at gemme den).
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  select(Fare,Pclass,Name)
+```
+
+  * Gør det en forskel, i hvilken rækkefølge man skriver `Name`, `Pclass` og `Fare`?
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+## Ja, rækkefølgen af kolonnenavnene definerer rækkefølgen i den resulterende dataframe.
+select(titanic_clean,Fare,Pclass,Name)
+select(titanic_clean,Pclass,Name,Fare)
+select(titanic_clean,Name,Fare,Pclass)
+```
+
+---
+
+__Problem 4__) *`select()` og hjælpefunktioner*.
+
+Tag udgangspunkt i `titanic_clean`. Hvad sker der, når man skriver `starts_with("S")` i stedet for at specificere bestemte kolonnenavne inden i `select()`?
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+    select(starts_with("S"))
+```
+
+  * Prøv også `contains("ar")`.
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+    select(contains("ar"))
+```
+
+  * Prøv også `-any_of(c("Survived","Pclass","FavouriteColour"))` og `-all_of(c("Survived","Pclass","FavouriteColour"))`.
+    + Hvis man bruger `all_of()`, skal alle variabler i vektoren `c("Survived","Pclass","FavouriteColour")` findes i datasættet; ellers får man en fejlmeddelelse.
+    + Hvis man bruger `any_of()`, vil alle variabler fra vektoren `c("Survived","Pclass","FavouriteColour")`, som findes i datasættet, blive udeladt, mens de manglende variabelnavne ignoreres.
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+    select(-all_of(c("Survived","Pclass","FavouriteColour"))) # fejl
+titanic_clean %>% 
+    select(-any_of(c("Survived","Pclass","FavouriteColour")))
+```
+
+  * Prøv også `matches("^S[i|u]")` – kan du gætte, hvad det gør?
+
+```{r,tidy=FALSE,echo=FALSE,eval=FALSE}
+## "^S[i|u]" er en regular expression (regex) som fungerer som søgemønster lavet af tegn til at finde, tjekke eller erstatte tekst.
+titanic_clean %>% 
+    select(matches("^S[i|u]"))
+```
+
+---
+
+__Problem 5__) *`filter()`*. Opret en ny dataframe baseret på `titanic_clean` med alle passagerer, der er mellem 10 og 15 år gamle og har rejst på enten første eller anden klasse (du behøver ikke at gemme den).
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  filter(Age>=10 & Age<=15 & (Pclass==1 | Pclass==2)) %>%
+  glimpse()
+```
+
+  * Prøv at tilføje `%>% count()` til kommandoen – hvor mange observationer er der i din nye dataframe?
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  filter(Age>=10 & Age<=15 & (Pclass==1 | Pclass==2)) %>% 
+  count()
+```
+
+  * Baseret på vores forrige svar kan man besvare følgende spørgsmål: Overlevede alle børn under 15 år på 1. og 2. klasse?
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  filter(Age<=15 & (Pclass==1 | Pclass==2) & Survived == "no") %>% 
+  count()
+```
+
+---
+    
+__Problem 6__) *Kombiner `filter()` og `select()` med `%>%`* 
+
+Opret en ny dataframe baseret på `titanic_clean` med alle passagerer, der er `"male"` og har overlevet (variablen `Survived` er `"yes"`), og vælg kun kolonnerne `Name`, `Age` og `Fare`.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+   filter(Sex == "male" & Survived == "yes") %>%
+   select(Name,Age,Fare)
+```
+
+---
+
+__Problem 7__) *Kombiner `filter()` og `select()` med `%>%`* 
+
+Opret en ny dataframe baseret på `titanic_clean`, som kun indeholder variablerne `Name` og `Age`, og udvælg kun de passagerer, som er over 60 år.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  select(Name,Age) %>% 
+  filter(Age > 60)
+```
+
+  * Får du det samme sæt observationer, hvis du skriver `select()`- og `filter()`-funktionerne i omvendt rækkefølge? Hvorfor?
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  filter(Age>60) %>%
+  select(Name,Age)
+```
+
+---
+
+__Problem 8__) *`mutate()`*.
+
+Opret på baggrund af `titanic_clean` en ny kolonne med navnet `FareRounded`, som viser `Fare` afrundet til nærmeste heltal / integer (hint: brug funktionen `round()`).
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  mutate(FareRounded = round(Fare))
+```
+
+---
+
+__Problem 9__) *`mutate()`*. 
+
+  * Opret på baggrund af `titanic_clean` en ny kolonne med navnet `Age_Fare`, som viser forholdet (brøken) mellem alder (`Age`) og billetpris (`Fare`) (hvor meget billetpris pr. levet år?). Se venligst afsnittet ***Opret nye variabler baseret på andre variabler*** i kursusnotaterne, hvis du er i tvivl.
+  * Opret også en ny kolonne `rel` (forkortelse for det samlede antal slægtninge / "relatives"), som viser summen af variablerne `SibSp` og `Parch`.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  mutate(
+      Age_Fare = Age/Fare,
+      rel = SibSp + Parch
+    )
+```
+
+---
+
+__Problem 10__) *Kombiner `mutate()` med `ifelse()`*.
+
+Opret en ny dataframe baseret på `titanic_clean` med en ny kolonne `Family`, som angiver `TRUE`, hvis `Parch` ikke er nul, og ellers `FALSE`.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  mutate("Family" = Parch > 0)
+```
+
+  * Anvend funktionen `ifelse()` til at gøre variablen mere intuitiv – `"Family"` og `"Not family"`.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  mutate(
+      "Family" = ifelse(Parch > 0, "Family", "Not family")
+    )
+```
+
+```{r,echo=FALSE,eval=FALSE}
+# Alternative løsninger
+titanic_clean %>%
+  mutate(
+    "Family" = case_when(
+      Parch > 0 ~ TRUE,
+      Parch == 0 ~ FALSE
+    )
+  )
+
+titanic_clean %>%
+  mutate(
+    "Family" = case_when(
+      Parch > 0 ~ "Family",
+      Parch == 0 ~ "Not family"
+    )
+  )
+```
+
+---
+
+__Problem 11__) *Kombiner `mutate()` med `ifelse()`*.
+
+Se igen på beskrivelsen af de følgende to variabler i datasættet:
+
+_`SibSp`: The number of siblings/spouses aboard the titanic with the passenger_
+
+_`Parch`: The number of parents/children aboard the titanic with the passenger_
+
+* Tag udgangspunkt i `titanic_clean`, og opret en ny variabel `Solo`, som viser `"Yes"`, hvis passageren rejste alene, og `"No"`, hvis passageren rejste med andre.
+* Brug `mutate()` igen til at omdanne den nye variabel til en faktor.
+* Gem også din nye dataframe for at kunne anvende `Solo`-variablen i det næste spørgsmål.
+
+```{r,echo=TRUE,eval=FALSE}
+titanic_clean <- titanic_clean %>%  ... 
+```
+
+```{r,echo=FALSE,eval=TRUE}
+titanic_clean <- titanic_clean %>%
+  mutate(
+      Solo = ifelse(SibSp + Parch == 0, "Yes", "No"),
+      Solo = as.factor(Solo)
+    )
+```
+
+---
+
+__Problem 12)__ *`pull()` og `t.test()`*
+
+Betalte passagererne, der rejste alene (variablen `Solo` fra sidste problemstilling), i gennemsnit det samme for deres billet (variablen `Fare`) som passagererne, der ikke rejste alene?
+  * Anvend `filter()` og `pull()` to gange til at udtrække de relevante vektorer.
+  * Brug vektorerne i `t.test()`-funktionen.
+  * Se også venligst eksemplet i kursusnoterne, hvis du er usikker.
+
+```{r,eval=FALSE,echo=FALSE}
+SoloYes <- titanic_clean %>%
+  filter(Solo == "Yes") %>%
+  pull(Fare)
+SoloNo <- titanic_clean %>%
+  filter(Solo == "No") %>%
+  pull(Fare)
+
+t.test(SoloYes, SoloNo)
+
+## Sammenlign med denne syntaks for t.test(). Er resultatet anderledes?
+t.test(titanic_clean$Fare ~ titanic_clean$Solo)
+```
+
+__Problem 13__) *`recode()`*
+
+I variablen `Embarked` står:
+  * C for Cherbourg
+  * Q for Queenstown
+  * S for Southampton
+
+__a__) Anvend `recode()` (inden i `mutate()`) til at ændre værdierne i variablen `Embarked`, så man får de fulde navne på de tre havnebyer, hvor passagererne gik om bord. Gem også jeres output (igen som `titanic_clean`), så I kan arbejde videre med den nye variabel. 
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean <- titanic_clean %>% 
+  mutate(
+    Embarked = recode(
+        Embarked,
+        S = "Southampton",
+        Q = "Queenstown",
+        C = "Cherbourg"
+      )
+    )
+```
+
+__b__) Erstat `recode()`-funktionen med `recode_factor()`-funktionen, og sammenlign datatypen af variablen `Embarked` i din nye dataframe.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>% 
+  mutate(
+    Embarked = recode_factor(
+        Embarked,
+        S = "Southampton",
+        Q = "Queenstown",
+        C = "Cherbourg"
+      )
+    ) %>% distinct(Embarked)
+  pull(Embarked) %>%
+  levels()
+```
+
+  * Hvad bestemmer rækkefølgen af `levels` i variablen `Embarked`? Hvor mange `levels` har variablen `Embarked`?
+
+__c__) Prøv at tilføje funktionen `count()` for at tælle, hvor mange passagerer der gik om bord de forskellige steder.
+
+```{r,echo=FALSE,eval=FALSE}
+titanic_clean %>%
+  count(Embarked)
+```
+
+  * Prøv også at tælle med `count()` baseret på to variabler – `Solo` og `Embarked`.
+
+Resultatet ser sådan ud:
+
+```{r,echo=FALSE,eval=TRUE}
+titanic_clean %>%
+  count(Solo,Embarked)
+```
+
+__d__) Man kan se, at der er to passagerer, hvor der ikke står noget i `Embarked`.
+
+  + Rejste de alene?
+  + Gem din dataframe, efter du har fjernet de to passagerer.
+  
+```{r,echo=F,eval=F}
+titanic_clean <- titanic_clean %>%
+  filter(Embarked != "")
+```
+  
+---
+
+__Problem 14__) *`arrange()`*.
+
+Lav en ny dataframe baseret på `titanic_clean` med observationerne sorteret, så de yngste står øverst og de ældste nederst. Kig på resultatet – hvad kan du fortælle om den yngste passager om bord på skibet?
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>% 
+  arrange(Age) %>%
+  filter(row_number() == 1)
+```
+
+* Hvad kan du fortælle om den ældste passager om bord på skibet? Overlevede vedkommende? Hvad med de øvrige blandt de ældste passagerer?
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>% 
+  arrange(desc(Age)) %>%
+  filter(row_number() %in% 1:10)
+```
+
+---
+
+__Problem 15__) *`arrange()` og kombinationen med andre funktioner*.
+
+Lav en ny dataframe ud fra `titanic_clean`, som kun indeholder personer med `SibSp > 0`, og som gik om bord på skibet i Southampton. Sorter de resulterende observationer efter `Fare` (højeste øverst), og vælg kun kolonnerne `Name`, `Age` og `Fare`.
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>% 
+  filter(
+      SibSp > 0 & Embarked == "Southampton"
+    ) %>%
+  arrange(desc(Fare)) %>%
+  select(Name,Age,Fare)
+```
+
+---
+
+__Problem 16__) *`rename()`*.
+
+Med udgangspunkt i `titanic_clean` skal du kun vælge variablerne / kolonnerne `Survived`, `Ticket` og `Name` og ændre deres navne til `Overlevede`, `Billet` og `Navn`.  
+
+```{r,eval=TRUE,echo=FALSE}
+titanic_clean %>%
+  select(Survived,Ticket,Name) %>%
+  rename(
+      Overlevende = "Survived",
+      Billet = "Ticket",
+      Navn = "Name"
+    ) %>%
+  head(n = 3)
+```
+
+* Skift variabelnavnene til store bogstaver ved at anvende `rename_with()`.
+
+```{r,eval=TRUE,echo=FALSE}
+titanic_clean %>%
+  select(Survived,Ticket,Name) %>%
+  rename_with(toupper) %>%
+  head(n = 3)
+```
+
+---
+
+__Problem 17__) *Lav et plot*.
+
+Med udgangspunkt i `titanic_clean` skal du bruge `filter()` til at lave en ny dataframe, der kun indeholder personer under 30 år. Anvend dataframen til at lave et søjlediagram, som viser antallet af personer opdelt efter `Pclass`. Brug følgende struktur til koden:
+
+```{r,eval=FALSE,echo=TRUE}
+titanic_clean %>% 
+  filter(...) %>% #rediger linjen
+  ggplot(aes(...)) + .... #tilføj plot
+```
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>%
+  filter(Age < 30) %>%
+  mutate(Pclass = as.factor(Pclass)) %>%
+  ggplot(
+      data = .,
+      mapping = aes(
+        x = Pclass,
+        fill = Pclass
+      )
+    ) +
+  geom_bar(stat = "count") +
+  theme_bw() +
+  theme(
+      aspect.ratio = 1,
+      legend.position = "none"
+    )
+```
+
+---
+
+__Problem 18__) *Lav et plot*.
+
+Med udgangspunkt i `titanic_clean` bedes du bruge `mutate()` til at oprette en ny kolonne med navnet `with_siblings_spouses`, som er `TRUE`, hvis `SibSp` ikke er nul. Brug den til at lave boksplots, som viser `Fare` på y-aksen og `with_siblings_spouses` på x-aksen.
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>%
+  mutate(with_siblings_spouses = SibSp > 0) %>% 
+  ggplot(
+    data = .,
+    mapping = aes(
+        x = with_siblings_spouses,
+        y = Fare,
+        fill = with_siblings_spouses
+      )
+    ) +
+  geom_boxplot() +
+  theme_minimal()
+```
+
+* Ekstra: Skift venligst skalaen på y-aksen for at gøre plottet klarere at fortolke.
+
+```{r,eval=FALSE,echo=FALSE}
+titanic_clean %>%
+  mutate(with_siblings_spouses = SibSp > 0) %>% 
+  ggplot(
+    data = .,
+    mapping = aes(
+        x = with_siblings_spouses,
+        y = Fare,
+        fill = with_siblings_spouses
+      )
+    ) + 
+  scale_y_continuous(trans = "log2") +
+  geom_boxplot() +
+  theme_minimal()
+```
+
+## Kommentarer
+
+  * `matches("^S[i|u]")` betyder:
+    + `^S` – variabelnavnet skal starte med et `S`
+    + `[i|u]` – det næste bogstav i variabelnavnet skal være enten `i` eller `u`
+  * OBS! Det er ikke nødvendigt at lære regulære udtryk ("pattern matching") i dette kursus, men det er meget brugbart i andre sammenhænge!
+
+## Næste gang
+
+  Vi arbejder videre med `tidyverse`:
+  * Kombinationer af `group_by()` og `summarise()`
+  * `pivot_longer()` / `pivot_wider()`
+  * At kombinere funktionerne

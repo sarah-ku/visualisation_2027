@@ -26,5 +26,13 @@
   "visual2.html": {
     "path": "pdf/visual2.pdf",
     "title": "Kapitel 5 Visualisering - ggplot2 dag 2"
+  },
+  "data.html": {
+    "path": "pdf/data.pdf",
+    "title": "Kapitel 6 Bearbejdning - tidyverse dag 1"
+  },
+  "data2.html": {
+    "path": "pdf/data2.pdf",
+    "title": "Kapitel 7 Bearbejdning - tidyverse dag 2"
   }
 }

@@ -22,3 +22,12 @@ function Table(tbl)
     return tbl
   end
 end
+
+-- Let long inline R expressions wrap at punctuation without adding hyphens.
+-- Keep HTML and the original code text unchanged.
+function Code(code)
+  if not FORMAT:match("latex") or #code.text < 40 then return nil end
+  local latex = pandoc.write(pandoc.Pandoc({pandoc.Plain({code})}), "latex")
+  latex = latex:gsub("([,;/(])", "%1\\allowbreak{}")
+  return pandoc.RawInline("latex", latex:gsub("%s+$", ""))
+end

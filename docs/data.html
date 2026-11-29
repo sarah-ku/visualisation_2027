@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Kapitel 6 Bearbejdning - tidyverse dag 1 | Analyse og visualisering af biologiske datasæt – 2027</title>
+  <meta name="description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Kapitel 6 Bearbejdning - tidyverse dag 1 | Analyse og visualisering af biologiske datasæt – 2027" />
+  <meta property="og:type" content="book" />
+  <meta property="og:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+  <meta property="og:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kapitel 6 Bearbejdning - tidyverse dag 1 | Analyse og visualisering af biologiske datasæt – 2027" />
+  
+  <meta name="twitter:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="twitter:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+
+
+
+<meta name="date" content="2026-11-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="visual2.html?v=224f7de7892e.html"/>
+<link rel="next" href="data2.html?v=22bca6fc43e9.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/vembedr-0.1.5/css/vembedr.css" rel="stylesheet" />
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="assets/style.css?v=c0d91e173a0f" type="text/css" />
+<link rel="stylesheet" href="assets/downloads.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./?v=3b16b11e7c64.html">Visualisering_2027</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=3b16b11e7c64.html"><i class="fa fa-check"></i>Lidt om kurset</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=3b16b11e7c64.html#outline"><i class="fa fa-check"></i>Kursets opbygning</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=3b16b11e7c64.html#bed%C3%B8mmelse"><i class="fa fa-check"></i>Bedømmelse</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=3b16b11e7c64.html#bare-lidt-om-underviserne"><i class="fa fa-check"></i>Lidt om underviserne</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html"><i class="fa fa-check"></i><b>1</b> Grundlæggende R</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#l%C3%A6ringsm%C3%A5l-og-forberedelse"><i class="fa fa-check"></i><b>1.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#s%C3%A5dan-bruger-du-materialerne"><i class="fa fa-check"></i><b>1.1.1</b> Sådan bruger du materialerne</a></li>
+<li class="chapter" data-level="1.1.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#videoer"><i class="fa fa-check"></i><b>1.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#rstudio-skriv-kode-som-du-kan-k%C3%B8re-igen"><i class="fa fa-check"></i><b>1.2</b> RStudio: skriv kode, som du kan køre igen</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#rstudio"><i class="fa fa-check"></i><b>1.2.1</b> De forskellige paneler i RStudio</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#objekter-giv-en-v%C3%A6rdi-et-navn"><i class="fa fa-check"></i><b>1.3</b> Objekter i R</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#r-udf%C3%B8rer-instruktioner-i-den-r%C3%A6kkef%C3%B8lge-du-k%C3%B8rer-dem"><i class="fa fa-check"></i><b>1.3.1</b> R kører koden i rækkefølge</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#vektorer-og-funktioner"><i class="fa fa-check"></i><b>1.4</b> Vektorer og funktioner</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#en-vektor-indeholder-flere-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.4.1</b> En vektor indeholder flere værdier</a></li>
+<li class="chapter" data-level="1.4.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#funktioner-har-input-og-giver-et-resultat"><i class="fa fa-check"></i><b>1.4.2</b> Funktioner har input og giver et resultat</a></li>
+<li class="chapter" data-level="1.4.3" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#find-hj%C3%A6lp"><i class="fa fa-check"></i><b>1.4.3</b> Find hjælp</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#dataframes-en-tabel-med-observationer-og-variabler"><i class="fa fa-check"></i><b>1.5</b> Dataframes</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#f%C3%A5-overblik-f%C3%B8r-du-regner"><i class="fa fa-check"></i><b>1.5.1</b> Overblik over dataframen</a></li>
+<li class="chapter" data-level="1.5.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#datatyper-tal-tekst-logik-og-kategorier"><i class="fa fa-check"></i><b>1.5.2</b> Datatyper</a></li>
+<li class="chapter" data-level="1.5.3" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#hent-en-kolonne-med"><i class="fa fa-check"></i><b>1.5.3</b> Hent en kolonne med <code>$</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#udv%C3%A6lg-v%C3%A6rdier-r%C3%A6kker-og-kolonner"><i class="fa fa-check"></i><b>1.6</b> Udvælgelse</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#positioner-i-en-vektor"><i class="fa fa-check"></i><b>1.6.1</b> Positioner i en vektor</a></li>
+<li class="chapter" data-level="1.6.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#to-dimensioner-i-en-dataframe"><i class="fa fa-check"></i><b>1.6.2</b> To dimensioner i en dataframe</a></li>
+<li class="chapter" data-level="1.6.3" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#en-betingelse-giver-true-eller-false"><i class="fa fa-check"></i><b>1.6.3</b> En betingelse giver <code>TRUE</code> eller <code>FALSE</code></a></li>
+<li class="chapter" data-level="1.6.4" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#ifelse-og-if-forskellige-opgaver"><i class="fa fa-check"></i><b>1.6.4</b> Brug betingelser med <code>ifelse()</code> og <code>if</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#manglende-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.7</b> Manglende værdier</a>
+<ul>
+<li class="chapter" data-level="1.7.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#manglende-v%C3%A6rdier-i-en-udv%C3%A6lgelse"><i class="fa fa-check"></i><b>1.7.1</b> Manglende værdier i en udvælgelse</a></li>
+</ul></li>
+<li class="chapter" data-level="1.8" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#hvor-kommer-data-fra"><i class="fa fa-check"></i><b>1.8</b> Hvor kommer data fra?</a>
+<ul>
+<li class="chapter" data-level="1.8.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#indbyggede-datas%C3%A6t"><i class="fa fa-check"></i><b>1.8.1</b> Indbyggede datasæt</a></li>
+<li class="chapter" data-level="1.8.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#tilfaeldig-udvaelgelse"><i class="fa fa-check"></i><b>1.8.2</b> Tilfældig udvælgelse med <code>sample()</code></a></li>
+<li class="chapter" data-level="1.8.3" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#arbejdsmappen-og-relative-filstier"><i class="fa fa-check"></i><b>1.8.3</b> Arbejdsmappen og relative filstier</a></li>
+<li class="chapter" data-level="1.8.4" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#gem-og-indl%C3%A6s-en-csv-fil"><i class="fa fa-check"></i><b>1.8.4</b> Gem og indlæs en CSV-fil</a></li>
+<li class="chapter" data-level="1.8.5" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#skilletegn-og-decimaltal"><i class="fa fa-check"></i><b>1.8.5</b> Skilletegn og decimaltal</a></li>
+<li class="chapter" data-level="1.8.6" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#import%C3%A9r-data-fra-excel"><i class="fa fa-check"></i><b>1.8.6</b> Importér data fra Excel</a></li>
+</ul></li>
+<li class="chapter" data-level="1.9" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#dit-f%C3%B8rste-plot-i-base-r"><i class="fa fa-check"></i><b>1.9</b> Dit første plot i base R</a></li>
+<li class="chapter" data-level="1.10" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#r-pakker"><i class="fa fa-check"></i><b>1.10</b> R-pakker</a></li>
+<li class="chapter" data-level="1.11" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#n%C3%A5r-koden-ikke-virker"><i class="fa fa-check"></i><b>1.11</b> Når koden ikke virker</a></li>
+<li class="chapter" data-level="1.12" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#baser-problemer"><i class="fa fa-check"></i><b>1.12</b> Problemstillinger</a>
+<ul>
+<li class="chapter" data-level="1.12.1" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#%C3%B8velser-til-videoerne"><i class="fa fa-check"></i><b>1.12.1</b> Øvelser til videoerne</a></li>
+<li class="chapter" data-level="1.12.2" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#saml-det-du-har-l%C3%A6rt"><i class="fa fa-check"></i><b>1.12.2</b> Øvelser til hele emnet</a></li>
+</ul></li>
+<li class="chapter" data-level="1.13" data-path="baser.html"><a href="baser.html?v=04195a6b0729.html#klar-til-n%C3%A6ste-kapitel"><i class="fa fa-check"></i><b>1.13</b> Klar til næste kapitel?</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html"><i class="fa fa-check"></i><b>2</b> Grundlæggende statistik i base R</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#l%C3%A6ringsm%C3%A5l-og-videoer"><i class="fa fa-check"></i><b>2.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#s%C3%A5dan-bruger-du-kapitlet"><i class="fa fa-check"></i><b>2.1.1</b> Sådan bruger du kapitlet</a></li>
+<li class="chapter" data-level="2.1.2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-videoer"><i class="fa fa-check"></i><b>2.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#fra-biologisk-sp%C3%B8rgsm%C3%A5l-til-observationer"><i class="fa fa-check"></i><b>2.2</b> Population og stikprøve</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#antal-r%C3%A6kker-er-ikke-altid-antal-uafh%C3%A6ngige-observationer"><i class="fa fa-check"></i><b>2.2.1</b> Antal rækker er ikke altid antal uafhængige observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-beskriv"><i class="fa fa-check"></i><b>2.3</b> Databeskrivelse</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#gennemsnit-og-median-to-m%C3%A5l-for-centrum"><i class="fa fa-check"></i><b>2.3.1</b> Gennemsnit og median</a></li>
+<li class="chapter" data-level="2.3.2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#sammenlign-grupper-med-et-boxplot"><i class="fa fa-check"></i><b>2.3.2</b> Sammenlign grupper med et boxplot</a></li>
+<li class="chapter" data-level="2.3.3" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#varians-og-standardafvigelse-hvor-forskellige-er-observationerne"><i class="fa fa-check"></i><b>2.3.3</b> Varians og standardafvigelse</a></li>
+<li class="chapter" data-level="2.3.4" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#ekstra-kvartiler-og-interkvartilafstand"><i class="fa fa-check"></i><b>2.3.4</b> Kvartiler og interkvartilafstand</a></li>
+<li class="chapter" data-level="2.3.5" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#det-samme-for-flere-grupper-med-tapply"><i class="fa fa-check"></i><b>2.3.5</b> <code>tapply()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#fordelinger-og-de-f%C3%B8rste-statistiske-figurer"><i class="fa fa-check"></i><b>2.4</b> Fordelinger</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#normalfordelingen-er-en-model"><i class="fa fa-check"></i><b>2.4.1</b> Normalfordelingen</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-usikkerhed"><i class="fa fa-check"></i><b>2.5</b> Usikkerhed på gennemsnit</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#standardafvigelse-og-standardfejl"><i class="fa fa-check"></i><b>2.5.1</b> Standardafvigelse og standardfejl</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-hypoteser"><i class="fa fa-check"></i><b>2.6</b> Hypoteser og p-værdier</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#hvad-fort%C3%A6ller-en-p-v%C3%A6rdi"><i class="fa fa-check"></i><b>2.6.1</b> Hvad fortæller en p-værdi?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-et-gennemsnit"><i class="fa fa-check"></i><b>2.7</b> Ét gennemsnit mod en reference</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#hvad-fort%C3%A6ller-t-v%C3%A6rdien"><i class="fa fa-check"></i><b>2.7.1</b> Hvad fortæller t-værdien?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-welch"><i class="fa fa-check"></i><b>2.8</b> T-test: to uafhængige grupper</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#s%C3%A5dan-l%C3%A6ser-du-outputtet"><i class="fa fa-check"></i><b>2.8.1</b> Sådan læser du outputtet</a></li>
+<li class="chapter" data-level="2.8.2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#hvad-skal-vi-unders%C3%B8ge-f%C3%B8r-testen"><i class="fa fa-check"></i><b>2.8.2</b> Se de enkelte observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.9" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-parret"><i class="fa fa-check"></i><b>2.9</b> T-test til parrede målinger</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#se-fordelingen-af-%C3%A6ndringerne"><i class="fa fa-check"></i><b>2.9.1</b> Se fordelingen af ændringerne</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-andre-metoder"><i class="fa fa-check"></i><b>2.10</b> Chi-i-anden-test</a></li>
+<li class="chapter" data-level="2.11" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-problemer"><i class="fa fa-check"></i><b>2.11</b> Problemstillinger</a></li>
+<li class="chapter" data-level="2.12" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-regression"><i class="fa fa-check"></i><b>2.12</b> Korrelation og simpel lineær regression</a>
+<ul>
+<li class="chapter" data-level="2.12.1" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#se-sammenh%C3%A6ngen-f%C3%B8r-du-beregner-et-tal"><i class="fa fa-check"></i><b>2.12.1</b> Sammenhænge</a></li>
+<li class="chapter" data-level="2.12.2" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#en-regressionslinje-giver-en-%C3%A6ndring-i-responsens-enhed"><i class="fa fa-check"></i><b>2.12.2</b> Simpel lineær regression</a></li>
+<li class="chapter" data-level="2.12.3" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#stats-regressionsantagelser"><i class="fa fa-check"></i><b>2.12.3</b> Antagelser</a></li>
+<li class="chapter" data-level="2.12.4" data-path="statistik.html"><a href="statistik.html?v=37f9af735dec.html#opgave-til-n%C3%A6ste-undervisningsgang-om-r-markdown"><i class="fa fa-check"></i><b>2.12.4</b> Opgave til næste undervisningsgang om R Markdown</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html"><i class="fa fa-check"></i><b>3</b> Introduktion til R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#inledning-til-kapitlet"><i class="fa fa-check"></i><b>3.1</b> Inledning til kapitlet</a></li>
+<li class="chapter" data-level="3.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#hvad-er-r-markdown"><i class="fa fa-check"></i><b>3.2</b> Hvad er R Markdown?</a></li>
+<li class="chapter" data-level="3.3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#installere-r-markdown"><i class="fa fa-check"></i><b>3.3</b> Installere R Markdown</a></li>
+<li class="chapter" data-level="3.4" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#videodemonstrationer"><i class="fa fa-check"></i><b>3.4</b> Videodemonstrationer</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#rmarkdown-video-1"><i class="fa fa-check"></i><b>3.4.1</b> Video 1</a></li>
+<li class="chapter" data-level="3.4.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#rmarkdown-video-2"><i class="fa fa-check"></i><b>3.4.2</b> Video 2</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#opret-et-nyt-dokument-i-r-markdown"><i class="fa fa-check"></i><b>3.5</b> Opret et nyt dokument i R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#yaml"><i class="fa fa-check"></i><b>3.5.1</b> YAML</a></li>
+<li class="chapter" data-level="3.5.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#globale-muligheder"><i class="fa fa-check"></i><b>3.5.2</b> Globale muligheder</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#skriv-og-formatere-tekst"><i class="fa fa-check"></i><b>3.6</b> Skriv og formatere tekst</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#headers"><i class="fa fa-check"></i><b>3.6.1</b> Headers</a></li>
+<li class="chapter" data-level="3.6.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#tilf%C3%B8je-en-liste"><i class="fa fa-check"></i><b>3.6.2</b> Tilføje en liste</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#knitte-kode"><i class="fa fa-check"></i><b>3.7</b> Knitte kode</a></li>
+<li class="chapter" data-level="3.8" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#kode-chunks"><i class="fa fa-check"></i><b>3.8</b> Kode chunks</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#knit-l%C3%B8bende-f%C3%B8r-at-undg%C3%A5-problemer"><i class="fa fa-check"></i><b>3.8.1</b> Knit løbende før at undgå problemer</a></li>
+<li class="chapter" data-level="3.8.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#chunk-indstillinger"><i class="fa fa-check"></i><b>3.8.2</b> Chunk indstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="3.9" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#r-beregninger-inden-for-teksten-i-dokumentet-inline-code"><i class="fa fa-check"></i><b>3.9</b> R beregninger inden for teksten i dokumentet (‘inline code’)</a></li>
+<li class="chapter" data-level="3.10" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#working-directory"><i class="fa fa-check"></i><b>3.10</b> Working directory</a></li>
+<li class="chapter" data-level="3.11" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#matematik"><i class="fa fa-check"></i><b>3.11</b> Matematik</a></li>
+<li class="chapter" data-level="3.12" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#hyppigt-forekommende-fejl"><i class="fa fa-check"></i><b>3.12</b> Hyppigt forekommende fejl</a></li>
+<li class="chapter" data-level="3.13" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#problemstillinger"><i class="fa fa-check"></i><b>3.13</b> Problemstillinger</a></li>
+<li class="chapter" data-level="3.14" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#forberedelse-af-n%C3%A6ste-emnet-og-lektionen"><i class="fa fa-check"></i><b>3.14</b> Forberedelse af næste emnet og lektionen</a></li>
+<li class="chapter" data-level="3.15" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d65ebaabccc3.html#ekstra-information"><i class="fa fa-check"></i><b>3.15</b> Ekstra information</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html"><i class="fa fa-check"></i><b>4</b> Visualisering - ggplot2 dag 1</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#l%C3%A6ringsm%C3%A5l-og-videoer-1"><i class="fa fa-check"></i><b>4.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#hvad-er-ggplot2"><i class="fa fa-check"></i><b>4.1.1</b> Hvad er <strong>ggplot2</strong>?</a></li>
+<li class="chapter" data-level="4.1.2" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#brugen-af-materialerne"><i class="fa fa-check"></i><b>4.1.2</b> Brugen af materialerne</a></li>
+<li class="chapter" data-level="4.1.3" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#videoressourcer"><i class="fa fa-check"></i><b>4.1.3</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#transition-fra-base-r-til-ggplot2"><i class="fa fa-check"></i><b>4.2</b> Transition fra base R til ggplot2</a></li>
+<li class="chapter" data-level="4.3" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#vores-f%C3%B8rste-ggplot"><i class="fa fa-check"></i><b>4.3</b> Vores første ggplot</a></li>
+<li class="chapter" data-level="4.4" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#lidt-om-ggplot2"><i class="fa fa-check"></i><b>4.4</b> Lidt om ggplot2</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#syntax"><i class="fa fa-check"></i><b>4.4.1</b> Syntax</a></li>
+<li class="chapter" data-level="4.4.2" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#hvad-betyder-egentlig-grammar-of-graphics"><i class="fa fa-check"></i><b>4.4.2</b> Hvad betyder egentlig grammar of graphics?</a></li>
+<li class="chapter" data-level="4.4.3" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#global-versus-lokal-%C3%A6stetik"><i class="fa fa-check"></i><b>4.4.3</b> Global versus lokal æstetik</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#specificere-etiketter-og-titel"><i class="fa fa-check"></i><b>4.5</b> Specificere etiketter og titel</a></li>
+<li class="chapter" data-level="4.6" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#%C3%A6ndre-farver"><i class="fa fa-check"></i><b>4.6</b> Ændre farver</a></li>
+<li class="chapter" data-level="4.7" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#%C3%A6ndre-tema"><i class="fa fa-check"></i><b>4.7</b> Ændre tema</a></li>
+<li class="chapter" data-level="4.8" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#forskellige-geoms"><i class="fa fa-check"></i><b>4.8</b> Forskellige geoms</a>
+<ul>
+<li class="chapter" data-level="4.8.1" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#boxplot-geom_boxplot"><i class="fa fa-check"></i><b>4.8.1</b> Boxplot (<code>geom_boxplot()</code>)</a></li>
+<li class="chapter" data-level="4.8.2" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#barplot-geom_bar"><i class="fa fa-check"></i><b>4.8.2</b> Barplot (<code>geom_bar</code>)</a></li>
+<li class="chapter" data-level="4.8.3" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#histogram-geom_histogram"><i class="fa fa-check"></i><b>4.8.3</b> Histogram (<code>geom_histogram</code>)</a></li>
+<li class="chapter" data-level="4.8.4" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#density-geom_density"><i class="fa fa-check"></i><b>4.8.4</b> Density (<code>geom_density</code>)</a></li>
+<li class="chapter" data-level="4.8.5" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#line-plot-geom_line"><i class="fa fa-check"></i><b>4.8.5</b> Line plot (<code>geom_line()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.9" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#troubleshooting"><i class="fa fa-check"></i><b>4.9</b> Troubleshooting</a></li>
+<li class="chapter" data-level="4.10" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#problemstillinger-1"><i class="fa fa-check"></i><b>4.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="4.11" data-path="visual1.html"><a href="visual1.html?v=dfc910326250.html#n%C3%A6ste-gang"><i class="fa fa-check"></i><b>4.11</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html"><i class="fa fa-check"></i><b>5</b> Visualisering - ggplot2 dag 2</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#l%C3%A6ringsm%C3%A5l-og-videoer-2"><i class="fa fa-check"></i><b>5.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#videoressourcer-1"><i class="fa fa-check"></i><b>5.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#koordinatsystemer"><i class="fa fa-check"></i><b>5.2</b> Koordinatsystemer</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#zoom-coord_cartesian-expand_limits"><i class="fa fa-check"></i><b>5.2.1</b> Zoom (<code>coord_cartesian()</code>, <code>expand_limits()</code>)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#transformering-af-akserne-log-sqrt-osv.-scale_x_continuous"><i class="fa fa-check"></i><b>5.2.2</b> Transformering af akserne – log, sqrt osv. (<code>scale_x_continuous()</code>)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#spejl-koordinater-coord_flip"><i class="fa fa-check"></i><b>5.2.3</b> Spejl koordinater (<code>coord_flip()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#mere-om-farver-og-punktformer"><i class="fa fa-check"></i><b>5.3</b> Mere om farver og punktformer</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#automatiske-farver"><i class="fa fa-check"></i><b>5.3.1</b> Automatiske farver</a></li>
+<li class="chapter" data-level="5.3.2" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#manuelle-farver"><i class="fa fa-check"></i><b>5.3.2</b> Manuelle farver</a></li>
+<li class="chapter" data-level="5.3.3" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#punktformer"><i class="fa fa-check"></i><b>5.3.3</b> Punktformer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#annotationer-geom_text"><i class="fa fa-check"></i><b>5.4</b> Annotationer (<code>geom_text()</code>)</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#tilf%C3%B8jelse-af-etiketter-direkte-p%C3%A5-plottet"><i class="fa fa-check"></i><b>5.4.1</b> Tilføjelse af etiketter direkte på plottet</a></li>
+<li class="chapter" data-level="5.4.2" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#pakken-ggrepel-til-at-tilf%C3%B8je-tekstetiketter"><i class="fa fa-check"></i><b>5.4.2</b> Pakken <code>ggrepel</code> til at tilføje tekstetiketter</a></li>
+<li class="chapter" data-level="5.4.3" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#tilf%C3%B8jelse-af-rektangler-i-interesseomr%C3%A5der-annotate"><i class="fa fa-check"></i><b>5.4.3</b> Tilføjelse af rektangler i interesseområder (<code>annotate()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.5" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#adskille-plots-med-facets-facet_grid-facet_wrap"><i class="fa fa-check"></i><b>5.5</b> Adskille plots med facets (<code>facet_grid()</code> / <code>facet_wrap()</code>)</a></li>
+<li class="chapter" data-level="5.6" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#gem-dit-plot"><i class="fa fa-check"></i><b>5.6</b> Gem dit plot</a></li>
+<li class="chapter" data-level="5.7" data-path="visual2.html"><a href="visual2.html?v=224f7de7892e.html#problemstillinger-2"><i class="fa fa-check"></i><b>5.7</b> Problemstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html"><i class="fa fa-check"></i><b>6</b> Bearbejdning - tidyverse dag 1</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#id%C3%A9en-med-tidyverse"><i class="fa fa-check"></i><b>6.1</b> Idéen med tidyverse</a></li>
+<li class="chapter" data-level="6.2" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#videoressourcer-2"><i class="fa fa-check"></i><b>6.2</b> Videoressourcer</a></li>
+<li class="chapter" data-level="6.3" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#oversigt-over-pakker"><i class="fa fa-check"></i><b>6.3</b> Oversigt over pakker</a></li>
+<li class="chapter" data-level="6.4" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#principper-for-tidy-data"><i class="fa fa-check"></i><b>6.4</b> Principper for ‘tidy’ data</a></li>
+<li class="chapter" data-level="6.5" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#lidt-om-tibbles"><i class="fa fa-check"></i><b>6.5</b> Lidt om <code>tibbles</code></a></li>
+<li class="chapter" data-level="6.6" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#transition-fra-base-r-til-tidyverse"><i class="fa fa-check"></i><b>6.6</b> Transition fra base-R til tidyverse</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#om-titanic-datas%C3%A6ttet"><i class="fa fa-check"></i><b>6.6.1</b> Om <strong>Titanic</strong>-datasættet</a></li>
+<li class="chapter" data-level="6.6.2" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#titanic-reng%C3%B8ring"><i class="fa fa-check"></i><b>6.6.2</b> Titanic: Rengøring</a></li>
+<li class="chapter" data-level="6.6.3" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#pipe"><i class="fa fa-check"></i><b>6.6.3</b> Pipe</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#bearbejdning-af-data-dplyr"><i class="fa fa-check"></i><b>6.7</b> Bearbejdning af data: <code>dplyr</code></a>
+<ul>
+<li class="chapter" data-level="6.7.1" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-select"><i class="fa fa-check"></i><b>6.7.1</b> dplyr verbs: <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.2" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-filter"><i class="fa fa-check"></i><b>6.7.2</b> dplyr verbs: <code>filter()</code></a></li>
+<li class="chapter" data-level="6.7.3" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#sammenligningsoperatorer"><i class="fa fa-check"></i><b>6.7.3</b> Sammenligningsoperatorer</a></li>
+<li class="chapter" data-level="6.7.4" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#kombinere-filter-og-select"><i class="fa fa-check"></i><b>6.7.4</b> Kombinere <code>filter()</code> og <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.5" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-mutate"><i class="fa fa-check"></i><b>6.7.5</b> dplyr verbs: <code>mutate()</code></a></li>
+<li class="chapter" data-level="6.7.6" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#rename"><i class="fa fa-check"></i><b>6.7.6</b> <code>rename()</code></a></li>
+<li class="chapter" data-level="6.7.7" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-recode"><i class="fa fa-check"></i><b>6.7.7</b> dplyr verbs: <code>recode()</code></a></li>
+<li class="chapter" data-level="6.7.8" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-arrange"><i class="fa fa-check"></i><b>6.7.8</b> dplyr verbs: <code>arrange()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="6.8" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#visualisering-bruge-som-input-i-ggplot2"><i class="fa fa-check"></i><b>6.8</b> Visualisering: bruge som input i ggplot2</a></li>
+<li class="chapter" data-level="6.9" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#ekstra-funktioner-som-er-nyttige-at-kende"><i class="fa fa-check"></i><b>6.9</b> Ekstra funktioner, som er nyttige at kende</a>
+<ul>
+<li class="chapter" data-level="6.9.1" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#pull"><i class="fa fa-check"></i><b>6.9.1</b> Pull</a></li>
+<li class="chapter" data-level="6.9.2" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#slice"><i class="fa fa-check"></i><b>6.9.2</b> Slice</a></li>
+</ul></li>
+<li class="chapter" data-level="6.10" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#problemstillinger-3"><i class="fa fa-check"></i><b>6.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="6.11" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#kommentarer"><i class="fa fa-check"></i><b>6.11</b> Kommentarer</a></li>
+<li class="chapter" data-level="6.12" data-path="data.html"><a href="data.html?v=398be5f0b0ae.html#n%C3%A6ste-gang-1"><i class="fa fa-check"></i><b>6.12</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html"><i class="fa fa-check"></i><b>7</b> Bearbejdning - tidyverse dag 2</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#introduktion-og-l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1</b> Introduktion og læringsmål</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1.1</b> Læringsmål</a></li>
+<li class="chapter" data-level="7.1.2" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#videoer-1"><i class="fa fa-check"></i><b>7.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#kombinationen-af-group_by-og-summarise-i-dplyr-pakken"><i class="fa fa-check"></i><b>7.2</b> Kombinationen af <code>group_by()</code> og <code>summarise()</code> i <code>dplyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#oversigt-over-summarise-funktioner"><i class="fa fa-check"></i><b>7.2.1</b> Oversigt over <code>summarise()</code>-funktioner</a></li>
+<li class="chapter" data-level="7.2.2" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#flere-opsummerende-statistikker-p%C3%A5-%C3%A9n-gang"><i class="fa fa-check"></i><b>7.2.2</b> Flere opsummerende statistikker på én gang</a></li>
+<li class="chapter" data-level="7.2.3" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#mere-avanceret-group_by"><i class="fa fa-check"></i><b>7.2.3</b> Mere avanceret <code>group_by()</code></a></li>
+<li class="chapter" data-level="7.2.4" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#funktionen-ungroup"><i class="fa fa-check"></i><b>7.2.4</b> Funktionen <code>ungroup()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#pivot_longerpivot_wider-fra-tidyr-pakken"><i class="fa fa-check"></i><b>7.3</b> <code>pivot_longer()</code>/<code>pivot_wider()</code> fra <code>tidyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#oversigt-over-tidyr-pakken"><i class="fa fa-check"></i><b>7.3.1</b> Oversigt over <code>tidyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.3.2" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#reshape-data-fra-wide-til-long-med-pivot_longer"><i class="fa fa-check"></i><b>7.3.2</b> Reshape data fra wide til long med <code>pivot_longer()</code></a></li>
+<li class="chapter" data-level="7.3.3" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#separate"><i class="fa fa-check"></i><b>7.3.3</b> <code>separate()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#eksempel-opsummerende-statistikker-for-titanic"><i class="fa fa-check"></i><b>7.4</b> Eksempel: Opsummerende statistikker for Titanic</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#pivot_wider"><i class="fa fa-check"></i><b>7.4.1</b> <code>pivot_wider()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.5" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#left_join-forbinde-dataframes"><i class="fa fa-check"></i><b>7.5</b> <code>left_join()</code>: forbinde dataframes</a>
+<ul>
+<li class="chapter" data-level="7.5.1" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#left_join-fra-dplyr-pakken"><i class="fa fa-check"></i><b>7.5.1</b> <code>left_join()</code> fra <code>dplyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.5.2" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#anvend-left_join-p%C3%A5-vores-datas%C3%A6t"><i class="fa fa-check"></i><b>7.5.2</b> Anvend <code>left_join()</code> på vores datasæt</a></li>
+</ul></li>
+<li class="chapter" data-level="7.6" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#problemstillinger-4"><i class="fa fa-check"></i><b>7.6</b> Problemstillinger</a></li>
+<li class="chapter" data-level="7.7" data-path="data2.html"><a href="data2.html?v=22bca6fc43e9.html#ekstra-links"><i class="fa fa-check"></i><b>7.7</b> Ekstra links</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bookdown.org/" target="_blank" rel="noopener">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./?v=3b16b11e7c64.html">Analyse og visualisering af biologiske datasæt – 2027</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="data" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Kapitel 6</span> Bearbejdning - tidyverse dag 1<a href="data.html?v=398be5f0b0ae.html#data" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><img src="plots/hex-tidyverse.png" alt="" width="15%" /></p>
+<p>“Du kan have data uden information, men du kan ikke have information uden data.” – Daniel Keys Moran</p>
+<div id="idéen-med-tidyverse" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> Idéen med tidyverse<a href="data.html?v=398be5f0b0ae.html#id%C3%A9en-med-tidyverse" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Tidyverse</strong> er en samling af pakker i R, som man bruger til at bearbejde datasæt. Formålet er ikke nødvendigvis at erstatte funktionaliteten i base-pakken, men at bygge videre på den. Vi kommer til at se i detaljer, at <strong>tidyverse</strong> faktisk deler mange af de samme principper som <strong>ggplot2</strong> – men i stedet for at bruge <code>+</code> til at opbygge komponenter i et plot, bruger man <code>%&gt;%</code> (udtales ‘pipe’) til at kæde forskellige funktioner sammen.</p>
+<div class="float">
+<img src="plots/tidyverse2_packages.png" style="width:45.0%" alt="Most common tidyverse packages" />
+<div class="figcaption">Most common tidyverse packages</div>
+</div>
+<p><strong>Læringsmål og tjekliste</strong></p>
+<div class="goals">
+<p>I skal være i stand til at:</p>
+<ul>
+<li>Beskrive overordnet, hvad R-pakken <code>tidyverse</code> kan bruges til.</li>
+<li>Beskrive en <strong>tibble</strong> og genkende, hvornår et datasæt betragtes som “tidy”.</li>
+<li>Bruge nogle centrale <code>tidyverse</code>-funktioner til at bearbejde data (<code>filter()</code>, <code>select()</code>, <code>mutate()</code>, <code>rename()</code>, <code>arrange()</code>, <code>recode()</code>).</li>
+<li>Bruge <code>%&gt;%</code>-pipen til at kæde <code>tidyverse</code>-funktioner sammen og overføre data til et plot.</li>
+</ul>
+</div>
+<div class="checklist">
+<p>Tjekliste til Kapitel 6: bearbejdning med tidyverse (dag 1)</p>
+<ul>
+<li>Læs “Principper for ‘tidy’ data” og “Lidt om tibbles”</li>
+<li>Se videoerne</li>
+<li>Kig igennem kursusnotaterne</li>
+<li>Lav “Quiz tidyverse dag 1”</li>
+<li>Gå igennem problemstillingerne</li>
+</ul>
+</div>
+</div>
+<div id="videoressourcer-2" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Videoressourcer<a href="data.html?v=398be5f0b0ae.html#videoressourcer-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<!-- * Video 1 - introduktion til uge, hvad er den `tidyverse`-pakke? Hvad er en tibble? -->
+<!-- Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/547107062 -->
+<!-- ```{r,echo=FALSE} -->
+<!-- library("vembedr") -->
+<!-- embed_url("https://vimeo.com/547107062") -->
+<!-- ``` -->
+<ul>
+<li><p><strong>Start med at læse “Principper for ‘tidy’ data” og “Lidt om tibbles” nedenfor, og se derefter følgende videoer.</strong></p></li>
+<li><p>Video 1: Ryd op i datasættet <code>titanic</code> med <code>select()</code> og <code>drop_na()</code></p></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/706266697" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<!-- * Video 3 - introduktion til `%>%`  -->
+<!-- Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/546910781 -->
+<!-- ```{r,echo=FALSE} -->
+<!-- library("vembedr") -->
+<!-- embed_url("https://vimeo.com/546910781") -->
+<!-- ``` -->
+<ul>
+<li>Video 2: <code>tidyverse</code>-funktioner: <code>select()</code> og <code>filter()</code></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/705136725" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<ul>
+<li>Video 3: Flere <code>tidyverse</code>-funktioner:
+<ul>
+<li>Oprette en ny kolonne med <code>mutate()</code></li>
+<li>Ændre variabelnavne med <code>rename()</code></li>
+<li>Ændre på værdierne med <code>recode()</code></li>
+<li>Ændre rækkefølgen af observationerne med <code>arrange()</code></li>
+<li>Bruge <code>tidyverse</code>-kommandoer som input i <code>ggplot2</code></li>
+</ul></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/706266885" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+</div>
+<div id="oversigt-over-pakker" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> Oversigt over pakker<a href="data.html?v=398be5f0b0ae.html#oversigt-over-pakker" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Lad os starte med at indlæse pakken <strong>tidyverse</strong>. Vær opmærksom på, at hvis du ikke allerede har pakken på din computer, kan det tage lidt tid at installere den, fordi <strong>tidyverse</strong> er afhængig af mange andre pakker, som også skal installeres eller opdateres. <strong>Hvis du allerede har pakken installeret, men oplever problemer, skal du tjekke, om du har den seneste version af pakkerne og R på dit system.</strong></p>
+<div class="sourceCode" id="cb281"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb281-1"><a href="data.html?v=398be5f0b0ae.html#cb281-1" tabindex="-1"></a><span class="co">#install.packages(&quot;tidyverse)</span></span>
+<span id="cb281-2"><a href="data.html?v=398be5f0b0ae.html#cb281-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<p>Du kan se, at <code>tidyverse</code> ikke kun er én, men otte pakker, som blev indlæst i R. Det er muligt at indlæse hver pakke individuelt ved at bruge f.eks. <code>library(dplyr)</code>, men det er meget bekvemt at indlæse dem alle på én gang ved at bruge <code>library(tidyverse)</code>. Her er en kort beskrivelse af hver pakke:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pakke</th>
+<th>Kort beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>readr</code></td>
+<td>Indlæsning af data</td>
+</tr>
+<tr class="even">
+<td><code>ggplot2</code></td>
+<td>Plotning af data</td>
+</tr>
+<tr class="odd">
+<td><code>tibble</code></td>
+<td>Oprettelse af “tibbles” – <strong><em>tidyverse</em></strong>’s svar på datarammer (<code>data.frame</code>).</td>
+</tr>
+<tr class="even">
+<td><code>tidyr</code></td>
+<td>Transformation af data til forskellige formater (f.eks. fra ‘long’- til ‘wide’-format eller omvendt)</td>
+</tr>
+<tr class="odd">
+<td><code>purrr</code></td>
+<td>Funktionel programmering (“functional programming”)</td>
+</tr>
+<tr class="even">
+<td><code>dplyr</code></td>
+<td>Bearbejdning af tibbles – valg af delmængder, oprettelse af nye variabler, beregning af oversigtsstatistikker osv.</td>
+</tr>
+<tr class="odd">
+<td><code>stringr</code></td>
+<td>Bearbejdning af tekststrenge (ikke en del af kurset)</td>
+</tr>
+<tr class="even">
+<td><code>forcats</code></td>
+<td>Håndtering af faktorvariabler (også kaldet kategoriske variabler)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="principper-for-tidy-data" class="section level2 hasAnchor" number="6.4">
+<h2><span class="header-section-number">6.4</span> Principper for ‘tidy’ data<a href="data.html?v=398be5f0b0ae.html#principper-for-tidy-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Idéen bag <strong>tidyverse</strong> er, at hvis alle datasæt følger præcis den samme struktur, så er det enkelt at bearbejde dem på præcis den samme strukturerede måde med de samme funktioner. Et datasæt med denne struktur kaldes “tidy data”. For at betragte et datasæt som “tidy” skal det opfylde tre kriterier:</p>
+<ul>
+<li>Hver variabel i datasættet har sin egen kolonne</li>
+<li>Hver observation i datasættet har sin egen række</li>
+<li>Hver værdi i datasættet har sin egen celle</li>
+</ul>
+<p>Et godt eksempel på et datasæt i <strong>tidy format</strong> er <code>iris</code>-datasættet:</p>
+<div class="sourceCode" id="cb282"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb282-1"><a href="data.html?v=398be5f0b0ae.html#cb282-1" tabindex="-1"></a><span class="fu">data</span>(iris)</span>
+<span id="cb282-2"><a href="data.html?v=398be5f0b0ae.html#cb282-2" tabindex="-1"></a><span class="fu">head</span>(iris)</span></code></pre></div>
+<pre><code>##   Sepal.Length Sepal.Width Petal.Length Petal.Width Species
+## 1          5.1         3.5          1.4         0.2  setosa
+## 2          4.9         3.0          1.4         0.2  setosa
+## 3          4.7         3.2          1.3         0.2  setosa
+## 4          4.6         3.1          1.5         0.2  setosa
+## 5          5.0         3.6          1.4         0.2  setosa
+## 6          5.4         3.9          1.7         0.4  setosa</code></pre>
+<p>I datasættet har hver variabel (<code>Sepal.Length</code>, <code>Sepal.Width</code>, <code>Petal.Length</code>, <code>Petal.Width</code> og <code>Species</code>) sin egen kolonne, og hver observation (f.eks. observation 1, 2, 3 osv.) har sin egen række. Derudover har hver celle sin egen værdi, hvilket gør datasættet meget overskueligt og let at forstå bare ved at se på det.</p>
+<div class="float">
+<img src="plots/tidy-1.png" style="width:100.0%" alt="Principper for tidy data" />
+<div class="figcaption">Principper for tidy data</div>
+</div>
+<p>Det forholder sig sådan, at de fleste datasæt i dette kursus hører til kategorien “tidy data”, især i disse notater, hvor vi bruger en del af de indbyggede datasæt. Nogle gange er det dog nødvendigt at transformere et datasæt til “tidy data”. R-pakkerne <strong>dplyr</strong> og <strong>tidyr</strong> er velegnede til at hjælpe med at transformere et datasæt til “tidy data”. Derefter kan man analysere datasættet på den sædvanlige måde. Bemærk dog, at bare fordi et datasæt er “tidy”, betyder det ikke nødvendigvis, at det er klar til analysen. Der kan stadig være behov for yderligere bearbejdning med pakkerne <strong>dplyr</strong> og <strong>tidyr</strong> – f.eks. for at fjerne <code>NA</code>-værdier.</p>
+</div>
+<div id="lidt-om-tibbles" class="section level2 hasAnchor" number="6.5">
+<h2><span class="header-section-number">6.5</span> Lidt om <code>tibbles</code><a href="data.html?v=398be5f0b0ae.html#lidt-om-tibbles" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En <code>tibble</code> er <strong><em>tidyverse</em></strong>’s objekttype til at gemme informationer i tabelform og ligner <code>data.frame</code>-objektet fra base-R. Forskellene mellem disse er ikke altid synlige i praksis, men der er nogle forbedrede funktioner i en <code>tibble</code>. For eksempel bruger en <code>tibble</code> ikke <code>row.names</code>, og når man udskriver en <code>tibble</code> i R Markdown, får man lidt ekstra oplysninger såsom dimensioner og datatyper. Det er vigtigt at bemærke, at de fleste <code>tidyverse</code>-funktioner fungerer lige så godt, uanset om man bruger en <code>tibble</code> eller en <code>data.frame</code>. Fremover anvender vi i vores tekster ordet “dataframe” for både base-R <code>data.frame</code>- og <code>tibble</code>-objekter.</p>
+<p>Man kan oprette sin egen <code>tibble</code> på samme måde som en <code>data.frame</code>.</p>
+<div class="sourceCode" id="cb284"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb284-1"><a href="data.html?v=398be5f0b0ae.html#cb284-1" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>))</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##       x y    
+##   &lt;int&gt; &lt;chr&gt;
+## 1     1 a    
+## 2     2 b    
+## 3     3 c</code></pre>
+<p>Man kan også oprette en <code>tribble</code>, som er det samme som en <code>tibble</code>, men har en lidt anderledes måde at indtaste data på. For eksempel svarer følgende til den tidligere <code>tibble</code>:</p>
+<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="data.html?v=398be5f0b0ae.html#cb286-1" tabindex="-1"></a><span class="fu">tribble</span>(<span class="sc">~</span>x, <span class="sc">~</span>y,</span>
+<span id="cb286-2"><a href="data.html?v=398be5f0b0ae.html#cb286-2" tabindex="-1"></a>       <span class="dv">1</span>, <span class="st">&quot;a&quot;</span>,</span>
+<span id="cb286-3"><a href="data.html?v=398be5f0b0ae.html#cb286-3" tabindex="-1"></a>       <span class="dv">2</span>, <span class="st">&quot;b&quot;</span>,</span>
+<span id="cb286-4"><a href="data.html?v=398be5f0b0ae.html#cb286-4" tabindex="-1"></a>       <span class="dv">3</span>, <span class="st">&quot;c&quot;</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##       x y    
+##   &lt;dbl&gt; &lt;chr&gt;
+## 1     1 a    
+## 2     2 b    
+## 3     3 c</code></pre>
+<p>Man kan omdanne en <code>data.frame</code> til en <code>tibble</code> ved at bruge funktionen <code>as_tibble()</code>, som vist nedenfor:</p>
+<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="data.html?v=398be5f0b0ae.html#cb288-1" tabindex="-1"></a><span class="fu">as_tibble</span>(iris)</span></code></pre></div>
+<pre><code>## # A tibble: 150 × 5
+##    Sepal.Length Sepal.Width Petal.Length Petal.Width Species
+##           &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;       &lt;dbl&gt; &lt;fct&gt;  
+##  1          5.1         3.5          1.4         0.2 setosa 
+##  2          4.9         3            1.4         0.2 setosa 
+##  3          4.7         3.2          1.3         0.2 setosa 
+##  4          4.6         3.1          1.5         0.2 setosa 
+##  5          5           3.6          1.4         0.2 setosa 
+##  6          5.4         3.9          1.7         0.4 setosa 
+##  7          4.6         3.4          1.4         0.3 setosa 
+##  8          5           3.4          1.5         0.2 setosa 
+##  9          4.4         2.9          1.4         0.2 setosa 
+## 10          4.9         3.1          1.5         0.1 setosa 
+## # ℹ 140 more rows</code></pre>
+</div>
+<div id="transition-fra-base-r-til-tidyverse" class="section level2 hasAnchor" number="6.6">
+<h2><span class="header-section-number">6.6</span> Transition fra base-R til tidyverse<a href="data.html?v=398be5f0b0ae.html#transition-fra-base-r-til-tidyverse" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Vi introducerer <strong>tidyverse</strong> med et meget berømt datasæt kaldet <strong>Titanic</strong>. Det er ikke biologiske data, men det er stadig ret interessant og spændende at arbejde med.</p>
+<p><strong>Titanic</strong>-datasættet er blevet brugt som en del af en åben konkurrence på Kaggle, hvor mindst 31.000 personer hidtil har arbejdet på at lave den bedste model til at forudsige, hvem der overlevede katastrofen. Du kan læse mere om baggrunden for datasættet og konkurrencen på dette link: <a href="https://www.kaggle.com/c/titanic" class="uri">https://www.kaggle.com/c/titanic</a>.</p>
+<div id="om-titanic-datasættet" class="section level3 hasAnchor" number="6.6.1">
+<h3><span class="header-section-number">6.6.1</span> Om <strong>Titanic</strong>-datasættet<a href="data.html?v=398be5f0b0ae.html#om-titanic-datas%C3%A6ttet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan downloade datasættet, der hedder <code>titanic_train</code>, direkte fra Kaggle. Men der er faktisk en R-pakke kaldet <code>titanic</code>, som gør det mere bekvemt og tilgængeligt:</p>
+<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="data.html?v=398be5f0b0ae.html#cb290-1" tabindex="-1"></a><span class="co">#install.packages(&quot;titanic&quot;) #hvis ikke allerede installerede</span></span>
+<span id="cb290-2"><a href="data.html?v=398be5f0b0ae.html#cb290-2" tabindex="-1"></a><span class="fu">library</span>(titanic)</span></code></pre></div>
+<p>Her er beskrivelsen af pakken:</p>
+<p><em><strong>titanic</strong> is an R package containing data sets providing information on the fate of passengers on the fatal maiden voyage of the ocean liner “Titanic”, summarized according to economic status (class), sex, age and survival. These data sets are often used as an introduction to machine learning on Kaggle.</em></p>
+<p>Vi vil gerne bruge <code>titanic_train</code>-datasættet, fordi det er det datasæt, der bliver brugt på Kaggle til at træne maskinlæringsmodeller (som derefter bliver testet på <code>titanic_test</code>-datasættet for at evaluere, hvor god modellen er). For at gøre analyserne nemmere omdøber vi <code>titanic_train</code> til <code>titanic</code> og bruger funktionen <code>glimpse()</code> fra <code>dplyr</code>-pakken til at se på datasættet.</p>
+<div class="sourceCode" id="cb291"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb291-1"><a href="data.html?v=398be5f0b0ae.html#cb291-1" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(titanic_train)</span>
+<span id="cb291-2"><a href="data.html?v=398be5f0b0ae.html#cb291-2" tabindex="-1"></a><span class="fu">glimpse</span>(titanic)</span></code></pre></div>
+<pre><code>## Rows: 891
+## Columns: 12
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,…
+## $ Survived    &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 1, 3, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 2, 3, 3…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ Age         &lt;dbl&gt; 22, 38, 26, 35, 35, NA, 54, 2, 27, 14, 4, 58, 20, 39, 14, …
+## $ SibSp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 0, 1, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ Fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 8.4583, 51.8625,…
+## $ Cabin       &lt;chr&gt; &quot;&quot;, &quot;C85&quot;, &quot;&quot;, &quot;C123&quot;, &quot;&quot;, &quot;&quot;, &quot;E46&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;G6&quot;, &quot;C…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;Q&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<p>Vi har også kopieret forklaringer på alle variablerne her:</p>
+<ul>
+<li>PassengerId: unique index for each passenger</li>
+<li>Survived: Whether or not the passenger survived. 0 = No, 1 = Yes.</li>
+<li>Pclass: Ticket class: 1 = 1st Class, 2 = 2nd Class, 3 = 3rd Class.</li>
+<li>Name: A character string containing the name of each passenger.</li>
+<li>Sex: Character strings for passenger sex (“male”/ “female”).</li>
+<li>Age: Age in years.</li>
+<li>SibSp: The number of siblings/spouses aboard the titanic with the passenger</li>
+<li>Parch: The number of parents/children aboard the titanic with the passenger</li>
+<li>Ticket: Another character string containing the ticket ID of the passenger.</li>
+<li>Fare: The price paid for tickets in pounds Sterling (Keep in mind that unskilled workers made around 1 pound a week - these were expensive tickets!)</li>
+<li>Cabin: The cabin number of the passengers (character).</li>
+<li>Embarked: Where passengers boarded the titanic. (C = Cherbourg, Q = Queenstown, S = Southampton).</li>
+</ul>
+</div>
+<div id="titanic-rengøring" class="section level3 hasAnchor" number="6.6.2">
+<h3><span class="header-section-number">6.6.2</span> Titanic: Rengøring<a href="data.html?v=398be5f0b0ae.html#titanic-reng%C3%B8ring" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Før vi kan fortsætte med analysen, er der noget oprydning, der skal foretages i datasættet. Vi kan se ud fra <code>glimpse(titanic)</code>-kommandoen, at der er 891 observationer. De fleste passagerer (687) har faktisk ingen oplysninger i variablen <code>Cabin</code>:</p>
+<div class="sourceCode" id="cb293"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb293-1"><a href="data.html?v=398be5f0b0ae.html#cb293-1" tabindex="-1"></a><span class="fu">sum</span>(titanic<span class="sc">$</span>Cabin <span class="sc">==</span> <span class="st">&quot;&quot;</span>) <span class="co"># ingen information i variablen &#39;Cabin&#39;</span></span></code></pre></div>
+<pre><code>## [1] 687</code></pre>
+<p>Andre passagerer har mere end én kahyt (“cabin”). Det ser ikke særlig <strong>tidy</strong> ud, og det er heller ikke særlig relevant for analysen, så vi vælger at fjerne hele kolonnen med funktionen <code>select()</code>:</p>
+<div class="sourceCode" id="cb295"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb295-1"><a href="data.html?v=398be5f0b0ae.html#cb295-1" tabindex="-1"></a>titanic_no_cabin <span class="ot">&lt;-</span> <span class="fu">select</span>(titanic, <span class="sc">-</span>Cabin) </span></code></pre></div>
+<p><code>select()</code> er en af de grundlæggende funktioner i <strong>tidyverse</strong>. Her angiver vi, hvilke kolonner vi ønsker at beholde eller fjerne fra datasættet. I dette tilfælde har vi specificeret <code>-Cabin</code>, hvilket betyder, at vi ønsker at fjerne variablen <code>Cabin</code>, mens vi beholder resten af kolonnerne. Prøv selv at køre <code>select(titanic, Cabin)</code> i stedet – kun variablen <code>Cabin</code> er tilbage, mens resten af variablerne er fjernet.</p>
+<div class="sourceCode" id="cb296"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb296-1"><a href="data.html?v=398be5f0b0ae.html#cb296-1" tabindex="-1"></a><span class="fu">glimpse</span>(titanic_no_cabin)</span></code></pre></div>
+<pre><code>## Rows: 891
+## Columns: 11
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,…
+## $ Survived    &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 1, 3, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 2, 3, 3…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ Age         &lt;dbl&gt; 22, 38, 26, 35, 35, NA, 54, 2, 27, 14, 4, 58, 20, 39, 14, …
+## $ SibSp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 0, 1, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ Fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 8.4583, 51.8625,…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;Q&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<p>Det næste skridt er at undersøge, om der er manglende værdier i datasættet – “not available” eller kort <code>NA</code>. Som det fremgår af følgende kode, har de fleste variabler ingen <code>NA</code>-værdier, mens variablen <code>Age</code> har 177.</p>
+<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="data.html?v=398be5f0b0ae.html#cb298-1" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(titanic_no_cabin))</span></code></pre></div>
+<pre><code>## PassengerId    Survived      Pclass        Name         Sex         Age 
+##           0           0           0           0           0         177 
+##       SibSp       Parch      Ticket        Fare    Embarked 
+##           0           0           0           0           0</code></pre>
+<p>Her vælger vi at fjerne alle passagerer med manglende aldersoplysninger (<code>NA</code>) i stedet for at estimere eller imputere deres alder. Til dette formål bruger vi funktionen <code>drop_na()</code>, som fjerner alle observationer/rækker, der indeholder <code>NA</code> i mindst én variabel.</p>
+<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="data.html?v=398be5f0b0ae.html#cb300-1" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(titanic_no_cabin)</span>
+<span id="cb300-2"><a href="data.html?v=398be5f0b0ae.html#cb300-2" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(titanic_clean))</span></code></pre></div>
+<pre><code>## PassengerId    Survived      Pclass        Name         Sex         Age 
+##           0           0           0           0           0           0 
+##       SibSp       Parch      Ticket        Fare    Embarked 
+##           0           0           0           0           0</code></pre>
+<p>Nu kan vi tjekke, hvor mange observationer og variabler der er tilbage.</p>
+<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="data.html?v=398be5f0b0ae.html#cb302-1" tabindex="-1"></a><span class="fu">glimpse</span>(titanic_clean)</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 11
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ Survived    &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 1, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 3, 2, 2, 3…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ Age         &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55, …
+## $ SibSp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 1, 0, 0, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ Fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 51.8625, 21.0750…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<p>Vi har beholdt 714 observationer og 11 variabler, og datasættet opfylder kravene for at være <strong>tidy</strong>.</p>
+</div>
+<div id="pipe" class="section level3 hasAnchor" number="6.6.3">
+<h3><span class="header-section-number">6.6.3</span> Pipe<a href="data.html?v=398be5f0b0ae.html#pipe" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan faktisk opnå det samme som i ovenstående eksempel ved at bruge pipen <code>%&gt;%</code>:</p>
+<div class="sourceCode" id="cb304"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb304-1"><a href="data.html?v=398be5f0b0ae.html#cb304-1" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> titanic <span class="sc">%&gt;%</span> <span class="co"># vi tager titanic-datasættet</span></span>
+<span id="cb304-2"><a href="data.html?v=398be5f0b0ae.html#cb304-2" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>Cabin) <span class="sc">%&gt;%</span> <span class="co"># udvælger de ønskede kolonner</span></span>
+<span id="cb304-3"><a href="data.html?v=398be5f0b0ae.html#cb304-3" tabindex="-1"></a>    <span class="fu">drop_na</span>() <span class="co"># fjerner alle observationer med manglende værdier</span></span></code></pre></div>
+<p>Man bruger pipen <code>%&gt;%</code> til at kombinere forskellige <code>tidyverse</code>-funktioner i samme kommando. Linjen slutter med <code>%&gt;%</code>, som fortæller, at vi skal bruge resultatet fra den foregående linje som input i den næste linje. Logikken er således, at vi starter med en dataframe, udfører én handling ad gangen og slutter med en ny dataframe (som vi kan gemme med <code>&lt;-</code>).</p>
+<p>Bemærk, at denne proces ligner den, man bruger i <strong>ggplot2</strong>, men forskellen er, at man bruger <code>%&gt;%</code> i stedet for <code>+</code>. Bemærk også, at vi skriver koden over flere linjer ligesom i <strong>ggplot2</strong>. Det er ikke et krav, men det gør det nemmere at læse og forstå koden.</p>
+<p>For at illustrere logikken kan man se, at følgende to linjer svarer til hinanden:</p>
+<div class="sourceCode" id="cb305"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb305-1"><a href="data.html?v=398be5f0b0ae.html#cb305-1" tabindex="-1"></a><span class="co">#tag x og anvend en funktion f</span></span>
+<span id="cb305-2"><a href="data.html?v=398be5f0b0ae.html#cb305-2" tabindex="-1"></a><span class="fu">f</span>(x)    <span class="co">#traditionelt tilgang</span></span>
+<span id="cb305-3"><a href="data.html?v=398be5f0b0ae.html#cb305-3" tabindex="-1"></a>x <span class="sc">%&gt;%</span> f <span class="co">#tidyverse tilgang</span></span></code></pre></div>
+<p>I begge tilfælde starter vi med <code>x</code> og anvender derefter funktionen <code>f</code> på <code>x</code>. En stor fordel ved <strong>tidyverse</strong>-tilgangen er, at 1) man undgår at bruge mange parenteser, når man har flere funktioner, og at 2) funktionernes rækkefølge læses fra venstre til højre i stedet for omvendt, som i følgende eksempel:</p>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="data.html?v=398be5f0b0ae.html#cb306-1" tabindex="-1"></a><span class="co">#tag x, anvend f, så g og til sidst h</span></span>
+<span id="cb306-2"><a href="data.html?v=398be5f0b0ae.html#cb306-2" tabindex="-1"></a><span class="fu">h</span>(<span class="fu">g</span>(<span class="fu">f</span>(x)))          <span class="co">#traditionelt tilgang</span></span>
+<span id="cb306-3"><a href="data.html?v=398be5f0b0ae.html#cb306-3" tabindex="-1"></a>x <span class="sc">%&gt;%</span> f <span class="sc">%&gt;%</span> g <span class="sc">%&gt;%</span> h <span class="co">#tidyverse tilgang</span></span></code></pre></div>
+<p>På samme måde som i vores oprydning af <code>titanic</code> kan man både indlejre funktionen <code>select()</code> i <code>drop_na()</code> eller bruge <code>tidyverse</code>-tilgangen – begge eksempler giver samme resultat: Først fjerner vi kolonnen <code>Cabin</code> ved hjælp af <code>select()</code>, og derefter fjerner vi alle rækker, som har mindst én <code>NA</code>, ved hjælp af <code>drop_na()</code>.</p>
+<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="data.html?v=398be5f0b0ae.html#cb307-1" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(<span class="fu">select</span>(titanic,<span class="sc">-</span>Cabin))</span>
+<span id="cb307-2"><a href="data.html?v=398be5f0b0ae.html#cb307-2" tabindex="-1"></a></span>
+<span id="cb307-3"><a href="data.html?v=398be5f0b0ae.html#cb307-3" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> titanic <span class="sc">%&gt;%</span> </span>
+<span id="cb307-4"><a href="data.html?v=398be5f0b0ae.html#cb307-4" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>Cabin) <span class="sc">%&gt;%</span></span>
+<span id="cb307-5"><a href="data.html?v=398be5f0b0ae.html#cb307-5" tabindex="-1"></a>    <span class="fu">drop_na</span>() </span></code></pre></div>
+</div>
+</div>
+<div id="bearbejdning-af-data-dplyr" class="section level2 hasAnchor" number="6.7">
+<h2><span class="header-section-number">6.7</span> Bearbejdning af data: <code>dplyr</code><a href="data.html?v=398be5f0b0ae.html#bearbejdning-af-data-dplyr" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Pakken <code>dplyr</code> er nok den mest anvendte pakke til at bearbejde dataframes. Vi gennemgår nogle af de mest almindelige muligheder med pakken, og der findes også et “cheatsheet”, som du kan downloade som reference: <a href="https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf" class="uri">https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf</a>. Vi starter med følgende funktioner og dækker flere gennem de forskellige øvelser og øvrige emner:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>dplyr verbs</th>
+<th>beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>select()</code></td>
+<td>udvælge kolonner (<em>variabler</em>)</td>
+</tr>
+<tr class="even">
+<td><code>filter()</code></td>
+<td>udvælge rækker (<em>observationer</em>)</td>
+</tr>
+<tr class="odd">
+<td><code>arrange()</code></td>
+<td>sortere rækker</td>
+</tr>
+<tr class="even">
+<td><code>mutate()</code></td>
+<td>tilføje nye eller ændre eksisterende kolonner</td>
+</tr>
+<tr class="odd">
+<td><code>rename()</code></td>
+<td>ændre variablers navne</td>
+</tr>
+<tr class="even">
+<td><code>recode()</code></td>
+<td>ændre selve værdierne i en variabel</td>
+</tr>
+<tr class="odd">
+<td><code>group_by()</code></td>
+<td>opdele datasættet efter en variabel</td>
+</tr>
+<tr class="even">
+<td><code>summarise()</code></td>
+<td>sammenfatte (aggregere) rækker, bruges ofte sammen med <code>group_by()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Bemærk, at alle disse funktioner tager udgangspunkt i en dataframe, og man får altid en ny dataframe som output. Ved at kunne bruge disse funktioner og kombinere dem (ved hjælp af <code>%&gt;%</code>) kan man nemt bearbejde næsten alle dataframes.</p>
+<div id="dplyr-verbs-select" class="section level3 hasAnchor" number="6.7.1">
+<h3><span class="header-section-number">6.7.1</span> dplyr verbs: <code>select()</code><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-select" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Som vi lige har set ovenfor, udvælger man med <code>select()</code> bestemte <strong>variabler</strong> i en dataframe. Vi kan vælge at beholde, fjerne eller ændre rækkefølgen af variablerne. Som et eksempel kan vi nøjes med at beholde variablerne <code>Name</code> og <code>Age</code> i <code>titanic_clean</code>-dataframen ved at bruge følgende kode:</p>
+<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="data.html?v=398be5f0b0ae.html#cb308-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb308-2"><a href="data.html?v=398be5f0b0ae.html#cb308-2" tabindex="-1"></a>  <span class="fu">select</span>(Name, Age) <span class="sc">%&gt;%</span></span>
+<span id="cb308-3"><a href="data.html?v=398be5f0b0ae.html#cb308-3" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 2
+## $ Name &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Florence …
+## $ Age  &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55, 2, 31, …</code></pre>
+<p>Hvis vi ønsker at fjerne en variabel fra en dataframe, kan vi bruge et minustegn. I nedenstående eksempel fjerner vi <code>Name</code> og <code>Age</code> fra <code>titanic_clean</code>-dataframen:</p>
+<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="data.html?v=398be5f0b0ae.html#cb310-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb310-2"><a href="data.html?v=398be5f0b0ae.html#cb310-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Name, <span class="sc">-</span>Age) <span class="sc">%&gt;%</span></span>
+<span id="cb310-3"><a href="data.html?v=398be5f0b0ae.html#cb310-3" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 9
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ Survived    &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 1, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 3, 2, 2, 3…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ SibSp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 1, 0, 0, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ Fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 51.8625, 21.0750…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<div id="hjælpefunktioner-til-select" class="section level4 hasAnchor" number="6.7.1.1">
+<h4><span class="header-section-number">6.7.1.1</span> Hjælpefunktioner til <code>select()</code><a href="data.html?v=398be5f0b0ae.html#hj%C3%A6lpefunktioner-til-select" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Hjælpefunktioner til funktionen <code>select()</code> kan være nyttige, hvis man vil udvælge bestemte variabler efter visse kriterier. Nedenfor har jeg samlet nogle (men ikke alle!) hjælpefunktioner og inddrager eksempler med dem i problemstillingerne.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>select-hjælpefunktion</th>
+<th>beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>starts_with()</code></td>
+<td>starter med et særligt præfiks</td>
+</tr>
+<tr class="even">
+<td><code>ends_with()</code></td>
+<td>slutter med et særligt suffiks</td>
+</tr>
+<tr class="odd">
+<td><code>contains()</code></td>
+<td>indeholder en defineret tekststreng</td>
+</tr>
+<tr class="even">
+<td><code>matches()</code></td>
+<td>matcher et regulært udtryk</td>
+</tr>
+<tr class="odd">
+<td><code>num_range()</code></td>
+<td>et numerisk interval såsom x01, x02, x03</td>
+</tr>
+<tr class="even">
+<td><code>one_of()</code></td>
+<td>variabler i en karaktervektor</td>
+</tr>
+<tr class="odd">
+<td><code>everything()</code></td>
+<td>alle variabler</td>
+</tr>
+<tr class="even">
+<td><code>where()</code></td>
+<td>tager en funktion og returnerer alle variabler, hvor funktionen returnerer <code>TRUE</code></td>
+</tr>
+</tbody>
+</table>
+<p>For eksempel:</p>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="data.html?v=398be5f0b0ae.html#cb312-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;P&quot;</span>))</span></code></pre></div>
+<pre><code>## # A tibble: 714 × 3
+##    PassengerId Pclass Parch
+##          &lt;int&gt;  &lt;int&gt; &lt;int&gt;
+##  1           1      3     0
+##  2           2      1     0
+##  3           3      3     0
+##  4           4      1     0
+##  5           5      3     0
+##  6           7      1     0
+##  7           8      3     1
+##  8           9      3     2
+##  9          10      2     0
+## 10          11      3     1
+## # ℹ 704 more rows</code></pre>
+<p>Specielt brugbar til statistiske metoder, der kun kræver numeriske variabler, er <code>where()</code>, når den kombineres med <code>is.numeric</code>. For eksempel udvælger man i følgende kode kun numeriske variabler fra datasættet <code>titanic_clean</code>:</p>
+<div class="sourceCode" id="cb314"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb314-1"><a href="data.html?v=398be5f0b0ae.html#cb314-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">where</span>(is.numeric))</span></code></pre></div>
+<pre><code>## # A tibble: 714 × 7
+##    PassengerId Survived Pclass   Age SibSp Parch  Fare
+##          &lt;int&gt;    &lt;int&gt;  &lt;int&gt; &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt;
+##  1           1        0      3    22     1     0  7.25
+##  2           2        1      1    38     1     0 71.3 
+##  3           3        1      3    26     0     0  7.92
+##  4           4        1      1    35     1     0 53.1 
+##  5           5        0      3    35     0     0  8.05
+##  6           7        0      1    54     0     0 51.9 
+##  7           8        0      3     2     3     1 21.1 
+##  8           9        1      3    27     0     2 11.1 
+##  9          10        1      2    14     1     0 30.1 
+## 10          11        1      3     4     1     1 16.7 
+## # ℹ 704 more rows</code></pre>
+</div>
+</div>
+<div id="dplyr-verbs-filter" class="section level3 hasAnchor" number="6.7.2">
+<h3><span class="header-section-number">6.7.2</span> dplyr verbs: <code>filter()</code><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-filter" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Med funktionen <code>select()</code> udvælger man bestemte <strong>variabler</strong> gemt i kolonner. Til gengæld anvender man funktionen <code>filter()</code> til at udvælge bestemte <strong>observationer</strong> fordelt på rækker i en dataframe. I nedenstående eksempel beholder vi kun de rækker, hvor variablen <code>Age</code> er 50. Bemærk, at vi bevarer alle andre variabler i dataframen.</p>
+<div class="sourceCode" id="cb316"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb316-1"><a href="data.html?v=398be5f0b0ae.html#cb316-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb316-2"><a href="data.html?v=398be5f0b0ae.html#cb316-2" tabindex="-1"></a>  <span class="fu">filter</span>(Age <span class="sc">==</span> <span class="dv">50</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb316-3"><a href="data.html?v=398be5f0b0ae.html#cb316-3" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 10
+## Columns: 11
+## $ PassengerId &lt;int&gt; 178, 260, 300, 435, 459, 483, 527, 545, 661, 724
+## $ Survived    &lt;int&gt; 0, 1, 1, 0, 1, 0, 1, 0, 1, 0
+## $ Pclass      &lt;int&gt; 1, 2, 1, 1, 2, 3, 2, 1, 1, 2
+## $ Name        &lt;chr&gt; &quot;Isham, Miss. Ann Elizabeth&quot;, &quot;Parrish, Mrs. (Lutie Davis)…
+## $ Sex         &lt;chr&gt; &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;female&quot;, &quot;male&quot;, &quot;f…
+## $ Age         &lt;dbl&gt; 50, 50, 50, 50, 50, 50, 50, 50, 50, 50
+## $ SibSp       &lt;int&gt; 0, 0, 0, 1, 0, 0, 0, 1, 2, 0
+## $ Parch       &lt;int&gt; 0, 1, 1, 0, 0, 0, 0, 0, 0, 0
+## $ Ticket      &lt;chr&gt; &quot;PC 17595&quot;, &quot;230433&quot;, &quot;PC 17558&quot;, &quot;13507&quot;, &quot;F.C.C. 13531&quot;,…
+## $ Fare        &lt;dbl&gt; 28.7125, 26.0000, 247.5208, 55.9000, 10.5000, 8.0500, 10.5…
+## $ Embarked    &lt;chr&gt; &quot;C&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;</code></pre>
+<p>Man kan også vælge et interval for en variabel – for eksempel hvis man vil udvælge alle, der er i halvtredserne:</p>
+<div class="sourceCode" id="cb318"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb318-1"><a href="data.html?v=398be5f0b0ae.html#cb318-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb318-2"><a href="data.html?v=398be5f0b0ae.html#cb318-2" tabindex="-1"></a>  <span class="fu">filter</span>(Age <span class="sc">&gt;=</span> <span class="dv">50</span> <span class="sc">&amp;</span> Age <span class="sc">&lt;</span> <span class="dv">60</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb318-3"><a href="data.html?v=398be5f0b0ae.html#cb318-3" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 11
+##   PassengerId Survived Pclass Name          Sex     Age SibSp Parch Ticket  Fare
+##         &lt;int&gt;    &lt;int&gt;  &lt;int&gt; &lt;chr&gt;         &lt;chr&gt; &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
+## 1           7        0      1 &quot;McCarthy, M… male     54     0     0 17463  51.9 
+## 2          12        1      1 &quot;Bonnell, Mi… fema…    58     0     0 113783 26.6 
+## 3          16        1      2 &quot;Hewlett, Mr… fema…    55     0     0 248706 16   
+## 4          95        0      3 &quot;Coxon, Mr. … male     59     0     0 364500  7.25
+## 5         125        0      1 &quot;White, Mr. … male     54     0     1 35281  77.3 
+## 6         151        0      2 &quot;Bateman, Re… male     51     0     0 S.O.P… 12.5 
+## # ℹ 1 more variable: Embarked &lt;chr&gt;</code></pre>
+<p>Man kan også kombinere betingelser fra forskellige kolonner; for eksempel udvælger vi i nedenstående eksempel alle personer, som er kvinder, <strong>og</strong> som rejste på første klasse:</p>
+<div class="sourceCode" id="cb320"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb320-1"><a href="data.html?v=398be5f0b0ae.html#cb320-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb320-2"><a href="data.html?v=398be5f0b0ae.html#cb320-2" tabindex="-1"></a>    <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">&#39;female&#39;</span> <span class="sc">&amp;</span> Pclass <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb320-3"><a href="data.html?v=398be5f0b0ae.html#cb320-3" tabindex="-1"></a>    <span class="fu">head</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 11
+##   PassengerId Survived Pclass Name          Sex     Age SibSp Parch Ticket  Fare
+##         &lt;int&gt;    &lt;int&gt;  &lt;int&gt; &lt;chr&gt;         &lt;chr&gt; &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;
+## 1           2        1      1 Cumings, Mrs… fema…    38     1     0 PC 17…  71.3
+## 2           4        1      1 Futrelle, Mr… fema…    35     1     0 113803  53.1
+## 3          12        1      1 Bonnell, Mis… fema…    58     0     0 113783  26.6
+## 4          53        1      1 Harper, Mrs.… fema…    49     1     0 PC 17…  76.7
+## 5          62        1      1 Icard, Miss.… fema…    38     0     0 113572  80  
+## 6          89        1      1 Fortune, Mis… fema…    23     3     2 19950  263  
+## # ℹ 1 more variable: Embarked &lt;chr&gt;</code></pre>
+<p>Vi kan også kombinere flere betingelser med forskellige operatorer. For eksempel udvælger vi i nedenstående eksempel personer, som er kvinder, <strong>og</strong> som rejste på <strong>enten</strong> første eller anden klasse, <strong>og</strong> som er <strong>i</strong> trediverne. Husk at sætte runde parenteser omkring de to <code>Pclass</code>-betingelser – prøv selv at fjerne dem og se, hvad der sker.</p>
+<div class="sourceCode" id="cb322"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb322-1"><a href="data.html?v=398be5f0b0ae.html#cb322-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb322-2"><a href="data.html?v=398be5f0b0ae.html#cb322-2" tabindex="-1"></a>    <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">&#39;female&#39;</span> <span class="sc">&amp;</span> (Pclass <span class="sc">==</span> <span class="dv">1</span> <span class="sc">|</span> Pclass <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">&amp;</span> Age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">30</span><span class="sc">:</span><span class="dv">39</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb322-3"><a href="data.html?v=398be5f0b0ae.html#cb322-3" tabindex="-1"></a>    <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 43
+## Columns: 11
+## $ PassengerId &lt;int&gt; 2, 4, 62, 99, 191, 212, 216, 219, 231, 258, 259, 270, 310,…
+## $ Survived    &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1…
+## $ Pclass      &lt;int&gt; 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 1, 2…
+## $ Name        &lt;chr&gt; &quot;Cumings, Mrs. John Bradley (Florence Briggs Thayer)&quot;, &quot;Fu…
+## $ Sex         &lt;chr&gt; &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;…
+## $ Age         &lt;dbl&gt; 38, 35, 38, 34, 32, 35, 31, 32, 35, 30, 35, 35, 30, 31, 30…
+## $ SibSp       &lt;int&gt; 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;PC 17599&quot;, &quot;113803&quot;, &quot;113572&quot;, &quot;231919&quot;, &quot;234604&quot;, &quot;F.C.C…
+## $ Fare        &lt;dbl&gt; 71.2833, 53.1000, 80.0000, 23.0000, 13.0000, 21.0000, 113.…
+## $ Embarked    &lt;chr&gt; &quot;C&quot;, &quot;S&quot;, &quot;&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;,…</code></pre>
+</div>
+<div id="sammenligningsoperatorer" class="section level3 hasAnchor" number="6.7.3">
+<h3><span class="header-section-number">6.7.3</span> Sammenligningsoperatorer<a href="data.html?v=398be5f0b0ae.html#sammenligningsoperatorer" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Her er en tabel over sammenligningsoperatorer, som kan bruges i både <code>filter()</code> og base-R (da konceptet er det samme, blot er syntaksen anderledes).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sammenligningsoperator</th>
+<th>Beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;</code></td>
+<td>mindre end</td>
+</tr>
+<tr class="even">
+<td><code>&gt;</code></td>
+<td>større end</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;=</code></td>
+<td>mindre end eller lig med</td>
+</tr>
+<tr class="even">
+<td><code>&gt;=</code></td>
+<td>større end eller lig med</td>
+</tr>
+<tr class="odd">
+<td><code>==</code></td>
+<td>lig med</td>
+</tr>
+<tr class="even">
+<td><code>!=</code></td>
+<td>forskellig fra</td>
+</tr>
+<tr class="odd">
+<td><code>&amp;</code></td>
+<td>og</td>
+</tr>
+<tr class="even">
+<td><code>%in%</code></td>
+<td>indeholdt i</td>
+</tr>
+<tr class="odd">
+<td><code>|</code></td>
+<td>eller</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="kombinere-filter-og-select" class="section level3 hasAnchor" number="6.7.4">
+<h3><span class="header-section-number">6.7.4</span> Kombinere <code>filter()</code> og <code>select()</code><a href="data.html?v=398be5f0b0ae.html#kombinere-filter-og-select" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan også kombinere <code>filter()</code> og <code>select()</code> i samme kommando, som i følgende eksempel:</p>
+<div class="sourceCode" id="cb324"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb324-1"><a href="data.html?v=398be5f0b0ae.html#cb324-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb324-2"><a href="data.html?v=398be5f0b0ae.html#cb324-2" tabindex="-1"></a>    <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">&#39;female&#39;</span> <span class="sc">&amp;</span> (Pclass <span class="sc">==</span> <span class="dv">1</span> <span class="sc">|</span> Pclass <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">&amp;</span> Age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">30</span><span class="sc">:</span><span class="dv">39</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb324-3"><a href="data.html?v=398be5f0b0ae.html#cb324-3" tabindex="-1"></a>    <span class="fu">select</span>(Name, Fare)  <span class="sc">%&gt;%</span> </span>
+<span id="cb324-4"><a href="data.html?v=398be5f0b0ae.html#cb324-4" tabindex="-1"></a>    <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 43
+## Columns: 2
+## $ Name &lt;chr&gt; &quot;Cumings, Mrs. John Bradley (Florence Briggs Thayer)&quot;, &quot;Futrelle,…
+## $ Fare &lt;dbl&gt; 71.2833, 53.1000, 80.0000, 23.0000, 13.0000, 21.0000, 113.2750, 7…</code></pre>
+<p>Bemærk, at man skal være opmærksom på rækkefølgen af de anvendte funktioner. Hvis man bytter rundt på <code>filter()</code> og <code>select()</code> i ovenstående eksempel, vil der opstå en fejl. Prøv selv at køre følgende kode:</p>
+<div class="sourceCode" id="cb326"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb326-1"><a href="data.html?v=398be5f0b0ae.html#cb326-1" tabindex="-1"></a><span class="do">##virker ikke!!!!!#####</span></span>
+<span id="cb326-2"><a href="data.html?v=398be5f0b0ae.html#cb326-2" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb326-3"><a href="data.html?v=398be5f0b0ae.html#cb326-3" tabindex="-1"></a>    <span class="fu">select</span>(Name, Fare)  <span class="sc">%&gt;%</span> </span>
+<span id="cb326-4"><a href="data.html?v=398be5f0b0ae.html#cb326-4" tabindex="-1"></a>    <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">&#39;female&#39;</span> <span class="sc">&amp;</span> (Pclass <span class="sc">==</span> <span class="dv">1</span> <span class="sc">|</span> Pclass <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">&amp;</span> Age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">30</span><span class="sc">:</span><span class="dv">39</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb326-5"><a href="data.html?v=398be5f0b0ae.html#cb326-5" tabindex="-1"></a>    <span class="fu">glimpse</span>()</span></code></pre></div>
+<p>Grunden til det er følgende: Hvis man først vælger kun at beholde variablerne <code>Name</code> og <code>Fare</code>, så er de øvrige variabler ikke længere tilgængelige i den resulterende dataframe, som sendes videre til funktionen <code>filter()</code>. Derfor kan man ikke filtrere på variablerne <code>Pclass</code>, <code>Sex</code> og <code>Age</code>.</p>
+</div>
+<div id="dplyr-verbs-mutate" class="section level3 hasAnchor" number="6.7.5">
+<h3><span class="header-section-number">6.7.5</span> dplyr verbs: <code>mutate()</code><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-mutate" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan bruge funktionen <code>mutate()</code> til at tilføje en ny variabel til en dataframe. I nedenstående eksempel opretter jeg en ny variabel med navnet <code>Adult</code>, der angiver, om personen betragtes som voksen (hvis vedkommende er mindst 18 år gammel).</p>
+<div class="sourceCode" id="cb327"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb327-1"><a href="data.html?v=398be5f0b0ae.html#cb327-1" tabindex="-1"></a>titanic_with_Adult <span class="ot">&lt;-</span> titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb327-2"><a href="data.html?v=398be5f0b0ae.html#cb327-2" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Adult =</span> Age<span class="sc">&gt;=</span><span class="dv">18</span>)</span>
+<span id="cb327-3"><a href="data.html?v=398be5f0b0ae.html#cb327-3" tabindex="-1"></a></span>
+<span id="cb327-4"><a href="data.html?v=398be5f0b0ae.html#cb327-4" tabindex="-1"></a>titanic_with_Adult <span class="sc">%&gt;%</span> <span class="fu">select</span>(Adult) <span class="sc">%&gt;%</span> <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 1
+## $ Adult &lt;lgl&gt; TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, T…</code></pre>
+<p>Så kan man se, at der var 601 voksne og 113 børn blandt passagererne på skibet.</p>
+<p>Bemærk, at vi gemmer resultatet som en ny dataframe, der hedder <code>titanic_with_Adult</code>, og derefter bruger vi <code>glimpse()</code> på det nye objekt <code>titanic_with_Adult</code> for at se, hvordan den nye dataframe ser ud. I de forudgående eksempler gemte vi ikke resultatet – vi brugte kun <code>glimpse()</code> til at vise resultatet på skærmen. Hvis du gerne vil arbejde videre med din resulterende dataframe, skal du huske at gemme den (ved hjælp af <code>&lt;-</code>-operatoren).</p>
+<p><strong>Funktionen <code>ifelse()</code> inden i <code>mutate()</code></strong></p>
+<p>Vi kan oprette variablen <code>Adult</code> på en mere informativ måde end blot med <code>TRUE</code> eller <code>FALSE</code>. Vi bruger funktionen <code>ifelse()</code> til at få teksten <code>"adult"</code>, hvis <code>Age&gt;=18</code> er sandt, og ellers får vi teksten <code>"child"</code>:</p>
+<div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="data.html?v=398be5f0b0ae.html#cb329-1" tabindex="-1"></a><span class="fu">ifelse</span>(Age<span class="sc">&gt;=</span><span class="dv">18</span>,<span class="st">&quot;adult&quot;</span>,<span class="st">&quot;child&quot;</span>)</span></code></pre></div>
+<p>Funktionen <code>ifelse()</code> bruges inden i <code>mutate()</code>-funktionen, fordi vi er i gang med at oprette en ny variabel – <code>Adult</code>. Funktionen <code>ifelse()</code> giver os mulighed for at definere, hvilke værdier den nye variabel skal indeholde.</p>
+<!-- mere informativ Adult kolonne -->
+<div class="sourceCode" id="cb330"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb330-1"><a href="data.html?v=398be5f0b0ae.html#cb330-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb330-2"><a href="data.html?v=398be5f0b0ae.html#cb330-2" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Adult =</span> <span class="fu">ifelse</span>(Age<span class="sc">&gt;=</span><span class="dv">18</span>,<span class="st">&quot;adult&quot;</span>,<span class="st">&quot;child&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb330-3"><a href="data.html?v=398be5f0b0ae.html#cb330-3" tabindex="-1"></a>    <span class="fu">select</span>(Age,Adult) <span class="sc">%&gt;%</span></span>
+<span id="cb330-4"><a href="data.html?v=398be5f0b0ae.html#cb330-4" tabindex="-1"></a>    <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 2
+## $ Age   &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55, 2, 31,…
+## $ Adult &lt;chr&gt; &quot;adult&quot;, &quot;adult&quot;, &quot;adult&quot;, &quot;adult&quot;, &quot;adult&quot;, &quot;adult&quot;, &quot;child&quot;, &quot;…</code></pre>
+<p>Så er variablen lidt mere sigende end før.</p>
+<p><strong><em>Opret nye variabler baseret på andre variabler</em></strong></p>
+<p>Man kan også oprette nye kolonner baseret på kombinationer af de eksisterende kolonner. For eksempel vil vi gerne have en ny kolonne, der viser summen af variablerne <code>Fare</code> og <code>Age</code>, én der viser gennemsnittet af de to variabler, og én der hedder <code>Fare_per_year</code>. Det vises i følgende eksempel:</p>
+<div class="sourceCode" id="cb332"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb332-1"><a href="data.html?v=398be5f0b0ae.html#cb332-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb332-2"><a href="data.html?v=398be5f0b0ae.html#cb332-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">&quot;Fare_Age_sum&quot;</span> <span class="ot">=</span> Fare <span class="sc">+</span> Age,</span>
+<span id="cb332-3"><a href="data.html?v=398be5f0b0ae.html#cb332-3" tabindex="-1"></a>         <span class="st">&quot;Fare_Age_mean&quot;</span> <span class="ot">=</span> Fare_Age_sum <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb332-4"><a href="data.html?v=398be5f0b0ae.html#cb332-4" tabindex="-1"></a>         <span class="st">&quot;Fare_per_year&quot;</span> <span class="ot">=</span> Fare <span class="sc">/</span> Age) <span class="sc">%&gt;%</span></span>
+<span id="cb332-5"><a href="data.html?v=398be5f0b0ae.html#cb332-5" tabindex="-1"></a>  <span class="fu">select</span>(Age, Fare, Fare_Age_sum, Fare_Age_mean, Fare_per_year) <span class="sc">%&gt;%</span></span>
+<span id="cb332-6"><a href="data.html?v=398be5f0b0ae.html#cb332-6" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 5
+## $ Age           &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55…
+## $ Fare          &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 51.8625, 21.07…
+## $ Fare_Age_sum  &lt;dbl&gt; 29.2500, 109.2833, 33.9250, 88.1000, 43.0500, 105.8625, …
+## $ Fare_Age_mean &lt;dbl&gt; 14.62500, 54.64165, 16.96250, 44.05000, 21.52500, 52.931…
+## $ Fare_per_year &lt;dbl&gt; 0.3295455, 1.8758763, 0.3048077, 1.5171429, 0.2300000, 0…</code></pre>
+<p>Det er klart, at fortolkningen af <code>Fare_Age_mean</code> måske ikke er særlig meningsfuld, men der findes mange situationer, hvor man gerne vil kombinere kolonner til relevante beregninger.</p>
+</div>
+<div id="rename" class="section level3 hasAnchor" number="6.7.6">
+<h3><span class="header-section-number">6.7.6</span> <code>rename()</code><a href="data.html?v=398be5f0b0ae.html#rename" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan bruge <code>rename()</code> til at ændre navnet på en eller flere variabler i datasættet. F.eks. bruger vi <code>rename()</code> til at give en variabel navnet <code>Years</code> i stedet for <code>Age</code> (bemærk, at variablen <code>Age</code> derefter ikke findes længere under det gamle navn).</p>
+<div class="sourceCode" id="cb334"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb334-1"><a href="data.html?v=398be5f0b0ae.html#cb334-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb334-2"><a href="data.html?v=398be5f0b0ae.html#cb334-2" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Years =</span> Age) <span class="sc">%&gt;%</span></span>
+<span id="cb334-3"><a href="data.html?v=398be5f0b0ae.html#cb334-3" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 11
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ Survived    &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 1, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 3, 2, 2, 3…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ Years       &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55, …
+## $ SibSp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 1, 0, 0, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ Fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 51.8625, 21.0750…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<p>Man kan også ændre navnene på flere kolonner på én gang. I følgende kode oversætter vi f.eks. variabelnavne fra engelsk til dansk:</p>
+<!-- Ændre navne på flere kolonner på én gang -->
+<div class="sourceCode" id="cb336"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb336-1"><a href="data.html?v=398be5f0b0ae.html#cb336-1" tabindex="-1"></a>titanic_clean_dansk <span class="ot">&lt;-</span> titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb336-2"><a href="data.html?v=398be5f0b0ae.html#cb336-2" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Overlevede =</span> Survived,</span>
+<span id="cb336-3"><a href="data.html?v=398be5f0b0ae.html#cb336-3" tabindex="-1"></a>         <span class="at">Navn =</span> Name,</span>
+<span id="cb336-4"><a href="data.html?v=398be5f0b0ae.html#cb336-4" tabindex="-1"></a>         <span class="at">Klasse =</span> Pclass)</span></code></pre></div>
+<p>Den nye dataframe kaldes <code>titanic_clean_dansk</code>, så vores danske version bliver gemt.</p>
+<p>Hjælpefunktionen <code>tolower()</code> ændrer alle bogstaver i variablernes navne til små bogstaver. Vi tager udgangspunkt i den danske version og anvender <code>rename_with()</code> i kombination med <code>tolower</code>:</p>
+<!-- Ændre navne til små bogstaver -->
+<div class="sourceCode" id="cb337"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb337-1"><a href="data.html?v=398be5f0b0ae.html#cb337-1" tabindex="-1"></a>titanic_clean_dansk <span class="sc">%&gt;%</span></span>
+<span id="cb337-2"><a href="data.html?v=398be5f0b0ae.html#cb337-2" tabindex="-1"></a>  <span class="fu">rename_with</span>(tolower) <span class="sc">%&gt;%</span> <span class="co"># alle variablernes navne er kun små bogstaver</span></span>
+<span id="cb337-3"><a href="data.html?v=398be5f0b0ae.html#cb337-3" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 11
+## $ passengerid &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ overlevede  &lt;int&gt; 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1…
+## $ klasse      &lt;int&gt; 3, 1, 3, 1, 3, 1, 3, 3, 2, 3, 1, 3, 3, 3, 2, 3, 3, 2, 2, 3…
+## $ navn        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…
+## $ age         &lt;dbl&gt; 22, 38, 26, 35, 35, 54, 2, 27, 14, 4, 58, 20, 39, 14, 55, …
+## $ sibsp       &lt;int&gt; 1, 1, 0, 1, 0, 0, 3, 0, 1, 1, 0, 0, 1, 0, 0, 4, 1, 0, 0, 0…
+## $ parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 5, 0, 0, 1, 0, 0, 0, 0…
+## $ ticket      &lt;chr&gt; &quot;A/5 21171&quot;, &quot;PC 17599&quot;, &quot;STON/O2. 3101282&quot;, &quot;113803&quot;, &quot;37…
+## $ fare        &lt;dbl&gt; 7.2500, 71.2833, 7.9250, 53.1000, 8.0500, 51.8625, 21.0750…
+## $ embarked    &lt;chr&gt; &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;…</code></pre>
+<p>Prøv også at erstatte <code>tolower</code> med <code>toupper</code>.</p>
+</div>
+<div id="dplyr-verbs-recode" class="section level3 hasAnchor" number="6.7.7">
+<h3><span class="header-section-number">6.7.7</span> dplyr verbs: <code>recode()</code><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-recode" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Med <code>recode()</code> kan man ændre værdierne i en bestemt variabel. F.eks. kan man ændre <code>"male"</code>/<code>"female"</code> til <code>0</code>/<code>1</code>:</p>
+<div class="sourceCode" id="cb339"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb339-1"><a href="data.html?v=398be5f0b0ae.html#cb339-1" tabindex="-1"></a> titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb339-2"><a href="data.html?v=398be5f0b0ae.html#cb339-2" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">recode</span>(Sex,  <span class="st">&quot;male&quot;</span> <span class="ot">=</span> <span class="dv">0</span>, <span class="st">&quot;female&quot;</span> <span class="ot">=</span> <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb339-3"><a href="data.html?v=398be5f0b0ae.html#cb339-3" tabindex="-1"></a>   <span class="fu">select</span>(PassengerId,Name,Sex) <span class="sc">%&gt;%</span> <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 3
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;dbl&gt; 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1…</code></pre>
+<p>Bemærk, at funktionen <code>recode()</code> er blevet brugt inden i funktionen <code>mutate()</code>. Vi oprettede en variabel med samme navn, men med opdaterede værdier.</p>
+<p>Hvis man ønsker at ændre <code>0</code>/<code>1</code>-værdier tilbage til <code>"male"</code>/<code>"female"</code>, sætter man <code>1</code> og <code>0</code> i backticks (<code>`</code>) for at angive, at der er tale om numeriske værdier, som skal omdannes til tekstværdier som f.eks. <code>"male"</code>/<code>"female"</code>:</p>
+<div class="sourceCode" id="cb341"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb341-1"><a href="data.html?v=398be5f0b0ae.html#cb341-1" tabindex="-1"></a><span class="co">#recodes variable Sex and then recodes it back to original form again</span></span>
+<span id="cb341-2"><a href="data.html?v=398be5f0b0ae.html#cb341-2" tabindex="-1"></a> titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb341-3"><a href="data.html?v=398be5f0b0ae.html#cb341-3" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">recode</span>(Sex,  <span class="at">male =</span> <span class="dv">1</span>, <span class="at">female =</span> <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb341-4"><a href="data.html?v=398be5f0b0ae.html#cb341-4" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">recode</span>(Sex,  <span class="st">`</span><span class="at">1</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;male&quot;</span>, <span class="st">`</span><span class="at">0</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;female&quot;</span>)) <span class="sc">%&gt;%</span> <span class="co">#note use of `` in the numbers </span></span>
+<span id="cb341-5"><a href="data.html?v=398be5f0b0ae.html#cb341-5" tabindex="-1"></a>   <span class="fu">select</span>(PassengerId,Name,Sex) <span class="sc">%&gt;%</span> <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 3
+## $ PassengerId &lt;int&gt; 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19…
+## $ Name        &lt;chr&gt; &quot;Braund, Mr. Owen Harris&quot;, &quot;Cumings, Mrs. John Bradley (Fl…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;mal…</code></pre>
+<p>Bemærk brugen af backticks (<code></code> ``) omkring tallene.</p>
+</div>
+<div id="dplyr-verbs-arrange" class="section level3 hasAnchor" number="6.7.8">
+<h3><span class="header-section-number">6.7.8</span> dplyr verbs: <code>arrange()</code><a href="data.html?v=398be5f0b0ae.html#dplyr-verbs-arrange" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man anvender <code>arrange()</code> til at sortere rækkefølgen af observationerne. I nedenstående eksempel tager vi vores dataframe <code>titanic_clean</code> og sorterer observationerne efter variablen <code>Fare</code>. Det betyder, at personer, der har betalt mindst, står øverst i den resulterende dataframe, mens personer, der har betalt mest, står nederst.</p>
+<div class="sourceCode" id="cb343"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb343-1"><a href="data.html?v=398be5f0b0ae.html#cb343-1" tabindex="-1"></a><span class="co"># Arrange by increasing Fare</span></span>
+<span id="cb343-2"><a href="data.html?v=398be5f0b0ae.html#cb343-2" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb343-3"><a href="data.html?v=398be5f0b0ae.html#cb343-3" tabindex="-1"></a>  <span class="fu">arrange</span>(Fare) <span class="sc">%&gt;%</span></span>
+<span id="cb343-4"><a href="data.html?v=398be5f0b0ae.html#cb343-4" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 11
+## $ PassengerId &lt;int&gt; 180, 264, 272, 303, 598, 807, 823, 379, 873, 327, 844, 819…
+## $ Survived    &lt;int&gt; 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0…
+## $ Pclass      &lt;int&gt; 3, 1, 3, 3, 3, 1, 1, 3, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3…
+## $ Name        &lt;chr&gt; &quot;Leonard, Mr. Lionel&quot;, &quot;Harrison, Mr. William&quot;, &quot;Tornquist…
+## $ Sex         &lt;chr&gt; &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;m…
+## $ Age         &lt;dbl&gt; 36.0, 40.0, 25.0, 19.0, 49.0, 39.0, 38.0, 20.0, 33.0, 61.0…
+## $ SibSp       &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0…
+## $ Parch       &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…
+## $ Ticket      &lt;chr&gt; &quot;LINE&quot;, &quot;112059&quot;, &quot;LINE&quot;, &quot;LINE&quot;, &quot;LINE&quot;, &quot;112050&quot;, &quot;19972…
+## $ Fare        &lt;dbl&gt; 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 4.…
+## $ Embarked    &lt;chr&gt; &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;S&quot;…</code></pre>
+<p>Hvis man gerne vil have det omvendt – så personer, der har betalt mest, står øverst i dataframen – kan man bruge <code>desc()</code> omkring <code>Fare</code>:</p>
+<div class="sourceCode" id="cb345"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb345-1"><a href="data.html?v=398be5f0b0ae.html#cb345-1" tabindex="-1"></a><span class="co"># Arrange by decreasing Fare</span></span>
+<span id="cb345-2"><a href="data.html?v=398be5f0b0ae.html#cb345-2" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span></span>
+<span id="cb345-3"><a href="data.html?v=398be5f0b0ae.html#cb345-3" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Fare)) <span class="sc">%&gt;%</span></span>
+<span id="cb345-4"><a href="data.html?v=398be5f0b0ae.html#cb345-4" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 714
+## Columns: 11
+## $ PassengerId &lt;int&gt; 259, 680, 738, 28, 89, 342, 439, 312, 743, 119, 300, 381, …
+## $ Survived    &lt;int&gt; 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1…
+## $ Pclass      &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
+## $ Name        &lt;chr&gt; &quot;Ward, Miss. Anna&quot;, &quot;Cardeza, Mr. Thomas Drake Martinez&quot;, …
+## $ Sex         &lt;chr&gt; &quot;female&quot;, &quot;male&quot;, &quot;male&quot;, &quot;male&quot;, &quot;female&quot;, &quot;female&quot;, &quot;mal…
+## $ Age         &lt;dbl&gt; 35.00, 36.00, 35.00, 19.00, 23.00, 24.00, 64.00, 18.00, 21…
+## $ SibSp       &lt;int&gt; 0, 0, 0, 3, 3, 3, 1, 2, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1…
+## $ Parch       &lt;int&gt; 0, 1, 0, 2, 2, 2, 4, 2, 2, 1, 1, 0, 0, 0, 2, 1, 0, 1, 2, 1…
+## $ Ticket      &lt;chr&gt; &quot;PC 17755&quot;, &quot;PC 17755&quot;, &quot;PC 17755&quot;, &quot;19950&quot;, &quot;19950&quot;, &quot;199…
+## $ Fare        &lt;dbl&gt; 512.3292, 512.3292, 512.3292, 263.0000, 263.0000, 263.0000…
+## $ Embarked    &lt;chr&gt; &quot;C&quot;, &quot;C&quot;, &quot;C&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;S&quot;, &quot;C&quot;, &quot;C&quot;, &quot;C&quot;, &quot;C&quot;, &quot;C&quot;…</code></pre>
+</div>
+</div>
+<div id="visualisering-bruge-som-input-i-ggplot2" class="section level2 hasAnchor" number="6.8">
+<h2><span class="header-section-number">6.8</span> Visualisering: bruge som input i ggplot2<a href="data.html?v=398be5f0b0ae.html#visualisering-bruge-som-input-i-ggplot2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Når man har udført databearbejdning med <code>tidyverse</code>-kommandoer, kan man sende den resulterende dataframe direkte videre som input til funktionen <code>ggplot()</code>. Man bruger <code>%&gt;%</code>-operatoren til at forbinde <code>dplyr</code>-kommandoerne med <code>ggplot()</code>-funktionen, og i dette tilfælde behøver man ikke at angive navnet på dataframen inde i <code>ggplot()</code> – <code>data</code>-parameteren udelades. I nedenstående eksempel tager vi udgangspunkt i <code>titanic_clean</code> og laver et søjlediagram, som viser antallet af passagerer, der rejste på hver af de tre klasser.</p>
+<!-- Tag titanic_clean og lave et barplot -->
+<div class="sourceCode" id="cb347"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb347-1"><a href="data.html?v=398be5f0b0ae.html#cb347-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb347-2"><a href="data.html?v=398be5f0b0ae.html#cb347-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>Pclass,<span class="at">fill=</span><span class="fu">as.factor</span>(Pclass))) <span class="sc">+</span> </span>
+<span id="cb347-3"><a href="data.html?v=398be5f0b0ae.html#cb347-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb347-4"><a href="data.html?v=398be5f0b0ae.html#cb347-4" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-184-1.png" alt="" width="288" /></p>
+<p>Vi gør det lidt mere avanceret i følgende eksempel, hvor vi tager udgangspunkt i <code>titanic_clean</code>, opretter en ny kolonne kaldet <code>Adult</code> ved at bruge <code>mutate()</code>, og derefter sender den resulterende dataframe videre til <code>ggplot()</code>-funktionen for at lave et plot, der tæller antallet af voksne og børn:</p>
+<!-- Lave Adult kolon og lave et barplot -->
+<div class="sourceCode" id="cb348"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb348-1"><a href="data.html?v=398be5f0b0ae.html#cb348-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb348-2"><a href="data.html?v=398be5f0b0ae.html#cb348-2" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Adult =</span> <span class="fu">ifelse</span>(Age<span class="sc">&gt;=</span><span class="dv">18</span>,<span class="st">&quot;Adult&quot;</span>,<span class="st">&quot;Child&quot;</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb348-3"><a href="data.html?v=398be5f0b0ae.html#cb348-3" tabindex="-1"></a>   <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>Adult,<span class="at">fill=</span>Adult)) <span class="sc">+</span> </span>
+<span id="cb348-4"><a href="data.html?v=398be5f0b0ae.html#cb348-4" tabindex="-1"></a>   <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;count&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb348-5"><a href="data.html?v=398be5f0b0ae.html#cb348-5" tabindex="-1"></a>   <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-185-1.png" alt="" width="288" /></p>
+<p>Så kan man se, at der var omkring 600 voksne og lidt over 100 børn om bord på skibet.</p>
+</div>
+<div id="ekstra-funktioner-som-er-nyttige-at-kende" class="section level2 hasAnchor" number="6.9">
+<h2><span class="header-section-number">6.9</span> Ekstra funktioner, som er nyttige at kende<a href="data.html?v=398be5f0b0ae.html#ekstra-funktioner-som-er-nyttige-at-kende" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="pull" class="section level3 hasAnchor" number="6.9.1">
+<h3><span class="header-section-number">6.9.1</span> Pull<a href="data.html?v=398be5f0b0ae.html#pull" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>I <code>tidyverse</code> arbejder vi primært med dataframes. Tilgangen er, at man tager udgangspunkt i en dataframe, får en ny dataframe som resultat og arbejder videre med den. Nogle gange kan det dog være nødvendigt at udtrække en enkelt variabel som en vektor fra en dataframe, f.eks. hvis man vil bruge den i en bestemt statistisk test.</p>
+<p>Her er et eksempel, hvor man udtrækker variablen <code>Age</code> for <code>"male"</code> og <code>"female"</code> (variablen <code>Sex</code>) og bruger de resulterende vektorer i en t-test:</p>
+<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="data.html?v=398be5f0b0ae.html#cb349-1" tabindex="-1"></a>ages_male <span class="ot">&lt;-</span> titanic_clean <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Sex<span class="sc">==</span><span class="st">&quot;male&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">pull</span>(Age)</span>
+<span id="cb349-2"><a href="data.html?v=398be5f0b0ae.html#cb349-2" tabindex="-1"></a>ages_female <span class="ot">&lt;-</span> titanic_clean <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Sex<span class="sc">==</span><span class="st">&quot;female&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">pull</span>(Age)</span>
+<span id="cb349-3"><a href="data.html?v=398be5f0b0ae.html#cb349-3" tabindex="-1"></a><span class="fu">t.test</span>(ages_male,ages_female)</span></code></pre></div>
+<pre><code>## 
+##  Welch Two Sample t-test
+## 
+## data:  ages_male and ages_female
+## t = 2.5259, df = 560.05, p-value = 0.01181
+## alternative hypothesis: true difference in means is not equal to 0
+## 95 percent confidence interval:
+##  0.6250732 4.9967983
+## sample estimates:
+## mean of x mean of y 
+##  30.72664  27.91571</code></pre>
+<p>Så kan man se, at mænd og kvinder i gennemsnit har signifikant forskellige aldre (hvor mændene er ældre end kvinderne).</p>
+</div>
+<div id="slice" class="section level3 hasAnchor" number="6.9.2">
+<h3><span class="header-section-number">6.9.2</span> Slice<a href="data.html?v=398be5f0b0ae.html#slice" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Med funktionen <code>slice()</code> kan man udvælge specifikke rækker i en dataframe. Følgende eksempel viser de to passagerer, der har betalt mest for deres billet (variablen <code>Fare</code>).</p>
+<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="data.html?v=398be5f0b0ae.html#cb351-1" tabindex="-1"></a>titanic <span class="sc">%&gt;%</span> </span>
+<span id="cb351-2"><a href="data.html?v=398be5f0b0ae.html#cb351-2" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Fare)) <span class="sc">%&gt;%</span></span>
+<span id="cb351-3"><a href="data.html?v=398be5f0b0ae.html#cb351-3" tabindex="-1"></a>  <span class="fu">select</span>(Name,Age) <span class="sc">%&gt;%</span> </span>
+<span id="cb351-4"><a href="data.html?v=398be5f0b0ae.html#cb351-4" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span>,<span class="dv">2</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 2
+##   Name                                 Age
+##   &lt;chr&gt;                              &lt;dbl&gt;
+## 1 Ward, Miss. Anna                      35
+## 2 Cardeza, Mr. Thomas Drake Martinez    36</code></pre>
+<p>Se flere muligheder her: <a href="https://dplyr.tidyverse.org/reference/slice.html" class="uri">https://dplyr.tidyverse.org/reference/slice.html</a></p>
+</div>
+</div>
+<div id="problemstillinger-3" class="section level2 hasAnchor" number="6.10">
+<h2><span class="header-section-number">6.10</span> Problemstillinger<a href="data.html?v=398be5f0b0ae.html#problemstillinger-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Problem 1</strong>) Lav quizzen på Absalon – “Quiz - tidyverse dag 1”</p>
+<hr />
+<p><em>Vi øver os med datasættet Titanic. Indlæs datasættet, og fjern unødvendige oplysninger med følgende kode:</em></p>
+<div class="sourceCode" id="cb353"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb353-1"><a href="data.html?v=398be5f0b0ae.html#cb353-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb353-2"><a href="data.html?v=398be5f0b0ae.html#cb353-2" tabindex="-1"></a><span class="fu">library</span>(titanic)</span>
+<span id="cb353-3"><a href="data.html?v=398be5f0b0ae.html#cb353-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(titanic_train)</span>
+<span id="cb353-4"><a href="data.html?v=398be5f0b0ae.html#cb353-4" tabindex="-1"></a></span>
+<span id="cb353-5"><a href="data.html?v=398be5f0b0ae.html#cb353-5" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> titanic <span class="sc">%&gt;%</span> </span>
+<span id="cb353-6"><a href="data.html?v=398be5f0b0ae.html#cb353-6" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Cabin) <span class="sc">%&gt;%</span> </span>
+<span id="cb353-7"><a href="data.html?v=398be5f0b0ae.html#cb353-7" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb353-8"><a href="data.html?v=398be5f0b0ae.html#cb353-8" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Adult =</span> <span class="fu">ifelse</span>(Age<span class="sc">&gt;=</span><span class="dv">18</span>,<span class="st">&quot;adult&quot;</span>,<span class="st">&quot;child&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb353-9"><a href="data.html?v=398be5f0b0ae.html#cb353-9" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Survived =</span> <span class="fu">recode</span>(Survived,  <span class="st">`</span><span class="at">1</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;yes&quot;</span>, <span class="st">`</span><span class="at">0</span><span class="st">`</span> <span class="ot">=</span> <span class="st">&quot;no&quot;</span>))</span>
+<span id="cb353-10"><a href="data.html?v=398be5f0b0ae.html#cb353-10" tabindex="-1"></a>    </span>
+<span id="cb353-11"><a href="data.html?v=398be5f0b0ae.html#cb353-11" tabindex="-1"></a><span class="fu">glimpse</span>(titanic_clean) <span class="co">#take a look!</span></span></code></pre></div>
+<hr />
+<p><strong>Problem 2</strong>) <em><code>select()</code></em>.</p>
+<p>Tag udgangspunkt i <code>titanic_clean</code>, og fjern variablen <code>Name</code> (du behøver ikke at gemme din nye dataframe).</p>
+<div class="sourceCode" id="cb354"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb354-1"><a href="data.html?v=398be5f0b0ae.html#cb354-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb354-2"><a href="data.html?v=398be5f0b0ae.html#cb354-2" tabindex="-1"></a>  <span class="fu">select</span>(...) <span class="co">#rediger her</span></span></code></pre></div>
+<ul>
+<li>Tilføj også <code>glimpse()</code> for at få et hurtigt overblik (man kan også bruge <code>head()</code>).</li>
+</ul>
+<hr />
+<p><strong>Problem 3</strong>) <em><code>select()</code></em>.</p>
+<p>Lav en ny dataframe baseret på <code>titanic_clean</code>, som kun indeholder variablerne <code>Name</code>, <code>Pclass</code> og <code>Fare</code> (du behøver ikke at gemme den).</p>
+<ul>
+<li>Gør det en forskel, i hvilken rækkefølge man skriver <code>Name</code>, <code>Pclass</code> og <code>Fare</code>?</li>
+</ul>
+<hr />
+<p><strong>Problem 4</strong>) <em><code>select()</code> og hjælpefunktioner</em>.</p>
+<p>Tag udgangspunkt i <code>titanic_clean</code>. Hvad sker der, når man skriver <code>starts_with("S")</code> i stedet for at specificere bestemte kolonnenavne inden i <code>select()</code>?</p>
+<ul>
+<li><p>Prøv også <code>contains("ar")</code>.</p></li>
+<li><p>Prøv også <code>-any_of(c("Survived","Pclass","FavouriteColour"))</code> og <code>-all_of(c("Survived","Pclass","FavouriteColour"))</code>.</p>
+<ul>
+<li>Hvis man bruger <code>all_of()</code>, skal alle variabler i vektoren <code>c("Survived","Pclass","FavouriteColour")</code> findes i datasættet; ellers får man en fejlmeddelelse.</li>
+<li>Hvis man bruger <code>any_of()</code>, vil alle variabler fra vektoren <code>c("Survived","Pclass","FavouriteColour")</code>, som findes i datasættet, blive udeladt, mens de manglende variabelnavne ignoreres.</li>
+</ul></li>
+<li><p>Prøv også <code>matches("^S[i|u]")</code> – kan du gætte, hvad det gør?</p></li>
+</ul>
+<hr />
+<p><strong>Problem 5</strong>) <em><code>filter()</code></em>. Opret en ny dataframe baseret på <code>titanic_clean</code> med alle passagerer, der er mellem 10 og 15 år gamle og har rejst på enten første eller anden klasse (du behøver ikke at gemme den).</p>
+<ul>
+<li><p>Prøv at tilføje <code>%&gt;% count()</code> til kommandoen – hvor mange observationer er der i din nye dataframe?</p></li>
+<li><p>Baseret på vores forrige svar kan man besvare følgende spørgsmål: Overlevede alle børn under 15 år på 1. og 2. klasse?</p></li>
+</ul>
+<hr />
+<p><strong>Problem 6</strong>) <em>Kombiner <code>filter()</code> og <code>select()</code> med <code>%&gt;%</code></em></p>
+<p>Opret en ny dataframe baseret på <code>titanic_clean</code> med alle passagerer, der er <code>"male"</code> og har overlevet (variablen <code>Survived</code> er <code>"yes"</code>), og vælg kun kolonnerne <code>Name</code>, <code>Age</code> og <code>Fare</code>.</p>
+<hr />
+<p><strong>Problem 7</strong>) <em>Kombiner <code>filter()</code> og <code>select()</code> med <code>%&gt;%</code></em></p>
+<p>Opret en ny dataframe baseret på <code>titanic_clean</code>, som kun indeholder variablerne <code>Name</code> og <code>Age</code>, og udvælg kun de passagerer, som er over 60 år.</p>
+<ul>
+<li>Får du det samme sæt observationer, hvis du skriver <code>select()</code>- og <code>filter()</code>-funktionerne i omvendt rækkefølge? Hvorfor?</li>
+</ul>
+<hr />
+<p><strong>Problem 8</strong>) <em><code>mutate()</code></em>.</p>
+<p>Opret på baggrund af <code>titanic_clean</code> en ny kolonne med navnet <code>FareRounded</code>, som viser <code>Fare</code> afrundet til nærmeste heltal / integer (hint: brug funktionen <code>round()</code>).</p>
+<hr />
+<p><strong>Problem 9</strong>) <em><code>mutate()</code></em>.</p>
+<ul>
+<li>Opret på baggrund af <code>titanic_clean</code> en ny kolonne med navnet <code>Age_Fare</code>, som viser forholdet (brøken) mellem alder (<code>Age</code>) og billetpris (<code>Fare</code>) (hvor meget billetpris pr. levet år?). Se venligst afsnittet <strong><em>Opret nye variabler baseret på andre variabler</em></strong> i kursusnotaterne, hvis du er i tvivl.</li>
+<li>Opret også en ny kolonne <code>rel</code> (forkortelse for det samlede antal slægtninge / “relatives”), som viser summen af variablerne <code>SibSp</code> og <code>Parch</code>.</li>
+</ul>
+<hr />
+<p><strong>Problem 10</strong>) <em>Kombiner <code>mutate()</code> med <code>ifelse()</code></em>.</p>
+<p>Opret en ny dataframe baseret på <code>titanic_clean</code> med en ny kolonne <code>Family</code>, som angiver <code>TRUE</code>, hvis <code>Parch</code> ikke er nul, og ellers <code>FALSE</code>.</p>
+<ul>
+<li>Anvend funktionen <code>ifelse()</code> til at gøre variablen mere intuitiv – <code>"Family"</code> og <code>"Not family"</code>.</li>
+</ul>
+<hr />
+<p><strong>Problem 11</strong>) <em>Kombiner <code>mutate()</code> med <code>ifelse()</code></em>.</p>
+<p>Se igen på beskrivelsen af de følgende to variabler i datasættet:</p>
+<p><em><code>SibSp</code>: The number of siblings/spouses aboard the titanic with the passenger</em></p>
+<p><em><code>Parch</code>: The number of parents/children aboard the titanic with the passenger</em></p>
+<ul>
+<li>Tag udgangspunkt i <code>titanic_clean</code>, og opret en ny variabel <code>Solo</code>, som viser <code>"Yes"</code>, hvis passageren rejste alene, og <code>"No"</code>, hvis passageren rejste med andre.</li>
+<li>Brug <code>mutate()</code> igen til at omdanne den nye variabel til en faktor.</li>
+<li>Gem også din nye dataframe for at kunne anvende <code>Solo</code>-variablen i det næste spørgsmål.</li>
+</ul>
+<div class="sourceCode" id="cb355"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb355-1"><a href="data.html?v=398be5f0b0ae.html#cb355-1" tabindex="-1"></a>titanic_clean <span class="ot">&lt;-</span> titanic_clean <span class="sc">%&gt;%</span>  ... </span></code></pre></div>
+<hr />
+<p><strong>Problem 12)</strong> <em><code>pull()</code> og <code>t.test()</code></em></p>
+<p>Betalte passagererne, der rejste alene (variablen <code>Solo</code> fra sidste problemstilling), i gennemsnit det samme for deres billet (variablen <code>Fare</code>) som passagererne, der ikke rejste alene?
+* Anvend <code>filter()</code> og <code>pull()</code> to gange til at udtrække de relevante vektorer.
+* Brug vektorerne i <code>t.test()</code>-funktionen.
+* Se også venligst eksemplet i kursusnoterne, hvis du er usikker.</p>
+<p><strong>Problem 13</strong>) <em><code>recode()</code></em></p>
+<p>I variablen <code>Embarked</code> står:
+* C for Cherbourg
+* Q for Queenstown
+* S for Southampton</p>
+<p><strong>a</strong>) Anvend <code>recode()</code> (inden i <code>mutate()</code>) til at ændre værdierne i variablen <code>Embarked</code>, så man får de fulde navne på de tre havnebyer, hvor passagererne gik om bord. Gem også jeres output (igen som <code>titanic_clean</code>), så I kan arbejde videre med den nye variabel.</p>
+<p><strong>b</strong>) Erstat <code>recode()</code>-funktionen med <code>recode_factor()</code>-funktionen, og sammenlign datatypen af variablen <code>Embarked</code> i din nye dataframe.</p>
+<ul>
+<li>Hvad bestemmer rækkefølgen af <code>levels</code> i variablen <code>Embarked</code>? Hvor mange <code>levels</code> har variablen <code>Embarked</code>?</li>
+</ul>
+<p><strong>c</strong>) Prøv at tilføje funktionen <code>count()</code> for at tælle, hvor mange passagerer der gik om bord de forskellige steder.</p>
+<ul>
+<li>Prøv også at tælle med <code>count()</code> baseret på to variabler – <code>Solo</code> og <code>Embarked</code>.</li>
+</ul>
+<p>Resultatet ser sådan ud:</p>
+<pre><code>## # A tibble: 7 × 3
+##   Solo  Embarked     n
+##   &lt;fct&gt; &lt;chr&gt;    &lt;int&gt;
+## 1 No    &quot;C&quot;         72
+## 2 No    &quot;Q&quot;          9
+## 3 No    &quot;S&quot;        229
+## 4 Yes   &quot;&quot;           2
+## 5 Yes   &quot;C&quot;         58
+## 6 Yes   &quot;Q&quot;         19
+## 7 Yes   &quot;S&quot;        325</code></pre>
+<p><strong>d</strong>) Man kan se, at der er to passagerer, hvor der ikke står noget i <code>Embarked</code>.</p>
+<ul>
+<li>Rejste de alene?</li>
+<li>Gem din dataframe, efter du har fjernet de to passagerer.</li>
+</ul>
+<hr />
+<p><strong>Problem 14</strong>) <em><code>arrange()</code></em>.</p>
+<p>Lav en ny dataframe baseret på <code>titanic_clean</code> med observationerne sorteret, så de yngste står øverst og de ældste nederst. Kig på resultatet – hvad kan du fortælle om den yngste passager om bord på skibet?</p>
+<ul>
+<li>Hvad kan du fortælle om den ældste passager om bord på skibet? Overlevede vedkommende? Hvad med de øvrige blandt de ældste passagerer?</li>
+</ul>
+<hr />
+<p><strong>Problem 15</strong>) <em><code>arrange()</code> og kombinationen med andre funktioner</em>.</p>
+<p>Lav en ny dataframe ud fra <code>titanic_clean</code>, som kun indeholder personer med <code>SibSp &gt; 0</code>, og som gik om bord på skibet i Southampton. Sorter de resulterende observationer efter <code>Fare</code> (højeste øverst), og vælg kun kolonnerne <code>Name</code>, <code>Age</code> og <code>Fare</code>.</p>
+<hr />
+<p><strong>Problem 16</strong>) <em><code>rename()</code></em>.</p>
+<p>Med udgangspunkt i <code>titanic_clean</code> skal du kun vælge variablerne / kolonnerne <code>Survived</code>, <code>Ticket</code> og <code>Name</code> og ændre deres navne til <code>Overlevede</code>, <code>Billet</code> og <code>Navn</code>.</p>
+<pre><code>## # A tibble: 3 × 3
+##   Overlevende Billet           Navn                                             
+##         &lt;int&gt; &lt;chr&gt;            &lt;chr&gt;                                            
+## 1           0 A/5 21171        Braund, Mr. Owen Harris                          
+## 2           1 PC 17599         Cumings, Mrs. John Bradley (Florence Briggs Thay…
+## 3           1 STON/O2. 3101282 Heikkinen, Miss. Laina</code></pre>
+<ul>
+<li>Skift variabelnavnene til store bogstaver ved at anvende <code>rename_with()</code>.</li>
+</ul>
+<pre><code>## # A tibble: 3 × 3
+##   SURVIVED TICKET           NAME                                               
+##      &lt;int&gt; &lt;chr&gt;            &lt;chr&gt;                                              
+## 1        0 A/5 21171        Braund, Mr. Owen Harris                            
+## 2        1 PC 17599         Cumings, Mrs. John Bradley (Florence Briggs Thayer)
+## 3        1 STON/O2. 3101282 Heikkinen, Miss. Laina</code></pre>
+<hr />
+<p><strong>Problem 17</strong>) <em>Lav et plot</em>.</p>
+<p>Med udgangspunkt i <code>titanic_clean</code> skal du bruge <code>filter()</code> til at lave en ny dataframe, der kun indeholder personer under 30 år. Anvend dataframen til at lave et søjlediagram, som viser antallet af personer opdelt efter <code>Pclass</code>. Brug følgende struktur til koden:</p>
+<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="data.html?v=398be5f0b0ae.html#cb359-1" tabindex="-1"></a>titanic_clean <span class="sc">%&gt;%</span> </span>
+<span id="cb359-2"><a href="data.html?v=398be5f0b0ae.html#cb359-2" tabindex="-1"></a>  <span class="fu">filter</span>(...) <span class="sc">%&gt;%</span> <span class="co">#rediger linjen</span></span>
+<span id="cb359-3"><a href="data.html?v=398be5f0b0ae.html#cb359-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(...)) <span class="sc">+</span> .... <span class="co">#tilføj plot</span></span></code></pre></div>
+<hr />
+<p><strong>Problem 18</strong>) <em>Lav et plot</em>.</p>
+<p>Med udgangspunkt i <code>titanic_clean</code> bedes du bruge <code>mutate()</code> til at oprette en ny kolonne med navnet <code>with_siblings_spouses</code>, som er <code>TRUE</code>, hvis <code>SibSp</code> ikke er nul. Brug den til at lave boksplots, som viser <code>Fare</code> på y-aksen og <code>with_siblings_spouses</code> på x-aksen.</p>
+<ul>
+<li>Ekstra: Skift venligst skalaen på y-aksen for at gøre plottet klarere at fortolke.</li>
+</ul>
+</div>
+<div id="kommentarer" class="section level2 hasAnchor" number="6.11">
+<h2><span class="header-section-number">6.11</span> Kommentarer<a href="data.html?v=398be5f0b0ae.html#kommentarer" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li><code>matches("^S[i|u]")</code> betyder:
+<ul>
+<li><code>^S</code> – variabelnavnet skal starte med et <code>S</code></li>
+<li><code>[i|u]</code> – det næste bogstav i variabelnavnet skal være enten <code>i</code> eller <code>u</code></li>
+</ul></li>
+<li>OBS! Det er ikke nødvendigt at lære regulære udtryk (“pattern matching”) i dette kursus, men det er meget brugbart i andre sammenhænge!</li>
+</ul>
+</div>
+<div id="næste-gang-1" class="section level2 hasAnchor" number="6.12">
+<h2><span class="header-section-number">6.12</span> Næste gang<a href="data.html?v=398be5f0b0ae.html#n%C3%A6ste-gang-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Vi arbejder videre med <code>tidyverse</code>:
+* Kombinationer af <code>group_by()</code> og <code>summarise()</code>
+* <code>pivot_longer()</code> / <code>pivot_wider()</code>
+* At kombinere funktionerne</p>
+
+</div>
+</div>
+<script src="assets/downloads.js"></script>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="visual2.html?v=224f7de7892e.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="data2.html?v=22bca6fc43e9.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js?v=c5d1340a9646"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": [
+    ["visualisation_2027.pdf", "Alle kursusnotater (PDF)"]
+  ],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

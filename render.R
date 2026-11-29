@@ -1,6 +1,6 @@
 # Give each published revision of a course chapter its own browser cache entry.
 version_chapter_links <- function(html_dir, html_files) {
-  chapters <- intersect(c("index", "baser", "statistik", "rmarkdown", "visual1", "visual2"),
+  chapters <- intersect(c("index", "baser", "statistik", "rmarkdown", "visual1", "visual2", "data", "data2"),
                         tools::file_path_sans_ext(basename(html_files)))
   if (!length(chapters)) return(invisible(NULL))
 
@@ -42,10 +42,28 @@ version_chapter_links <- function(html_dir, html_files) {
   }
 }
 
+# Render the original example URLs from the exact tables saved with the course.
+course_knit_environment <- function() {
+  envir <- new.env(parent = globalenv())
+  envir$read.table <- local({
+    cached <- c(
+      "https://www.dropbox.com/s/6ll8ezrskly8joi/mouse_2gene_expr.txt?dl=1" = "data/mouse_2gene_expr.txt",
+      "https://www.dropbox.com/s/jlrszakmqlnmu2m/bottomly_phenodata.txt?dl=1" = "data/bottomly_phenodata.txt"
+    )
+    function(file, ...) {
+      if (is.character(file) && length(file) == 1L && file %in% names(cached)) {
+        file <- unname(cached[[file]])
+      }
+      utils::read.table(file, ...)
+    }
+  })
+  envir
+}
+
 # Rebuild the website, the complete PDF, and one PDF per published topic.
 render_course <- function() {
   packages <- c("bookdown", "qpdf", "jsonlite", "xml2", "vembedr", "jpeg", "ggplot2", "tidyr",
-                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse")
+                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse", "titanic", "gridExtra")
   missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing)) {
     stop("Install the required R packages first: install.packages(c(",
@@ -71,7 +89,7 @@ render_course <- function() {
   # Shared setup resets format-specific options and the random seed.
   pdf <- bookdown::render_book("index.Rmd", output_format = "bookdown::pdf_book",
                                output_dir = stage, new_session = FALSE,
-                               envir = new.env(parent = globalenv()))
+                               envir = course_knit_environment())
   if (!file.exists(chapter_file)) {
     stop("The PDF did not record its chapter pages; no downloads were published.", call. = FALSE)
   }
@@ -83,7 +101,7 @@ render_course <- function() {
 
   bookdown::render_book("index.Rmd", output_format = "bookdown::gitbook",
                         output_dir = html_dir, new_session = FALSE,
-                        envir = new.env(parent = globalenv()))
+                        envir = course_knit_environment())
   html_files <- list.files(html_dir, pattern = "\\.html$", full.names = TRUE)
   chapters <- list()
   for (html_file in html_files) {
@@ -117,6 +135,8 @@ render_course <- function() {
   file.copy(pdf, file.path(html_dir, paste0(book_name, ".pdf")), overwrite = TRUE)
   dir.create(file.path(html_dir, "plots"), recursive = TRUE, showWarnings = FALSE)
   file.copy(list.files("plots", full.names = TRUE), file.path(html_dir, "plots"), overwrite = TRUE)
+  dir.create(file.path(html_dir, "data"), recursive = TRUE, showWarnings = FALSE)
+  file.copy(list.files("data", full.names = TRUE), file.path(html_dir, "data"), overwrite = TRUE)
   file.copy(c("assets/downloads.js", "assets/downloads.css"), file.path(html_dir, "assets"), overwrite = TRUE)
   jsonlite::write_json(manifest, file.path(html_dir, "assets/pdf-downloads.json"),
                        auto_unbox = TRUE, pretty = TRUE)

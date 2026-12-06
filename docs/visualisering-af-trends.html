@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Kapitel 9 Visualisering af trends | Analyse og visualisering af biologiske datasæt – 2027</title>
+  <meta name="description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Kapitel 9 Visualisering af trends | Analyse og visualisering af biologiske datasæt – 2027" />
+  <meta property="og:type" content="book" />
+  <meta property="og:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+  <meta property="og:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kapitel 9 Visualisering af trends | Analyse og visualisering af biologiske datasæt – 2027" />
+  
+  <meta name="twitter:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="twitter:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+
+
+
+<meta name="date" content="2026-12-06" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/vembedr-0.1.5/css/vembedr.css" rel="stylesheet" />
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="assets/style.css?v=c0d91e173a0f" type="text/css" />
+<link rel="stylesheet" href="assets/downloads.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./?v=7d120c52e9d4.html">Visualisering_2027</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=7d120c52e9d4.html"><i class="fa fa-check"></i>Lidt om kurset</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=7d120c52e9d4.html#outline"><i class="fa fa-check"></i>Kursets opbygning</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=7d120c52e9d4.html#bed%C3%B8mmelse"><i class="fa fa-check"></i>Bedømmelse</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=7d120c52e9d4.html#bare-lidt-om-underviserne"><i class="fa fa-check"></i>Lidt om underviserne</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html"><i class="fa fa-check"></i><b>1</b> Grundlæggende R</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#l%C3%A6ringsm%C3%A5l-og-forberedelse"><i class="fa fa-check"></i><b>1.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#s%C3%A5dan-bruger-du-materialerne"><i class="fa fa-check"></i><b>1.1.1</b> Sådan bruger du materialerne</a></li>
+<li class="chapter" data-level="1.1.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#videoer"><i class="fa fa-check"></i><b>1.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#rstudio-skriv-kode-som-du-kan-k%C3%B8re-igen"><i class="fa fa-check"></i><b>1.2</b> RStudio: skriv kode, som du kan køre igen</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#rstudio"><i class="fa fa-check"></i><b>1.2.1</b> De forskellige paneler i RStudio</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#objekter-giv-en-v%C3%A6rdi-et-navn"><i class="fa fa-check"></i><b>1.3</b> Objekter i R</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#r-udf%C3%B8rer-instruktioner-i-den-r%C3%A6kkef%C3%B8lge-du-k%C3%B8rer-dem"><i class="fa fa-check"></i><b>1.3.1</b> R kører koden i rækkefølge</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#vektorer-og-funktioner"><i class="fa fa-check"></i><b>1.4</b> Vektorer og funktioner</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#en-vektor-indeholder-flere-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.4.1</b> En vektor indeholder flere værdier</a></li>
+<li class="chapter" data-level="1.4.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#funktioner-har-input-og-giver-et-resultat"><i class="fa fa-check"></i><b>1.4.2</b> Funktioner har input og giver et resultat</a></li>
+<li class="chapter" data-level="1.4.3" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#find-hj%C3%A6lp"><i class="fa fa-check"></i><b>1.4.3</b> Find hjælp</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#dataframes-en-tabel-med-observationer-og-variabler"><i class="fa fa-check"></i><b>1.5</b> Dataframes</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#f%C3%A5-overblik-f%C3%B8r-du-regner"><i class="fa fa-check"></i><b>1.5.1</b> Overblik over dataframen</a></li>
+<li class="chapter" data-level="1.5.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#datatyper-tal-tekst-logik-og-kategorier"><i class="fa fa-check"></i><b>1.5.2</b> Datatyper</a></li>
+<li class="chapter" data-level="1.5.3" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#hent-en-kolonne-med"><i class="fa fa-check"></i><b>1.5.3</b> Hent en kolonne med <code>$</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#udv%C3%A6lg-v%C3%A6rdier-r%C3%A6kker-og-kolonner"><i class="fa fa-check"></i><b>1.6</b> Udvælgelse</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#positioner-i-en-vektor"><i class="fa fa-check"></i><b>1.6.1</b> Positioner i en vektor</a></li>
+<li class="chapter" data-level="1.6.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#to-dimensioner-i-en-dataframe"><i class="fa fa-check"></i><b>1.6.2</b> To dimensioner i en dataframe</a></li>
+<li class="chapter" data-level="1.6.3" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#en-betingelse-giver-true-eller-false"><i class="fa fa-check"></i><b>1.6.3</b> En betingelse giver <code>TRUE</code> eller <code>FALSE</code></a></li>
+<li class="chapter" data-level="1.6.4" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#ifelse-og-if-forskellige-opgaver"><i class="fa fa-check"></i><b>1.6.4</b> Brug betingelser med <code>ifelse()</code> og <code>if</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#manglende-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.7</b> Manglende værdier</a>
+<ul>
+<li class="chapter" data-level="1.7.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#manglende-v%C3%A6rdier-i-en-udv%C3%A6lgelse"><i class="fa fa-check"></i><b>1.7.1</b> Manglende værdier i en udvælgelse</a></li>
+</ul></li>
+<li class="chapter" data-level="1.8" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#hvor-kommer-data-fra"><i class="fa fa-check"></i><b>1.8</b> Hvor kommer data fra?</a>
+<ul>
+<li class="chapter" data-level="1.8.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#indbyggede-datas%C3%A6t"><i class="fa fa-check"></i><b>1.8.1</b> Indbyggede datasæt</a></li>
+<li class="chapter" data-level="1.8.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#tilfaeldig-udvaelgelse"><i class="fa fa-check"></i><b>1.8.2</b> Tilfældig udvælgelse med <code>sample()</code></a></li>
+<li class="chapter" data-level="1.8.3" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#arbejdsmappen-og-relative-filstier"><i class="fa fa-check"></i><b>1.8.3</b> Arbejdsmappen og relative filstier</a></li>
+<li class="chapter" data-level="1.8.4" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#gem-og-indl%C3%A6s-en-csv-fil"><i class="fa fa-check"></i><b>1.8.4</b> Gem og indlæs en CSV-fil</a></li>
+<li class="chapter" data-level="1.8.5" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#skilletegn-og-decimaltal"><i class="fa fa-check"></i><b>1.8.5</b> Skilletegn og decimaltal</a></li>
+<li class="chapter" data-level="1.8.6" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#import%C3%A9r-data-fra-excel"><i class="fa fa-check"></i><b>1.8.6</b> Importér data fra Excel</a></li>
+</ul></li>
+<li class="chapter" data-level="1.9" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#dit-f%C3%B8rste-plot-i-base-r"><i class="fa fa-check"></i><b>1.9</b> Dit første plot i base R</a></li>
+<li class="chapter" data-level="1.10" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#r-pakker"><i class="fa fa-check"></i><b>1.10</b> R-pakker</a></li>
+<li class="chapter" data-level="1.11" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#n%C3%A5r-koden-ikke-virker"><i class="fa fa-check"></i><b>1.11</b> Når koden ikke virker</a></li>
+<li class="chapter" data-level="1.12" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#baser-problemer"><i class="fa fa-check"></i><b>1.12</b> Problemstillinger</a>
+<ul>
+<li class="chapter" data-level="1.12.1" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#%C3%B8velser-til-videoerne"><i class="fa fa-check"></i><b>1.12.1</b> Øvelser til videoerne</a></li>
+<li class="chapter" data-level="1.12.2" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#saml-det-du-har-l%C3%A6rt"><i class="fa fa-check"></i><b>1.12.2</b> Øvelser til hele emnet</a></li>
+</ul></li>
+<li class="chapter" data-level="1.13" data-path="baser.html"><a href="baser.html?v=a917672a9203.html#klar-til-n%C3%A6ste-kapitel"><i class="fa fa-check"></i><b>1.13</b> Klar til næste kapitel?</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html"><i class="fa fa-check"></i><b>2</b> Grundlæggende statistik i base R</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#l%C3%A6ringsm%C3%A5l-og-videoer"><i class="fa fa-check"></i><b>2.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#s%C3%A5dan-bruger-du-kapitlet"><i class="fa fa-check"></i><b>2.1.1</b> Sådan bruger du kapitlet</a></li>
+<li class="chapter" data-level="2.1.2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-videoer"><i class="fa fa-check"></i><b>2.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#fra-biologisk-sp%C3%B8rgsm%C3%A5l-til-observationer"><i class="fa fa-check"></i><b>2.2</b> Population og stikprøve</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#antal-r%C3%A6kker-er-ikke-altid-antal-uafh%C3%A6ngige-observationer"><i class="fa fa-check"></i><b>2.2.1</b> Antal rækker er ikke altid antal uafhængige observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-beskriv"><i class="fa fa-check"></i><b>2.3</b> Databeskrivelse</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#gennemsnit-og-median-to-m%C3%A5l-for-centrum"><i class="fa fa-check"></i><b>2.3.1</b> Gennemsnit og median</a></li>
+<li class="chapter" data-level="2.3.2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#sammenlign-grupper-med-et-boxplot"><i class="fa fa-check"></i><b>2.3.2</b> Sammenlign grupper med et boxplot</a></li>
+<li class="chapter" data-level="2.3.3" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#varians-og-standardafvigelse-hvor-forskellige-er-observationerne"><i class="fa fa-check"></i><b>2.3.3</b> Varians og standardafvigelse</a></li>
+<li class="chapter" data-level="2.3.4" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#ekstra-kvartiler-og-interkvartilafstand"><i class="fa fa-check"></i><b>2.3.4</b> Kvartiler og interkvartilafstand</a></li>
+<li class="chapter" data-level="2.3.5" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#det-samme-for-flere-grupper-med-tapply"><i class="fa fa-check"></i><b>2.3.5</b> <code>tapply()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#fordelinger-og-de-f%C3%B8rste-statistiske-figurer"><i class="fa fa-check"></i><b>2.4</b> Fordelinger</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#normalfordelingen-er-en-model"><i class="fa fa-check"></i><b>2.4.1</b> Normalfordelingen</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-usikkerhed"><i class="fa fa-check"></i><b>2.5</b> Usikkerhed på gennemsnit</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#standardafvigelse-og-standardfejl"><i class="fa fa-check"></i><b>2.5.1</b> Standardafvigelse og standardfejl</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-hypoteser"><i class="fa fa-check"></i><b>2.6</b> Hypoteser og p-værdier</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#hvad-fort%C3%A6ller-en-p-v%C3%A6rdi"><i class="fa fa-check"></i><b>2.6.1</b> Hvad fortæller en p-værdi?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-et-gennemsnit"><i class="fa fa-check"></i><b>2.7</b> Ét gennemsnit mod en reference</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#hvad-fort%C3%A6ller-t-v%C3%A6rdien"><i class="fa fa-check"></i><b>2.7.1</b> Hvad fortæller t-værdien?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-welch"><i class="fa fa-check"></i><b>2.8</b> T-test: to uafhængige grupper</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#s%C3%A5dan-l%C3%A6ser-du-outputtet"><i class="fa fa-check"></i><b>2.8.1</b> Sådan læser du outputtet</a></li>
+<li class="chapter" data-level="2.8.2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#hvad-skal-vi-unders%C3%B8ge-f%C3%B8r-testen"><i class="fa fa-check"></i><b>2.8.2</b> Se de enkelte observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.9" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-parret"><i class="fa fa-check"></i><b>2.9</b> T-test til parrede målinger</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#se-fordelingen-af-%C3%A6ndringerne"><i class="fa fa-check"></i><b>2.9.1</b> Se fordelingen af ændringerne</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-andre-metoder"><i class="fa fa-check"></i><b>2.10</b> Chi-i-anden-test</a></li>
+<li class="chapter" data-level="2.11" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-problemer"><i class="fa fa-check"></i><b>2.11</b> Problemstillinger</a></li>
+<li class="chapter" data-level="2.12" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-regression"><i class="fa fa-check"></i><b>2.12</b> Korrelation og simpel lineær regression</a>
+<ul>
+<li class="chapter" data-level="2.12.1" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#se-sammenh%C3%A6ngen-f%C3%B8r-du-beregner-et-tal"><i class="fa fa-check"></i><b>2.12.1</b> Sammenhænge</a></li>
+<li class="chapter" data-level="2.12.2" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#en-regressionslinje-giver-en-%C3%A6ndring-i-responsens-enhed"><i class="fa fa-check"></i><b>2.12.2</b> Simpel lineær regression</a></li>
+<li class="chapter" data-level="2.12.3" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#stats-regressionsantagelser"><i class="fa fa-check"></i><b>2.12.3</b> Antagelser</a></li>
+<li class="chapter" data-level="2.12.4" data-path="statistik.html"><a href="statistik.html?v=2e5b7d0d04b8.html#opgave-til-n%C3%A6ste-undervisningsgang-om-r-markdown"><i class="fa fa-check"></i><b>2.12.4</b> Opgave til næste undervisningsgang om R Markdown</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html"><i class="fa fa-check"></i><b>3</b> Introduktion til R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#inledning-til-kapitlet"><i class="fa fa-check"></i><b>3.1</b> Inledning til kapitlet</a></li>
+<li class="chapter" data-level="3.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#hvad-er-r-markdown"><i class="fa fa-check"></i><b>3.2</b> Hvad er R Markdown?</a></li>
+<li class="chapter" data-level="3.3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#installere-r-markdown"><i class="fa fa-check"></i><b>3.3</b> Installere R Markdown</a></li>
+<li class="chapter" data-level="3.4" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#videodemonstrationer"><i class="fa fa-check"></i><b>3.4</b> Videodemonstrationer</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#rmarkdown-video-1"><i class="fa fa-check"></i><b>3.4.1</b> Video 1</a></li>
+<li class="chapter" data-level="3.4.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#rmarkdown-video-2"><i class="fa fa-check"></i><b>3.4.2</b> Video 2</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#opret-et-nyt-dokument-i-r-markdown"><i class="fa fa-check"></i><b>3.5</b> Opret et nyt dokument i R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#yaml"><i class="fa fa-check"></i><b>3.5.1</b> YAML</a></li>
+<li class="chapter" data-level="3.5.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#globale-muligheder"><i class="fa fa-check"></i><b>3.5.2</b> Globale muligheder</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#skriv-og-formatere-tekst"><i class="fa fa-check"></i><b>3.6</b> Skriv og formatere tekst</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#headers"><i class="fa fa-check"></i><b>3.6.1</b> Headers</a></li>
+<li class="chapter" data-level="3.6.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#tilf%C3%B8je-en-liste"><i class="fa fa-check"></i><b>3.6.2</b> Tilføje en liste</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#knitte-kode"><i class="fa fa-check"></i><b>3.7</b> Knitte kode</a></li>
+<li class="chapter" data-level="3.8" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#kode-chunks"><i class="fa fa-check"></i><b>3.8</b> Kode chunks</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#knit-l%C3%B8bende-f%C3%B8r-at-undg%C3%A5-problemer"><i class="fa fa-check"></i><b>3.8.1</b> Knit løbende før at undgå problemer</a></li>
+<li class="chapter" data-level="3.8.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#chunk-indstillinger"><i class="fa fa-check"></i><b>3.8.2</b> Chunk indstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="3.9" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#r-beregninger-inden-for-teksten-i-dokumentet-inline-code"><i class="fa fa-check"></i><b>3.9</b> R beregninger inden for teksten i dokumentet (‘inline code’)</a></li>
+<li class="chapter" data-level="3.10" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#working-directory"><i class="fa fa-check"></i><b>3.10</b> Working directory</a></li>
+<li class="chapter" data-level="3.11" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#matematik"><i class="fa fa-check"></i><b>3.11</b> Matematik</a></li>
+<li class="chapter" data-level="3.12" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#hyppigt-forekommende-fejl"><i class="fa fa-check"></i><b>3.12</b> Hyppigt forekommende fejl</a></li>
+<li class="chapter" data-level="3.13" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#problemstillinger"><i class="fa fa-check"></i><b>3.13</b> Problemstillinger</a></li>
+<li class="chapter" data-level="3.14" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#forberedelse-af-n%C3%A6ste-emnet-og-lektionen"><i class="fa fa-check"></i><b>3.14</b> Forberedelse af næste emnet og lektionen</a></li>
+<li class="chapter" data-level="3.15" data-path="rmarkdown.html"><a href="rmarkdown.html?v=40e01cddb3d2.html#ekstra-information"><i class="fa fa-check"></i><b>3.15</b> Ekstra information</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html"><i class="fa fa-check"></i><b>4</b> Visualisering - ggplot2 dag 1</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#l%C3%A6ringsm%C3%A5l-og-videoer-1"><i class="fa fa-check"></i><b>4.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#hvad-er-ggplot2"><i class="fa fa-check"></i><b>4.1.1</b> Hvad er <strong>ggplot2</strong>?</a></li>
+<li class="chapter" data-level="4.1.2" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#brugen-af-materialerne"><i class="fa fa-check"></i><b>4.1.2</b> Brugen af materialerne</a></li>
+<li class="chapter" data-level="4.1.3" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#videoressourcer"><i class="fa fa-check"></i><b>4.1.3</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#transition-fra-base-r-til-ggplot2"><i class="fa fa-check"></i><b>4.2</b> Transition fra base R til ggplot2</a></li>
+<li class="chapter" data-level="4.3" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#vores-f%C3%B8rste-ggplot"><i class="fa fa-check"></i><b>4.3</b> Vores første ggplot</a></li>
+<li class="chapter" data-level="4.4" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#lidt-om-ggplot2"><i class="fa fa-check"></i><b>4.4</b> Lidt om ggplot2</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#syntax"><i class="fa fa-check"></i><b>4.4.1</b> Syntax</a></li>
+<li class="chapter" data-level="4.4.2" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#hvad-betyder-egentlig-grammar-of-graphics"><i class="fa fa-check"></i><b>4.4.2</b> Hvad betyder egentlig grammar of graphics?</a></li>
+<li class="chapter" data-level="4.4.3" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#global-versus-lokal-%C3%A6stetik"><i class="fa fa-check"></i><b>4.4.3</b> Global versus lokal æstetik</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#specificere-etiketter-og-titel"><i class="fa fa-check"></i><b>4.5</b> Specificere etiketter og titel</a></li>
+<li class="chapter" data-level="4.6" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#%C3%A6ndre-farver"><i class="fa fa-check"></i><b>4.6</b> Ændre farver</a></li>
+<li class="chapter" data-level="4.7" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#%C3%A6ndre-tema"><i class="fa fa-check"></i><b>4.7</b> Ændre tema</a></li>
+<li class="chapter" data-level="4.8" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#forskellige-geoms"><i class="fa fa-check"></i><b>4.8</b> Forskellige geoms</a>
+<ul>
+<li class="chapter" data-level="4.8.1" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#boxplot-geom_boxplot"><i class="fa fa-check"></i><b>4.8.1</b> Boxplot (<code>geom_boxplot()</code>)</a></li>
+<li class="chapter" data-level="4.8.2" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#barplot-geom_bar"><i class="fa fa-check"></i><b>4.8.2</b> Barplot (<code>geom_bar</code>)</a></li>
+<li class="chapter" data-level="4.8.3" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#histogram-geom_histogram"><i class="fa fa-check"></i><b>4.8.3</b> Histogram (<code>geom_histogram</code>)</a></li>
+<li class="chapter" data-level="4.8.4" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#density-geom_density"><i class="fa fa-check"></i><b>4.8.4</b> Density (<code>geom_density</code>)</a></li>
+<li class="chapter" data-level="4.8.5" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#line-plot-geom_line"><i class="fa fa-check"></i><b>4.8.5</b> Line plot (<code>geom_line()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.9" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#troubleshooting"><i class="fa fa-check"></i><b>4.9</b> Troubleshooting</a></li>
+<li class="chapter" data-level="4.10" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#problemstillinger-1"><i class="fa fa-check"></i><b>4.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="4.11" data-path="visual1.html"><a href="visual1.html?v=eb8f3e4b0f45.html#n%C3%A6ste-gang"><i class="fa fa-check"></i><b>4.11</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html"><i class="fa fa-check"></i><b>5</b> Visualisering - ggplot2 dag 2</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#l%C3%A6ringsm%C3%A5l-og-videoer-2"><i class="fa fa-check"></i><b>5.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#videoressourcer-1"><i class="fa fa-check"></i><b>5.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#koordinatsystemer"><i class="fa fa-check"></i><b>5.2</b> Koordinatsystemer</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#zoom-coord_cartesian-expand_limits"><i class="fa fa-check"></i><b>5.2.1</b> Zoom (<code>coord_cartesian()</code>, <code>expand_limits()</code>)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#transformering-af-akserne-log-sqrt-osv.-scale_x_continuous"><i class="fa fa-check"></i><b>5.2.2</b> Transformering af akserne – log, sqrt osv. (<code>scale_x_continuous()</code>)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#spejl-koordinater-coord_flip"><i class="fa fa-check"></i><b>5.2.3</b> Spejl koordinater (<code>coord_flip()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#mere-om-farver-og-punktformer"><i class="fa fa-check"></i><b>5.3</b> Mere om farver og punktformer</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#automatiske-farver"><i class="fa fa-check"></i><b>5.3.1</b> Automatiske farver</a></li>
+<li class="chapter" data-level="5.3.2" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#manuelle-farver"><i class="fa fa-check"></i><b>5.3.2</b> Manuelle farver</a></li>
+<li class="chapter" data-level="5.3.3" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#punktformer"><i class="fa fa-check"></i><b>5.3.3</b> Punktformer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#annotationer-geom_text"><i class="fa fa-check"></i><b>5.4</b> Annotationer (<code>geom_text()</code>)</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#tilf%C3%B8jelse-af-etiketter-direkte-p%C3%A5-plottet"><i class="fa fa-check"></i><b>5.4.1</b> Tilføjelse af etiketter direkte på plottet</a></li>
+<li class="chapter" data-level="5.4.2" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#pakken-ggrepel-til-at-tilf%C3%B8je-tekstetiketter"><i class="fa fa-check"></i><b>5.4.2</b> Pakken <code>ggrepel</code> til at tilføje tekstetiketter</a></li>
+<li class="chapter" data-level="5.4.3" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#tilf%C3%B8jelse-af-rektangler-i-interesseomr%C3%A5der-annotate"><i class="fa fa-check"></i><b>5.4.3</b> Tilføjelse af rektangler i interesseområder (<code>annotate()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.5" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#adskille-plots-med-facets-facet_grid-facet_wrap"><i class="fa fa-check"></i><b>5.5</b> Adskille plots med facets (<code>facet_grid()</code> / <code>facet_wrap()</code>)</a></li>
+<li class="chapter" data-level="5.6" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#gem-dit-plot"><i class="fa fa-check"></i><b>5.6</b> Gem dit plot</a></li>
+<li class="chapter" data-level="5.7" data-path="visual2.html"><a href="visual2.html?v=bdea3e1f5e7c.html#problemstillinger-2"><i class="fa fa-check"></i><b>5.7</b> Problemstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="data.html"><a href="data.html?v=c5a16af4b332.html"><i class="fa fa-check"></i><b>6</b> Bearbejdning - tidyverse dag 1</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#id%C3%A9en-med-tidyverse"><i class="fa fa-check"></i><b>6.1</b> Idéen med tidyverse</a></li>
+<li class="chapter" data-level="6.2" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#videoressourcer-2"><i class="fa fa-check"></i><b>6.2</b> Videoressourcer</a></li>
+<li class="chapter" data-level="6.3" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#oversigt-over-pakker"><i class="fa fa-check"></i><b>6.3</b> Oversigt over pakker</a></li>
+<li class="chapter" data-level="6.4" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#principper-for-tidy-data"><i class="fa fa-check"></i><b>6.4</b> Principper for ‘tidy’ data</a></li>
+<li class="chapter" data-level="6.5" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#lidt-om-tibbles"><i class="fa fa-check"></i><b>6.5</b> Lidt om <code>tibbles</code></a></li>
+<li class="chapter" data-level="6.6" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#transition-fra-base-r-til-tidyverse"><i class="fa fa-check"></i><b>6.6</b> Transition fra base-R til tidyverse</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#om-titanic-datas%C3%A6ttet"><i class="fa fa-check"></i><b>6.6.1</b> Om <strong>Titanic</strong>-datasættet</a></li>
+<li class="chapter" data-level="6.6.2" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#titanic-reng%C3%B8ring"><i class="fa fa-check"></i><b>6.6.2</b> Titanic: Rengøring</a></li>
+<li class="chapter" data-level="6.6.3" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#pipe"><i class="fa fa-check"></i><b>6.6.3</b> Pipe</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#bearbejdning-af-data-dplyr"><i class="fa fa-check"></i><b>6.7</b> Bearbejdning af data: <code>dplyr</code></a>
+<ul>
+<li class="chapter" data-level="6.7.1" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#dplyr-verbs-select"><i class="fa fa-check"></i><b>6.7.1</b> dplyr verbs: <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.2" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#dplyr-verbs-filter"><i class="fa fa-check"></i><b>6.7.2</b> dplyr verbs: <code>filter()</code></a></li>
+<li class="chapter" data-level="6.7.3" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#sammenligningsoperatorer"><i class="fa fa-check"></i><b>6.7.3</b> Sammenligningsoperatorer</a></li>
+<li class="chapter" data-level="6.7.4" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#kombinere-filter-og-select"><i class="fa fa-check"></i><b>6.7.4</b> Kombinere <code>filter()</code> og <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.5" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#dplyr-verbs-mutate"><i class="fa fa-check"></i><b>6.7.5</b> dplyr verbs: <code>mutate()</code></a></li>
+<li class="chapter" data-level="6.7.6" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#rename"><i class="fa fa-check"></i><b>6.7.6</b> <code>rename()</code></a></li>
+<li class="chapter" data-level="6.7.7" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#dplyr-verbs-recode"><i class="fa fa-check"></i><b>6.7.7</b> dplyr verbs: <code>recode()</code></a></li>
+<li class="chapter" data-level="6.7.8" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#dplyr-verbs-arrange"><i class="fa fa-check"></i><b>6.7.8</b> dplyr verbs: <code>arrange()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="6.8" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#visualisering-bruge-som-input-i-ggplot2"><i class="fa fa-check"></i><b>6.8</b> Visualisering: bruge som input i ggplot2</a></li>
+<li class="chapter" data-level="6.9" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#ekstra-funktioner-som-er-nyttige-at-kende"><i class="fa fa-check"></i><b>6.9</b> Ekstra funktioner, som er nyttige at kende</a>
+<ul>
+<li class="chapter" data-level="6.9.1" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#pull"><i class="fa fa-check"></i><b>6.9.1</b> Pull</a></li>
+<li class="chapter" data-level="6.9.2" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#slice"><i class="fa fa-check"></i><b>6.9.2</b> Slice</a></li>
+</ul></li>
+<li class="chapter" data-level="6.10" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#problemstillinger-3"><i class="fa fa-check"></i><b>6.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="6.11" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#kommentarer"><i class="fa fa-check"></i><b>6.11</b> Kommentarer</a></li>
+<li class="chapter" data-level="6.12" data-path="data.html"><a href="data.html?v=c5a16af4b332.html#n%C3%A6ste-gang-1"><i class="fa fa-check"></i><b>6.12</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html"><i class="fa fa-check"></i><b>7</b> Bearbejdning - tidyverse dag 2</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#introduktion-og-l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1</b> Introduktion og læringsmål</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1.1</b> Læringsmål</a></li>
+<li class="chapter" data-level="7.1.2" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#videoer-1"><i class="fa fa-check"></i><b>7.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#kombinationen-af-group_by-og-summarise-i-dplyr-pakken"><i class="fa fa-check"></i><b>7.2</b> Kombinationen af <code>group_by()</code> og <code>summarise()</code> i <code>dplyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#oversigt-over-summarise-funktioner"><i class="fa fa-check"></i><b>7.2.1</b> Oversigt over <code>summarise()</code>-funktioner</a></li>
+<li class="chapter" data-level="7.2.2" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#flere-opsummerende-statistikker-p%C3%A5-%C3%A9n-gang"><i class="fa fa-check"></i><b>7.2.2</b> Flere opsummerende statistikker på én gang</a></li>
+<li class="chapter" data-level="7.2.3" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#mere-avanceret-group_by"><i class="fa fa-check"></i><b>7.2.3</b> Mere avanceret <code>group_by()</code></a></li>
+<li class="chapter" data-level="7.2.4" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#funktionen-ungroup"><i class="fa fa-check"></i><b>7.2.4</b> Funktionen <code>ungroup()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#pivot_longerpivot_wider-fra-tidyr-pakken"><i class="fa fa-check"></i><b>7.3</b> <code>pivot_longer()</code>/<code>pivot_wider()</code> fra <code>tidyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#oversigt-over-tidyr-pakken"><i class="fa fa-check"></i><b>7.3.1</b> Oversigt over <code>tidyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.3.2" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#reshape-data-fra-wide-til-long-med-pivot_longer"><i class="fa fa-check"></i><b>7.3.2</b> Reshape data fra wide til long med <code>pivot_longer()</code></a></li>
+<li class="chapter" data-level="7.3.3" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#separate"><i class="fa fa-check"></i><b>7.3.3</b> <code>separate()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#eksempel-opsummerende-statistikker-for-titanic"><i class="fa fa-check"></i><b>7.4</b> Eksempel: Opsummerende statistikker for Titanic</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#pivot_wider"><i class="fa fa-check"></i><b>7.4.1</b> <code>pivot_wider()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.5" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#left_join-forbinde-dataframes"><i class="fa fa-check"></i><b>7.5</b> <code>left_join()</code>: forbinde dataframes</a>
+<ul>
+<li class="chapter" data-level="7.5.1" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#left_join-fra-dplyr-pakken"><i class="fa fa-check"></i><b>7.5.1</b> <code>left_join()</code> fra <code>dplyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.5.2" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#anvend-left_join-p%C3%A5-vores-datas%C3%A6t"><i class="fa fa-check"></i><b>7.5.2</b> Anvend <code>left_join()</code> på vores datasæt</a></li>
+</ul></li>
+<li class="chapter" data-level="7.6" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#problemstillinger-4"><i class="fa fa-check"></i><b>7.6</b> Problemstillinger</a></li>
+<li class="chapter" data-level="7.7" data-path="data2.html"><a href="data2.html?v=a602eb25ee39.html#ekstra-links"><i class="fa fa-check"></i><b>7.7</b> Ekstra links</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html"><i class="fa fa-check"></i><b>8</b> Functional programming med <code>purrr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#indledning-og-l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>8.1</b> Indledning og læringsmål</a>
+<ul>
+<li class="chapter" data-level="8.1.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#videoressourcer-3"><i class="fa fa-check"></i><b>8.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#iterative-processer-med-map-funktioner"><i class="fa fa-check"></i><b>8.2</b> Iterative processer med <code>map()</code>-funktioner</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#introduktion-til-map-funktioner"><i class="fa fa-check"></i><b>8.2.1</b> Introduktion til <code>map()</code>-funktioner</a></li>
+<li class="chapter" data-level="8.2.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#oversigt-over-de-forskellige-map-funktioner"><i class="fa fa-check"></i><b>8.2.2</b> Oversigt over de forskellige <code>map</code>-funktioner</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#brugerdefinerede-funktioner"><i class="fa fa-check"></i><b>8.3</b> Brugerdefinerede funktioner</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#simple-funktioner"><i class="fa fa-check"></i><b>8.3.1</b> Simple funktioner</a></li>
+<li class="chapter" data-level="8.3.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#brugerdefinerede-funktioner-med-map"><i class="fa fa-check"></i><b>8.3.2</b> Brugerdefinerede funktioner med <code>map()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#effekten-af-map-p%C3%A5-vektorer-dataframes-eller-lister"><i class="fa fa-check"></i><b>8.4</b> Effekten af <code>map()</code> på vektorer, dataframes eller lister</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#input-vektor"><i class="fa fa-check"></i><b>8.4.1</b> <strong>Input: vektor</strong></a></li>
+<li class="chapter" data-level="8.4.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#input-dataframe"><i class="fa fa-check"></i><b>8.4.2</b> <strong>Input: dataframe</strong></a></li>
+<li class="chapter" data-level="8.4.3" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#input-liste"><i class="fa fa-check"></i><b>8.4.3</b> <strong>Input: liste</strong></a></li>
+<li class="chapter" data-level="8.4.4" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#liste-af-dataframes"><i class="fa fa-check"></i><b>8.4.4</b> <strong>Liste af dataframes</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#nesting-med-nest"><i class="fa fa-check"></i><b>8.5</b> Nesting med <code>nest()</code></a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#anvendelse-af-map-p%C3%A5-nestede-data"><i class="fa fa-check"></i><b>8.5.1</b> Anvendelse af <code>map()</code> på nestede data</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#andre-brugbare-purrr-funktioner"><i class="fa fa-check"></i><b>8.6</b> Andre brugbare <code>purrr</code>-funktioner</a>
+<ul>
+<li class="chapter" data-level="8.6.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#map2-funktionen-til-to-inputvektorer"><i class="fa fa-check"></i><b>8.6.1</b> <code>map2()</code>-funktionen til to inputvektorer</a></li>
+<li class="chapter" data-level="8.6.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#map_if-til-transformering-af-numeriske-variabler"><i class="fa fa-check"></i><b>8.6.2</b> <code>map_if()</code> til transformering af numeriske variabler</a></li>
+</ul></li>
+<li class="chapter" data-level="8.7" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#problemstillinger-5"><i class="fa fa-check"></i><b>8.7</b> Problemstillinger</a></li>
+<li class="chapter" data-level="8.8" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html#ekstra-notater"><i class="fa fa-check"></i><b>8.8</b> Ekstra notater</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html"><i class="fa fa-check"></i><b>9</b> Visualisering af trends</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#indledning"><i class="fa fa-check"></i><b>9.1</b> Indledning</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#videoressourcer-4"><i class="fa fa-check"></i><b>9.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#nest-og-map-eksempel-med-korrelation"><i class="fa fa-check"></i><b>9.2</b> <code>nest()</code> og <code>map()</code></a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#eksempel-med-korrelation"><i class="fa fa-check"></i><b>9.2.1</b> Eksempel med korrelation</a></li>
+<li class="chapter" data-level="9.2.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#korrelation-over-flere-datas%C3%A6t-p%C3%A5-en-gang"><i class="fa fa-check"></i><b>9.2.2</b> Korrelation over flere datasæt på en gang</a></li>
+<li class="chapter" data-level="9.2.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#overblik-fem-trin"><i class="fa fa-check"></i><b>9.2.3</b> Overblik over de fem trin</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#line%C3%A6r-regression---visualisering"><i class="fa fa-check"></i><b>9.3</b> Lineær regression - visualisering</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#line%C3%A6re-trends"><i class="fa fa-check"></i><b>9.3.1</b> Lineære trends</a></li>
+<li class="chapter" data-level="9.3.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#geom_smooth-lm-trendlinjer"><i class="fa fa-check"></i><b>9.3.2</b> <code>geom_smooth()</code>: <code>lm</code> trendlinjer</a></li>
+<li class="chapter" data-level="9.3.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#geom_smooth-flere-lm-trendlinjer-p%C3%A5-samme-plot"><i class="fa fa-check"></i><b>9.3.3</b> <code>geom_smooth()</code>: flere <code>lm</code> trendlinjer på samme plot</a></li>
+<li class="chapter" data-level="9.3.4" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#trendlinjer-med-methodloess"><i class="fa fa-check"></i><b>9.3.4</b> Trendlinjer med <code>method=="loess"</code></a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#plot-linear-regression-estimates"><i class="fa fa-check"></i><b>9.4</b> Plot linear regression estimates</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anvendelse-af-lm-over-nestede-datas%C3%A6t"><i class="fa fa-check"></i><b>9.4.1</b> Anvendelse af <code>lm()</code> over nestede datasæt</a></li>
+<li class="chapter" data-level="9.4.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#funktionen-glue-til-at-tilf%C3%B8je-etiketter"><i class="fa fa-check"></i><b>9.4.2</b> Funktionen <code>glue()</code> til at tilføje etiketter</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#multipel-regression-og-model-sammenligning"><i class="fa fa-check"></i><b>9.5</b> Multipel regression og model sammenligning</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#tre-modeller-p%C3%A5-hele-datas%C3%A6ttet"><i class="fa fa-check"></i><b>9.5.1</b> Tre modeller på hele datasættet</a></li>
+<li class="chapter" data-level="9.5.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#de-samme-modeller-med-nest-og-map"><i class="fa fa-check"></i><b>9.5.2</b> De samme modeller med <code>nest()</code> og <code>map()</code></a></li>
+<li class="chapter" data-level="9.5.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anova-til-at-sammenligne-de-forskellige-modeller"><i class="fa fa-check"></i><b>9.5.3</b> <code>anova</code> til at sammenligne de forskellige modeller</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#resource"><i class="fa fa-check"></i><b>9.6</b> Resource</a></li>
+<li class="chapter" data-level="9.7" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#problemstillinger-6"><i class="fa fa-check"></i><b>9.7</b> Problemstillinger</a></li>
+<li class="chapter" data-level="9.8" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#ekstra"><i class="fa fa-check"></i><b>9.8</b> Ekstra</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bookdown.org/" target="_blank" rel="noopener">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./?v=7d120c52e9d4.html">Analyse og visualisering af biologiske datasæt – 2027</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="visualisering-af-trends" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">Kapitel 9</span> Visualisering af trends<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#visualisering-af-trends" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><img src="plots/purrr.png" alt="" width="25%" /></p>
+<div class="sourceCode" id="cb532"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb532-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-1" tabindex="-1"></a><span class="co">#load following packages</span></span>
+<span id="cb532-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb532-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-3" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb532-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-4" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb532-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-5" tabindex="-1"></a><span class="fu">library</span>(glue)</span>
+<span id="cb532-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb532-6" tabindex="-1"></a><span class="fu">library</span>(ggsignif)</span></code></pre></div>
+<div id="indledning" class="section level2 hasAnchor" number="9.1">
+<h2><span class="header-section-number">9.1</span> Indledning<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#indledning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>I statistikafsnittet arbejdede du med korrelation og lineær regression for ét datasæt. I purrr-kapitlet lærte du at gentage en beregning over flere grupper. Her kombinerer vi de to dele: Vi udfører en velkendt analyse for hver gruppe og sammenligner resultaterne i tabeller og figurer.</p>
+<p>Vi starter med korrelation (<code>cor.test()</code>) og går videre til lineær regression (<code>lm()</code>) og visualisering af trends med <code>geom_smooth()</code>. Undervejs bruger vi <code>broom</code>-pakken til at omforme model- og testoutput til tidy tibbles, så resultater nemt kan sammenlignes og plottes.</p>
+<div class="pin">
+<p>Dette emne opleves generelt som det mest krævende i kurset. Vi genbruger rammen med <code>nest()</code> og <code>map()</code> i de kommende emner, så du får mere øvelse undervejs. De næste emner opleves generelt som mindre krævende.</p>
+</div>
+<div class="goals">
+<p>Du skal være i stand til at</p>
+<ul>
+<li>Anvende <code>nest()</code> til at samle deldatasæt i en liste-kolonne og derefter bruge <code>map</code> til at gentage en bestemt analyse på tværs af flere deldatasæt uden at copy/paste koder.</li>
+<li>Bruge funktionen <code>geom_smooth()</code> til at visualisere lineær regression eller loess-kurver.</li>
+<li>Omdanne output fra statistiske tests og modeller til tidy tibbles med <code>broom</code>-pakken (fx <code>glance()</code> og <code>tidy()</code>)</li>
+<li>bruge anova() til at sammenligne indlejrede (nested) modeller, der er fit’et på samme datasæt.</li>
+<li>(valgfrit) tilføje modelstatistikker og signifikans-annotationer til figurer med <code>glue</code>-pakken og <code>ggsignif()</code>.</li>
+</ul>
+</div>
+<div class="checklist">
+<ul>
+<li>Se videoerne</li>
+<li>Quizzen - visualisation of trends</li>
+<li>Lav problemstillingerne</li>
+</ul>
+</div>
+<div id="videoressourcer-4" class="section level3 hasAnchor" number="9.1.1">
+<h3><span class="header-section-number">9.1.1</span> Videoressourcer<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#videoressourcer-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Der er mange videoer til i dag i forhold til de andre emner, men de gentager samme proces fra sidste emner med <code>group_by</code>/<code>nest</code> og <code>map</code> mange gange (med forskellige statistiske metoder).</p>
+<p>Se også overbliksfigur her: <a href="visualisering-af-trends.html?v=7ca6ef63488a.html#overblik-fem-trin">afsnit 9.2.3</a>.</p>
+<ul>
+<li>Video 1: Korrelationskoefficient med <code>nest()</code> og <code>map()</code> (<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#eksempel-med-korrelation">afsnit 9.2.1</a>)
+<ul>
+<li>Jeg gennemgår processen langsomt med en korrelationsanalyse</li>
+<li>Jeg introducerer <code>glance</code> til at lave outputtet fra statistiske metoder i pæn-format.</li>
+</ul></li>
+</ul>
+<p><em>OBS: Jeg sagde “antal gener” flere gange i videoen, men variablen <code>log10_size_mb</code> er faktisk genomstørrelse i megabaser.</em></p>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/709225323" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 2: Lineær regression linjer med ggplot2 (<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#line%C3%A6r-regression---visualisering">afsnit 9.3</a>)
+<ul>
+<li>Jeg viser hvordan man tilføjer regression linjer på et plot</li>
+<li>Jeg sammenligner linjen med resultatet fra <code>lm()</code></li>
+</ul></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/709225203" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 3: Lineær regression med <code>nest()</code> og <code>map()</code> (<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anvendelse-af-lm-over-nestede-datas%C3%A6t">afsnit 9.4.1</a>)
+<ul>
+<li>Den process igen fra Video 1 men anvendte på lineær regression</li>
+</ul></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/709225158" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 4: Multiple linær regression model (<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#de-samme-modeller-med-nest-og-map">afsnit 9.5.2</a>)
+<ul>
+<li>Den samme process men med flere modeller og flere uafhængige variabler</li>
+</ul></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/709225266" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 5: anova+map (OBS: muligvis mest udfordrende del i kurset) (<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anova-til-at-sammenligne-de-forskellige-modeller">afsnit 9.5.3</a>)
+<ul>
+<li>Benyt funktionen <code>anova</code> for at sammenligne to modeller, beregnet på datasættet <code>penguins</code>, og få outputtet i “tidy”-format med funktionen <code>broom:::tidy()</code></li>
+<li>Lav en funktion med <code>anova</code>, der kan anvendes over alle arter med <code>map2()</code></li>
+<li>Omsæt p-værdier fra sammenligningerne til et plot og tilføj signifikansannotationer</li>
+</ul></li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/710108716" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+</div>
+</div>
+<div id="nest-og-map-eksempel-med-korrelation" class="section level2 hasAnchor" number="9.2">
+<h2><span class="header-section-number">9.2</span> <code>nest()</code> og <code>map()</code><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#nest-og-map-eksempel-med-korrelation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Med <code>nest()</code> og <code>map()</code> kan man gentage den samme analyse for flere grupper i et datasæt. Vi starter med at lave én korrelationsanalyse og viser bagefter, hvordan vi kan gentage den for hver gruppe.</p>
+<div id="eksempel-med-korrelation" class="section level3 hasAnchor" number="9.2.1">
+<h3><span class="header-section-number">9.2.1</span> Eksempel med korrelation<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#eksempel-med-korrelation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man laver en korrelationsanalyse i R ved at benytte <code>cor.test()</code> (<code>cor()</code> fungerer også, hvis du kun ønsker at beregne koefficienten og ikke signifikans). Forestil dig, at du gerne vil finde ud af korrelationen mellem GC-indhold (variablen <code>gc</code>, procent G/C baser i genomet) og genomstørrelse (variablen <code>log10_size_mb</code>) i datasættet <code>eukaryotes</code> fra sidste lektion.</p>
+<p>Vi ser først på sammenhængen mellem <code>gc</code> og den transformerede variabel <code>log10_size_mb</code>, som er log10 genomstørrelse (ikke antal gener, som jeg sagde i videoen).</p>
+<div class="sourceCode" id="cb533"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb533-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb533-1" tabindex="-1"></a>eukaryotes <span class="ot">&lt;-</span> eukaryotes <span class="sc">%&gt;%</span> </span>
+<span id="cb533-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb533-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log10_size_mb =</span> <span class="fu">log10</span>(size_mb))</span></code></pre></div>
+<p>I det følgende ser vi også på fordelingen af hver variabel med density plots.</p>
+<div class="sourceCode" id="cb534"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb534-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-1" tabindex="-1"></a>eukaryotes <span class="sc">%&gt;%</span> </span>
+<span id="cb534-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log10_size_mb =</span> <span class="fu">log10</span>(size_mb)) <span class="sc">%&gt;%</span></span>
+<span id="cb534-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-3" tabindex="-1"></a>  <span class="fu">select</span>(log10_size_mb,gc) <span class="sc">%&gt;%</span> </span>
+<span id="cb534-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-4" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb534-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-5" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>value,<span class="at">fill=</span>name)) <span class="sc">+</span> </span>
+<span id="cb534-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-6" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">colour=</span><span class="st">&quot;black&quot;</span>) <span class="sc">+</span></span>
+<span id="cb534-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name,<span class="at">scales=</span><span class="st">&quot;free&quot;</span>) <span class="sc">+</span></span>
+<span id="cb534-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb534-8" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-411-1.png" alt="" width="672" /></p>
+<p>Plottet ser ud til at have flere “peaks”, og jeg mistænker, at der kan være nogle understrukturer indenfor dataene - eksempelvis på grund af de forskellige organismegrupper i variablen <code>group</code> (Animals, Plants osv.).</p>
+<p>I det følgende benytter jeg <code>cor.test()</code> til at teste for korrelation mellem <code>gc</code> og <code>log10_size_mb</code> over hele datasættet:</p>
+<div class="sourceCode" id="cb535"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb535-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb535-1" tabindex="-1"></a>my_cor_test <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(eukaryotes <span class="sc">%&gt;%</span> <span class="fu">pull</span>(gc),</span>
+<span id="cb535-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb535-2" tabindex="-1"></a>                        eukaryotes <span class="sc">%&gt;%</span> <span class="fu">pull</span>(log10_size_mb))</span>
+<span id="cb535-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb535-3" tabindex="-1"></a>my_cor_test</span></code></pre></div>
+<pre><code>## 
+##  Pearson&#39;s product-moment correlation
+## 
+## data:  eukaryotes %&gt;% pull(gc) and eukaryotes %&gt;% pull(log10_size_mb)
+## t = -15.678, df = 11118, p-value &lt; 2.2e-16
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  -0.1652066 -0.1288369
+## sample estimates:
+##        cor 
+## -0.1470715</code></pre>
+<p>Outputtet fra <code>cor.test</code> (og mange andre metoder i R) er ikke særlig velegnet til at bruge indenfor en dataframe, så jeg introducerer en funktion, der hedder <code>glance()</code>, som findes i R-pakken <code>broom</code>. Funktionen <code>glance()</code> anvendes til at omdanne outputtet fra en statistisk test (f.eks. <code>cor.test()</code> eller <code>lm()</code>) til et <strong>tidy</strong> dataframe. Det gør det nemmere, for eksempel til at lave et plot, eller til at samle statistikker fra forskellige tests.</p>
+<div class="tip">
+<p><strong>Pakken <code>broom</code></strong></p>
+<p><code>broom</code> omdanner statistisk output til tidy tabeller:</p>
+<ul>
+<li><code>glance()</code> giver én række med statistikker for en hel model eller test.</li>
+<li><code>tidy()</code> giver fx én række pr. koefficient i en lineær model. Funktionen introduceres senere i dette kapitel.</li>
+</ul>
+<p>Vi kan derefter bruge resultaterne med <code>dplyr</code> og <code>ggplot2</code>. <a href="https://broom.tidymodels.org/">Læs mere om <code>broom</code></a>.</p>
+</div>
+<div class="sourceCode" id="cb537"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb537-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb537-1" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb537-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb537-2" tabindex="-1"></a>my_cor_test <span class="sc">%&gt;%</span> <span class="fu">glance</span>()</span></code></pre></div>
+<pre><code># A tibble: 1 × 8
+  estimate statistic  p.value parameter conf.low conf.high method    alternative
+     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;      
+1   -0.147     -15.7 8.25e-55     11118   -0.165    -0.129 Pearson&#39;… two.sided  </code></pre>
+<p>Man kan se, at over hele datasættet, er der en signifikant negativ korrelation (estimate -0.147 og p-værdi 8.25e-55) mellem de to variabler. Men jeg er imidlertid stadig mistænkelig over for eventuelle forskelle blandt de fem grupper fra variablen <code>group</code>.</p>
+</div>
+<div id="korrelation-over-flere-datasæt-på-en-gang" class="section level3 hasAnchor" number="9.2.2">
+<h3><span class="header-section-number">9.2.2</span> Korrelation over flere datasæt på en gang<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#korrelation-over-flere-datas%C3%A6t-p%C3%A5-en-gang" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Jeg vil gerne gentage den samme analyse for de fem grupper fra variablen <code>group</code> hver for sig. En god tilgang til at undersøge det er at bruge rammen med <code>group_by()</code> og <code>nest()</code>, som vi lærte sidst.</p>
+<p>Jeg tjekker først fordelingen af de to variabler opdelt efter variablen <code>group</code>:</p>
+<div class="sourceCode" id="cb539"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb539-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-1" tabindex="-1"></a>eukaryotes <span class="sc">%&gt;%</span></span>
+<span id="cb539-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-2" tabindex="-1"></a>  <span class="fu">select</span>(log10_size_mb,gc,group) <span class="sc">%&gt;%</span> </span>
+<span id="cb539-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-3" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>group) <span class="sc">%&gt;%</span></span>
+<span id="cb539-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-4" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>value,<span class="at">fill=</span>group)) <span class="sc">+</span> </span>
+<span id="cb539-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-5" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">colour=</span><span class="st">&quot;black&quot;</span>,<span class="at">alpha=</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb539-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-6" tabindex="-1"></a>  <span class="co">#geom_histogram(bins=40,alpha=0.5,colour=&quot;black&quot;) +</span></span>
+<span id="cb539-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-7" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set1&quot;</span>) <span class="sc">+</span></span>
+<span id="cb539-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-8" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name,<span class="at">scales=</span><span class="st">&quot;free&quot;</span>) <span class="sc">+</span></span>
+<span id="cb539-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb539-9" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-414-1.png" alt="" width="672" /></p>
+<p>Man kan se, at der er forskelle blandt de fem grupper, og der kan sagtens forekomme forskellige sammenhænge mellem de to variabler.</p>
+<p>Jeg tjekker derefter sammenhængen mellem de to variabler opdelt efter variablen <code>group</code>. Akserne er ens i alle fem delplots, så vi kan sammenligne grupperne:</p>
+<div class="sourceCode" id="cb540"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb540-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-1" tabindex="-1"></a><span class="fu">ggplot</span>(eukaryotes, <span class="fu">aes</span>(<span class="at">x=</span>log10_size_mb, <span class="at">y=</span>gc, <span class="at">colour=</span>group)) <span class="sc">+</span></span>
+<span id="cb540-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.25</span>, <span class="at">size=</span><span class="fl">0.6</span>, <span class="at">show.legend=</span><span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb540-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-3" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>group, <span class="at">ncol=</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb540-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-4" tabindex="-1"></a>  <span class="fu">scale_colour_brewer</span>(<span class="at">palette=</span><span class="st">&quot;Set1&quot;</span>) <span class="sc">+</span></span>
+<span id="cb540-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;log10(genomstørrelse i Mb)&quot;</span>, <span class="at">y=</span><span class="st">&quot;GC-indhold (%)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb540-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb540-6" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/trends-cor-scatter-groups-1.png" alt="" width="672" /></p>
+<p>I det følgende benytter jeg rammen <code>group_by()</code> + <code>nest()</code>, som blev introduceret i sidste lektion.</p>
+<div class="trends-step-heading" style="font-size:1.15em;margin-top:1.5em;">
+<p><strong>Trin 1: Benyt <code>group_by()</code> + <code>nest()</code></strong></p>
+</div>
+<p>Jeg anvender <code>group_by()</code> på variablen <code>group</code> og derefter funktionen <code>nest()</code> for at opdele <code>eukaryotes</code> i fem forskellige datasæt (gemt i samme dataframe i en kolonne ved navn <code>data</code>):</p>
+<div class="sourceCode" id="cb541"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb541-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb541-1" tabindex="-1"></a>eukaryotes_nest <span class="ot">&lt;-</span> eukaryotes <span class="sc">%&gt;%</span> </span>
+<span id="cb541-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb541-2" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">%&gt;%</span> </span>
+<span id="cb541-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb541-3" tabindex="-1"></a>  <span class="fu">nest</span>()</span>
+<span id="cb541-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb541-4" tabindex="-1"></a>eukaryotes_nest</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+## # Groups:   group [5]
+##   group    data                 
+##   &lt;chr&gt;    &lt;list&gt;               
+## 1 Other    &lt;tibble [51 × 19]&gt;   
+## 2 Protists &lt;tibble [888 × 19]&gt;  
+## 3 Plants   &lt;tibble [1,304 × 19]&gt;
+## 4 Fungi    &lt;tibble [6,064 × 19]&gt;
+## 5 Animals  &lt;tibble [3,201 × 19]&gt;</code></pre>
+<p>Vi har nu fem rækker, én for hver gruppe. Lad os åbne det første datasæt i liste-kolonnen <code>data</code> og se de første seks observationer. Det er ét sådant datasæt, der bliver sendt videre som <code>.x</code> i funktionen nedenfor.</p>
+<div class="sourceCode" id="cb543"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb543-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb543-1" tabindex="-1"></a>eukaryotes_nest <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;group&quot;</span>,<span class="dv">1</span>)</span></code></pre></div>
+<pre><code>## [1] &quot;Other&quot;</code></pre>
+<div class="sourceCode" id="cb545"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb545-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb545-1" tabindex="-1"></a>eukaryotes_nest <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;data&quot;</span>,<span class="dv">1</span>) <span class="sc">%&gt;%</span> <span class="fu">head</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 19
+##   organism_name  taxid bioproject_accession bioproject_id subgroup size_mb    gc
+##   &lt;chr&gt;          &lt;dbl&gt; &lt;chr&gt;                        &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt;
+## 1 Pyropia yezo…   2788 PRJNA589917                 589917 Other      108.   64.8
+## 2 Thalassiosir… 296543 PRJNA191                       191 Other       32.4  46.9
+## 3 Guillardia t… 905079 PRJNA53577                   53577 Other       87.1  52.9
+## 4 Cyanidioschy… 280699 PRJNA10792                   10792 Other       16.5  55.0
+## 5 Galdieria su… 130081 PRJNA13023                   13023 Other       13.7  37.9
+## 6 Phaeodactylu… 556484 PRJNA13152                   13152 Other       27.5  48.8
+## # ℹ 12 more variables: assembly_accession &lt;chr&gt;, replicons &lt;chr&gt;, wgs &lt;chr&gt;,
+## #   scaffolds &lt;dbl&gt;, genes &lt;dbl&gt;, proteins &lt;dbl&gt;, release_date &lt;date&gt;,
+## #   modify_date &lt;date&gt;, status &lt;chr&gt;, center &lt;chr&gt;, biosample_accession &lt;chr&gt;,
+## #   log10_size_mb &lt;dbl&gt;</code></pre>
+<div class="trends-step-heading" style="font-size:1.15em;margin-top:1.5em;">
+<p><strong>Trin 2: Definer korrelationsfunktion</strong></p>
+</div>
+<p>Lad os definere korrelationstesten mellem <code>gc</code> og <code>log10_size_mb</code> i en funktion.</p>
+<ul>
+<li>Brug <code>~</code> lige i starten for at fortælle R, at man arbejder med en funktion.</li>
+<li>Specificer et bestemt datasæt (som er en delmængde af <code>eukaryotes</code>) indenfor <code>cor.test()</code> med <code>.x</code></li>
+<li>For det specifikke datasæt benytter jeg <code>.x %&gt;% pull(gc)</code> og <code>.x %&gt;% pull(log10_size_mb)</code> til at udtrække de relevante vektorer for at udføre testen <code>cor.test</code>.</li>
+</ul>
+<div class="sourceCode" id="cb547"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb547-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb547-1" tabindex="-1"></a>my_cor_test <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">cor.test</span>(.x <span class="sc">%&gt;%</span> <span class="fu">pull</span>(gc),</span>
+<span id="cb547-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb547-2" tabindex="-1"></a>                        .x <span class="sc">%&gt;%</span> <span class="fu">pull</span>(log10_size_mb))</span></code></pre></div>
+<p>Vi vil gerne få statistikkerne fra <code>cor.test()</code> i en pæn form, så vi tilføjer <code>glance()</code> til den ovenstående funktion:</p>
+<div class="sourceCode" id="cb548"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb548-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb548-1" tabindex="-1"></a><span class="fu">library</span>(broom) </span>
+<span id="cb548-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb548-2" tabindex="-1"></a>my_cor_test <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">cor.test</span>(.x <span class="sc">%&gt;%</span> <span class="fu">pull</span>(gc),</span>
+<span id="cb548-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb548-3" tabindex="-1"></a>                        .x <span class="sc">%&gt;%</span> <span class="fu">pull</span>(log10_size_mb)) <span class="sc">%&gt;%</span> broom<span class="sc">::</span><span class="fu">glance</span>()</span></code></pre></div>
+<p>For hver gruppe sker den samme omformning, som vi så ovenfor for hele datasættet: <code>cor.test()</code> giver et testobjekt, og <code>glance()</code> samler statistikkerne i en tabel med én række.</p>
+<div class="trends-step-heading" style="font-size:1.15em;margin-top:1.5em;">
+<p><strong>Trin 3: Brug map() på det nestede datasæt</strong></p>
+</div>
+<p>Nu lad os køre vores funktion på det nestede dataframe. Vi bruger <code>map()</code> til at anvende funktionen <code>my_cor_test</code> på hvert af de fem datasæt. Det gøres ved at bruge funktionen <code>map()</code> indenfor funktionen <code>mutate()</code> til at oprette en ny kolonne, der hedder <code>test_stats</code>, hvor resultaterne fra hver af de fem tests gemmes.</p>
+<div class="sourceCode" id="cb549"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb549-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb549-1" tabindex="-1"></a>eukaryotes_cor <span class="ot">&lt;-</span> eukaryotes_nest <span class="sc">%&gt;%</span> </span>
+<span id="cb549-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb549-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">test_stats=</span><span class="fu">map</span>(data,my_cor_test))</span>
+<span id="cb549-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb549-3" tabindex="-1"></a>eukaryotes_cor</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 3
+## # Groups:   group [5]
+##   group    data                  test_stats      
+##   &lt;chr&gt;    &lt;list&gt;                &lt;list&gt;          
+## 1 Other    &lt;tibble [51 × 19]&gt;    &lt;tibble [1 × 8]&gt;
+## 2 Protists &lt;tibble [888 × 19]&gt;   &lt;tibble [1 × 8]&gt;
+## 3 Plants   &lt;tibble [1,304 × 19]&gt; &lt;tibble [1 × 8]&gt;
+## 4 Fungi    &lt;tibble [6,064 × 19]&gt; &lt;tibble [1 × 8]&gt;
+## 5 Animals  &lt;tibble [3,201 × 19]&gt; &lt;tibble [1 × 8]&gt;</code></pre>
+<p>Vi har stadig fem rækker, men nu indeholder hver celle i <code>test_stats</code> en lille tabel. Vi kan åbne den første og genkende korrelationskoefficienten (<code>estimate</code>) og dens 95 %-konfidensinterval (<code>conf.low</code> og <code>conf.high</code>):</p>
+<div class="sourceCode" id="cb551"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb551-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb551-1" tabindex="-1"></a>eukaryotes_cor <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;test_stats&quot;</span>,<span class="dv">1</span>)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 8
+##   estimate statistic  p.value parameter conf.low conf.high method    alternative
+##      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;      
+## 1    0.489      3.80 0.000422        46    0.238     0.679 Pearson&#39;… two.sided</code></pre>
+<div class="trends-step-heading" style="font-size:1.15em;margin-top:1.5em;">
+<p><strong>Trin 4: Anvend <code>unnest()</code> for at kunne se resultaterne</strong></p>
+</div>
+<p>For at kunne se statistikkerne bruger jeg funktionen <code>unnest()</code> på den nye variabel <code>test_stats</code>:</p>
+<div class="sourceCode" id="cb553"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb553-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb553-1" tabindex="-1"></a>eukaryotes_cor <span class="ot">&lt;-</span> eukaryotes_cor <span class="sc">%&gt;%</span></span>
+<span id="cb553-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb553-2" tabindex="-1"></a>  <span class="fu">unnest</span>(test_stats)</span>
+<span id="cb553-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb553-3" tabindex="-1"></a>eukaryotes_cor</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 10
+## # Groups:   group [5]
+##   group    data     estimate statistic   p.value parameter conf.low conf.high
+##   &lt;chr&gt;    &lt;list&gt;      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 Other    &lt;tibble&gt;   0.489       3.80 4.22e-  4        46  0.238      0.679 
+## 2 Protists &lt;tibble&gt;   0.301       9.26 1.54e- 19       860  0.239      0.361 
+## 3 Plants   &lt;tibble&gt;  -0.203      -7.37 3.10e- 13      1267 -0.255     -0.149 
+## 4 Fungi    &lt;tibble&gt;   0.377      31.2  3.87e-198      5884  0.355      0.399 
+## 5 Animals  &lt;tibble&gt;   0.0437      2.42 1.57e-  2      3053  0.00825    0.0790
+## # ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
+<p>Efter <code>unnest()</code> er statistikkerne almindelige kolonner. Der er stadig én række pr. gruppe. Her vælger vi de kolonner, vi skal bruge i figuren:</p>
+<div class="sourceCode" id="cb555"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb555-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb555-1" tabindex="-1"></a>eukaryotes_cor <span class="sc">%&gt;%</span> <span class="fu">select</span>(group, estimate, conf.low, conf.high)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 4
+## # Groups:   group [5]
+##   group    estimate conf.low conf.high
+##   &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 Other      0.489   0.238      0.679 
+## 2 Protists   0.301   0.239      0.361 
+## 3 Plants    -0.203  -0.255     -0.149 
+## 4 Fungi      0.377   0.355      0.399 
+## 5 Animals    0.0437  0.00825    0.0790</code></pre>
+<div class="trends-step-heading" style="font-size:1.15em;margin-top:1.5em;">
+<p><strong>Trin 5: Lav et plot fra statistikker</strong></p>
+</div>
+<p>Vi kan bruge det direkte i et plot. Jeg fokuserer på korrelationskoefficienten i variablen <code>estimate</code> og omsætter den til et plot som følger. De lodrette streger viser 95 %-konfidensintervallerne, og den stiplede linje markerer en korrelation på nul:</p>
+<div class="sourceCode" id="cb557"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb557-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-1" tabindex="-1"></a>cor_plot <span class="ot">&lt;-</span> eukaryotes_cor <span class="sc">%&gt;%</span></span>
+<span id="cb557-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>group,<span class="at">y=</span>estimate,<span class="at">fill=</span>group)) <span class="sc">+</span> </span>
+<span id="cb557-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-3" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept=</span><span class="dv">0</span>, <span class="at">linetype=</span><span class="st">&quot;dashed&quot;</span>, <span class="at">colour=</span><span class="st">&quot;grey40&quot;</span>) <span class="sc">+</span></span>
+<span id="cb557-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-4" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;identity&quot;</span>,<span class="at">colour=</span><span class="st">&quot;black&quot;</span>) <span class="sc">+</span></span>
+<span id="cb557-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-5" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin=</span>conf.low, <span class="at">ymax=</span>conf.high), <span class="at">width=</span><span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb557-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-6" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set3&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb557-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-7" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb557-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Organismegruppe&quot;</span>, <span class="at">y=</span><span class="st">&quot;Korrelation (r)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb557-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-9" tabindex="-1"></a>  <span class="fu">theme_classic</span>() </span>
+<span id="cb557-10"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb557-10" tabindex="-1"></a>cor_plot</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-420-1.png" alt="" width="384" /></p>
+</div>
+<div id="overblik-fem-trin" class="section level3 hasAnchor" number="9.2.3">
+<h3><span class="header-section-number">9.2.3</span> Overblik over de fem trin<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#overblik-fem-trin" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Her er et overblik over de fem trin i eksemplet ovenfor.</p>
+<p>Bemærk at den overordnede proces her med <code>cor.test</code> ligner processen, hvis man anvender andre metoder såsom <code>t.test</code>, <code>lm</code> osv. Jeg gennemgår lidt om lineær regression og visualisering, og dernæst anvender processen på et eksempel med funktionen <code>lm()</code> og datasættet <code>penguins</code>.</p>
+<div class="pin" style="padding:12px;background-size:36px;background-position:12px 10px;">
+<p style="margin:0 0 8px;padding-left:48px;min-height:36px;display:flex;align-items:center;">
+<strong>De fem trin med <code>nest()</code> + <code>map()</code></strong>
+</p>
+<p style="margin:0 0 12px;">
+Studér figuren, og sørg for, at du forstår, hvordan de fem trin hænger sammen.
+</p>
+<p style="margin:0;">
+<img src="plots/trends-five-steps.svg?v=5" alt="Overblik over de fem trin: Animals og Fungi opdeles med group_by() og nest(); en funktion med cor.test() og glance() gentages med map(); test_stats pakkes ud med unnest(); resultaterne plottes." width="736" style="max-width:100%;height:auto;">
+</p>
+</div>
+</div>
+</div>
+<div id="lineær-regression---visualisering" class="section level2 hasAnchor" number="9.3">
+<h2><span class="header-section-number">9.3</span> Lineær regression - visualisering<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#line%C3%A6r-regression---visualisering" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>I dette afsnit bruger vi <code>geom_smooth()</code> til at visualisere sammenhænge mellem to variabler. Vi ser på lineær regression, konfidensintervaller og forskellen på at tilpasse én linje til hele datasættet eller én linje for hver gruppe.</p>
+<div id="lineære-trends" class="section level3 hasAnchor" number="9.3.1">
+<h3><span class="header-section-number">9.3.1</span> Lineære trends<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#line%C3%A6re-trends" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi skifter over til datasættet <code>penguins</code>, som findes i pakken <code>palmerpenguins</code>. Man kan se i det følgende scatterplot mellem <code>bill_length_mm</code> og <code>body_mass_g</code>, at der er plottet en bedste rette linje gennem punkterne, som viser, at der er en positiv sammenhæng mellem de to variabler.</p>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-421-1.png" alt="" width="384" /></p>
+<p>Dette er en påmindelse om <a href="statistik.html?v=2e5b7d0d04b8.html#stats-regression">simpel lineær regression fra Statistik</a>. Her bruger vi næblængde til at beskrive den forventede kropsvægt hos pingviner.</p>
+<div class="tip">
+<p><strong>Kort påmindelse: <code>lm()</code></strong></p>
+<p>Funktionen <code>lm(y ~ x, data=...)</code> tilpasser en ret linje <span class="math inline">\(y = a + bx\)</span> til dataene.</p>
+<ul>
+<li><strong>Skæringspunktet (<span class="math inline">\(a\)</span>)</strong> er linjens forventede værdi af <span class="math inline">\(y\)</span>, når <span class="math inline">\(x=0\)</span>. I outputtet hedder det <code>(Intercept)</code>.</li>
+<li><strong>Hældningen (<span class="math inline">\(b\)</span>)</strong> viser, hvor meget den forventede værdi af <span class="math inline">\(y\)</span> ændres, når <span class="math inline">\(x\)</span> stiger med 1.</li>
+</ul>
+</div>
+<div class="sourceCode" id="cb558"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb558-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb558-1" tabindex="-1"></a>mylm <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g<span class="sc">~</span>bill_length_mm,<span class="at">data=</span>penguins)</span>
+<span id="cb558-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb558-2" tabindex="-1"></a>mylm</span></code></pre></div>
+<pre><code>## 
+## Call:
+## lm(formula = body_mass_g ~ bill_length_mm, data = penguins)
+## 
+## Coefficients:
+##    (Intercept)  bill_length_mm  
+##         388.85           86.79</code></pre>
+<p>Skæringspunktet er således 388.85 g og hældningen er 86.79 g/mm. Det betyder, at hvis variablen <code>bill_length_mm</code> stiger med 1 mm, så ville den forventede <code>body_mass_g</code> stige med 86.79 g. Man kan således bruge linjen til at lave forudsigelser. For eksempel, hvis jeg målte en ny pingvin og fandt ud af, at den havde en <code>bill_length_mm</code> på 50 mm, kunne jeg bruge min linje til at gætte dens <code>body_mass_g</code>:</p>
+<div class="sourceCode" id="cb560"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb560-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb560-1" tabindex="-1"></a>y <span class="ot">&lt;-</span> mylm<span class="sc">$</span>coefficients[<span class="dv">1</span>] <span class="sc">+</span> mylm<span class="sc">$</span>coefficients[<span class="dv">2</span>]  <span class="sc">*</span> <span class="dv">50</span></span>
+<span id="cb560-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb560-2" tabindex="-1"></a>y</span></code></pre></div>
+<pre><code>## (Intercept) 
+##    4728.433</code></pre>
+<p>Jeg forventer derfor, at en pingvin med en næblængde på 50 mm vil have en vægt omkring 4728.4331411 g:</p>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-424-1.png" alt="" width="384" /></p>
+<p>Værdien på linjen er modellens forventede gennemsnitlige kropsvægt ved 50 mm. En enkelt pingvin kan veje mere eller mindre end denne værdi.</p>
+</div>
+<div id="geom_smooth-lm-trendlinjer" class="section level3 hasAnchor" number="9.3.2">
+<h3><span class="header-section-number">9.3.2</span> <code>geom_smooth()</code>: <code>lm</code> trendlinjer<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#geom_smooth-lm-trendlinjer" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Indbygget i <code>ggplot2</code> er en funktion kaldet <code>geom_smooth()</code>, som kan bruges til at tilføje den bedste rette linje til plottet. Man benytter den ved at specificere <code>+ geom_smooth(method="lm")</code> i plot-kommandoen:</p>
+<div class="sourceCode" id="cb562"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb562-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb562-1" tabindex="-1"></a><span class="fu">ggplot</span>(penguins,<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>body_mass_g)) <span class="sc">+</span> </span>
+<span id="cb562-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb562-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb562-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb562-3" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb562-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb562-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">&quot;lm&quot;</span>,<span class="at">se=</span><span class="cn">FALSE</span>)</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-425-1.png" alt="" width="384" /></p>
+<p><strong>Er det den samme linje som fra <code>lm()</code>?</strong> Ja: Med de samme observationer, samme respons og samme prædiktor tilpasser <code>geom_smooth(method="lm")</code> her den samme rette linje som <code>lm(body_mass_g ~ bill_length_mm, data=penguins)</code>. <code>geom_smooth()</code> tegner linjen, mens vi med det gemte <code>lm()</code>-objekt kan undersøge koefficienterne og modelstatistikkerne.</p>
+<p>Det er nemt at bruge, og man kan tilføje et konfidensinterval, hvis man ønsker det. I ovenstående plot specificerede jeg <code>se=FALSE</code>, men hvis jeg angav <code>se=TRUE</code> (som er standard), ville jeg få følgende plot:</p>
+<div class="sourceCode" id="cb563"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb563-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb563-1" tabindex="-1"></a><span class="fu">ggplot</span>(penguins,<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>body_mass_g)) <span class="sc">+</span> </span>
+<span id="cb563-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb563-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb563-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb563-3" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb563-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb563-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">&quot;lm&quot;</span>,<span class="at">se=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-426-1.png" alt="" width="384" /></p>
+<p>Båndet viser som standard et <strong>punktvist 95 %-konfidensinterval for den forventede gennemsnitlige kropsvægt</strong> ved hver næblængde. Det viser usikkerheden om den estimerede linje, ikke spredningen af de enkelte pingviners vægt. Et bånd til forudsigelse af en enkelt pingvins vægt ville være bredere. Med <code>se=FALSE</code> skjuler vi kun båndet; den tilpassede linje er den samme.</p>
+</div>
+<div id="geom_smooth-flere-lm-trendlinjer-på-samme-plot" class="section level3 hasAnchor" number="9.3.3">
+<h3><span class="header-section-number">9.3.3</span> <code>geom_smooth()</code>: flere <code>lm</code> trendlinjer på samme plot<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#geom_smooth-flere-lm-trendlinjer-p%C3%A5-samme-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For at tilføje en bedste rette linje for hver af de tre <code>species</code> i stedet for alle dataene samlet, er det meget nemt i <code>ggplot2</code>: man angiver bare <code>colour=species</code> indenfor æstetik (<code>aes</code>):</p>
+<div class="sourceCode" id="cb564"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb564-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb564-1" tabindex="-1"></a><span class="fu">ggplot</span>(penguins,<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>body_mass_g,<span class="at">colour=</span>species)) <span class="sc">+</span> </span>
+<span id="cb564-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb564-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb564-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb564-3" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb564-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb564-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">&quot;lm&quot;</span>,<span class="at">se=</span><span class="cn">FALSE</span>)</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-427-1.png" alt="" width="480" /></p>
+<p>Så kan vi se, at der faktisk er tre forskellige trends her, så det giver god mening at bruge de tre forskellige linjer i stedet for kun én.</p>
+<p><strong>Hvad ændrer <code>colour=species</code>?</strong> <code>geom_smooth()</code> tilpasser nu én model pr. art, så hver linje kun bygger på observationerne fra den pågældende art. Det er de samme tre modeller, vi nedenfor beregner mere eksplicit med <code>nest()</code> og <code>map()</code>. Sammenlign de artsopdelte linjer med linjen for alle pingviner samlet: Hvad ændrer sig?</p>
+</div>
+<div id="trendlinjer-med-methodloess" class="section level3 hasAnchor" number="9.3.4">
+<h3><span class="header-section-number">9.3.4</span> Trendlinjer med <code>method=="loess"</code><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#trendlinjer-med-methodloess" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>I <code>ggplot</code> er vi ikke begrænset til <code>method="lm"</code> indenfor <code>geom_smooth()</code>. Lad os prøve med <code>method="loess"</code> i stedet:</p>
+<div class="sourceCode" id="cb565"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb565-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-1" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="cb565-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(penguins)</span>
+<span id="cb565-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-3" tabindex="-1"></a><span class="fu">ggplot</span>(penguins,<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>body_mass_g,<span class="at">colour=</span>species)) <span class="sc">+</span> </span>
+<span id="cb565-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-4" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb565-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb565-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb565-6" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">&quot;loess&quot;</span>,<span class="at">se=</span><span class="cn">FALSE</span>)</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-428-1.png" alt="" width="480" /></p>
+<p>På denne måde kan man fange trends, som ikke nødvendigvis er lineære - men bemærk, at det er mere ligetil at beskrive og fortolke en lineær trend (og beregne forudsigelser ud fra en lineær trend).</p>
+</div>
+</div>
+<div id="plot-linear-regression-estimates" class="section level2 hasAnchor" number="9.4">
+<h2><span class="header-section-number">9.4</span> Plot linear regression estimates<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#plot-linear-regression-estimates" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For at finde vores estimates og tjekke signifikansen af en lineær trend, arbejder vi direkte med den lineære model funktion <code>lm()</code>:</p>
+<div class="sourceCode" id="cb566"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb566-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb566-1" tabindex="-1"></a>my_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g<span class="sc">~</span>bill_length_mm,<span class="at">data=</span>penguins)</span>
+<span id="cb566-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb566-2" tabindex="-1"></a><span class="fu">summary</span>(my_lm)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## lm(formula = body_mass_g ~ bill_length_mm, data = penguins)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -1759.38  -468.82    27.79   464.20  1641.00 
+## 
+## Coefficients:
+##                Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)     388.845    289.817   1.342    0.181    
+## bill_length_mm   86.792      6.538  13.276   &lt;2e-16 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 651.4 on 331 degrees of freedom
+## Multiple R-squared:  0.3475, Adjusted R-squared:  0.3455 
+## F-statistic: 176.2 on 1 and 331 DF,  p-value: &lt; 2.2e-16</code></pre>
+<p>Husk, at de tal, der er vigtige her (se også emne 1 og 2):</p>
+<ul>
+<li><strong>p-værdien</strong>: <code>&lt;2e-16</code> - den uafhængige variabel <code>bill_length_mm</code> har en signifikant effekt/betydning for <code>body_mass_g</code>.</li>
+<li><strong>R-squared værdien</strong>: - den viser den andel af variancen i <code>body_mass_g</code>, som <code>bill_length_mm</code> forklarer:
+<ul>
+<li>Hvis R-squared er tæt på 1, er der tæt på en perfekt korrespondance mellem <code>bill_length_mm</code> og <code>body_mass_g</code>.</li>
+<li>Hvis R-squared er tæt på 0, er der nærmest ingen korrespondance.</li>
+</ul></li>
+</ul>
+<div id="anvendelse-af-lm-over-nestede-datasæt" class="section level3 hasAnchor" number="9.4.1">
+<h3><span class="header-section-number">9.4.1</span> Anvendelse af <code>lm()</code> over nestede datasæt<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anvendelse-af-lm-over-nestede-datas%C3%A6t" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi kan benytte den samme proces som ovenpå i korrelationsanalysen. Vi bruger <code>group_by</code> til at opdele efter de tre <code>species</code> og så “nester” vi de tre datarammer:</p>
+<div class="sourceCode" id="cb568"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb568-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb568-1" tabindex="-1"></a>penguins_nest <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> </span>
+<span id="cb568-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb568-2" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb568-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb568-3" tabindex="-1"></a>  <span class="fu">nest</span>()</span>
+<span id="cb568-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb568-4" tabindex="-1"></a>penguins_nest</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+## # Groups:   species [3]
+##   species   data              
+##   &lt;fct&gt;     &lt;list&gt;            
+## 1 Adelie    &lt;tibble [146 × 7]&gt;
+## 2 Gentoo    &lt;tibble [119 × 7]&gt;
+## 3 Chinstrap &lt;tibble [68 × 7]&gt;</code></pre>
+<p>Jeg definerer en funktion, hvor man kan lave lineær regression og tilføjer <code>glance()</code> for at få modelstatistikkerne i en pæn form.</p>
+<div class="sourceCode" id="cb570"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb570-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb570-1" tabindex="-1"></a><span class="co">#husk ~ og skriv .x for data og IKKE penguins</span></span>
+<span id="cb570-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb570-2" tabindex="-1"></a>lm_model_func <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">lm</span>(body_mass_g<span class="sc">~</span>bill_length_mm,<span class="at">data=</span>.x) <span class="sc">%&gt;%</span> <span class="fu">glance</span>()</span></code></pre></div>
+<p>Vi kører en lineær model på hver af de tre datasæt med <code>map()</code> og ved at specificere funktionen <code>lm_model_func</code>, som vi definerede ovenfor. Vi bruger <code>mutate()</code> ligesom før til at tilføje statistikkerne som en ny kolonne kaldet <code>lm_stats</code>:</p>
+<div class="sourceCode" id="cb571"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb571-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb571-1" tabindex="-1"></a>penguins_lm <span class="ot">&lt;-</span> penguins_nest <span class="sc">%&gt;%</span></span>
+<span id="cb571-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb571-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lm_stats=</span><span class="fu">map</span>(data,lm_model_func))</span>
+<span id="cb571-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb571-3" tabindex="-1"></a>penguins_lm</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 3
+## # Groups:   species [3]
+##   species   data               lm_stats         
+##   &lt;fct&gt;     &lt;list&gt;             &lt;list&gt;           
+## 1 Adelie    &lt;tibble [146 × 7]&gt; &lt;tibble [1 × 12]&gt;
+## 2 Gentoo    &lt;tibble [119 × 7]&gt; &lt;tibble [1 × 12]&gt;
+## 3 Chinstrap &lt;tibble [68 × 7]&gt;  &lt;tibble [1 × 12]&gt;</code></pre>
+<p>Til sidst bruger vi funktionen <code>unnest()</code> på vores statistikker:</p>
+<div class="sourceCode" id="cb573"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb573-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb573-1" tabindex="-1"></a>penguins_lm <span class="ot">&lt;-</span> penguins_lm <span class="sc">%&gt;%</span></span>
+<span id="cb573-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb573-2" tabindex="-1"></a>  <span class="fu">unnest</span>(<span class="at">cols=</span>lm_stats)</span>
+<span id="cb573-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb573-3" tabindex="-1"></a>penguins_lm</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 14
+## # Groups:   species [3]
+##   species data     r.squared adj.r.squared sigma statistic  p.value    df logLik
+##   &lt;fct&gt;   &lt;list&gt;       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+## 1 Adelie  &lt;tibble&gt;     0.296         0.291  386.      60.6 1.24e-12     1 -1076.
+## 2 Gentoo  &lt;tibble&gt;     0.445         0.440  375.      93.6 1.26e-16     1  -873.
+## 3 Chinst… &lt;tibble&gt;     0.264         0.253  332.      23.7 7.48e- 6     1  -490.
+## # ℹ 5 more variables: AIC &lt;dbl&gt;, BIC &lt;dbl&gt;, deviance &lt;dbl&gt;, df.residual &lt;int&gt;,
+## #   nobs &lt;int&gt;</code></pre>
+<p>Før vi sammenligner p-værdierne, undersøger vi resultatet for én art. Vi tager Adelie som eksempel og bruger den samme model som i de artsopdelte linjer:</p>
+<div class="sourceCode" id="cb575"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb575-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb575-1" tabindex="-1"></a>adelie_data <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">filter</span>(species<span class="sc">==</span><span class="st">&quot;Adelie&quot;</span>)</span>
+<span id="cb575-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb575-2" tabindex="-1"></a>adelie_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data=</span>adelie_data)</span>
+<span id="cb575-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb575-3" tabindex="-1"></a><span class="fu">coef</span>(adelie_model)</span></code></pre></div>
+<pre><code>##    (Intercept) bill_length_mm 
+##       66.45082       93.74913</code></pre>
+<div class="sourceCode" id="cb577"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb577-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb577-1" tabindex="-1"></a><span class="fu">summary</span>(adelie_model)<span class="sc">$</span>r.squared</span></code></pre></div>
+<pre><code>## [1] 0.2962368</code></pre>
+<p>Nu kan vi se, at vi har fået en dataramme med vores lineære modelstatistikker. Jeg tager <code>r.squared</code> og <code>p.value</code> og omsætter dem til et plot for at sammenligne dem over de tre <code>species</code> af pingviner.</p>
+<div class="sourceCode" id="cb579"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb579-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-1" tabindex="-1"></a>penguins_lm <span class="sc">%&gt;%</span> </span>
+<span id="cb579-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-2" tabindex="-1"></a>  <span class="fu">select</span>(species,r.squared,p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb579-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">&quot;-log10pval&quot;</span> <span class="ot">=</span> <span class="sc">-</span><span class="fu">log10</span>(p.value)) <span class="sc">%&gt;%</span></span>
+<span id="cb579-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-4" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb579-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-5" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>species) <span class="sc">%&gt;%</span></span>
+<span id="cb579-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-6" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>species,<span class="at">y=</span>value,<span class="at">fill=</span>species)) <span class="sc">+</span> </span>
+<span id="cb579-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-7" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;identity&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb579-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-8" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set2&quot;</span>) <span class="sc">+</span></span>
+<span id="cb579-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-9" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>name,<span class="at">scale=</span><span class="st">&quot;free&quot;</span>,<span class="at">ncol=</span><span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb579-10"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-10" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb579-11"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb579-11" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-434-1.png" alt="" width="768" /></p>
+</div>
+<div id="funktionen-glue-til-at-tilføje-etiketter" class="section level3 hasAnchor" number="9.4.2">
+<h3><span class="header-section-number">9.4.2</span> Funktionen <code>glue()</code> til at tilføje etiketter<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#funktionen-glue-til-at-tilf%C3%B8je-etiketter" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Det kan være nyttigt at tilføje etiketter til vores plots, der indeholder de statistikker, vi netop har beregnet. For at gøre dette kan vi benytte følgende kode. Vi tager vores datasæt <code>penguins_lm</code> med vores beregnede statistikker og bruger det til at lave et datasæt, som kan benyttes i <code>geom_text()</code> i vores trend plot. Funktionen <code>glue()</code> (fra pakken <code>glue</code>) er en praktisk måde at sammensætte <code>r.squared</code> og <code>p.value</code> værdierne i en streng, der beskriver vores forskellige trends (lidt ligesom <code>paste</code> i base-R).</p>
+<div class="sourceCode" id="cb580"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb580-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-1" tabindex="-1"></a><span class="fu">library</span>(glue)  <span class="co"># til at sammensætte værdierne i en etiket</span></span>
+<span id="cb580-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-2" tabindex="-1"></a>label_data <span class="ot">&lt;-</span> penguins_lm <span class="sc">%&gt;%</span></span>
+<span id="cb580-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb580-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-4" tabindex="-1"></a>    <span class="at">rsqr =</span> <span class="fu">signif</span>(r.squared, <span class="dv">2</span>),  <span class="co"># afrunder til 2 signifikante cifre</span></span>
+<span id="cb580-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-5" tabindex="-1"></a>    <span class="at">pval =</span> <span class="fu">signif</span>(p.value, <span class="dv">2</span>),</span>
+<span id="cb580-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-6" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">glue</span>(<span class="st">&quot;r^2 = {rsqr}, p-værdi = {pval}&quot;</span>)</span>
+<span id="cb580-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb580-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-8" tabindex="-1"></a>  <span class="fu">select</span>(species, label)</span>
+<span id="cb580-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb580-9" tabindex="-1"></a>label_data</span></code></pre></div>
+<pre><code># A tibble: 3 × 2
+# Groups:   species [3]
+  species   label                        
+  &lt;fct&gt;     &lt;glue&gt;                       
+1 Adelie    r^2 = 0.3, p-værdi = 1.2e-12 
+2 Gentoo    r^2 = 0.44, p-værdi = 1.3e-16
+3 Chinstrap r^2 = 0.26, p-værdi = 7.5e-06</code></pre>
+<p>Vi kan tilføje vores etiketdata ved hjælp af <code>geom_text()</code>. <code>x</code> og <code>y</code> specificerer, hvor på plottet teksten skal placeres, og husk at angive <code>data=label_data</code> og <code>label=label</code> indenfor <code>aes()</code>, når det drejer sig om en variabel i <code>label_data</code>.</p>
+<div class="sourceCode" id="cb582"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb582-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-1" tabindex="-1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(bill_length_mm, body_mass_g, <span class="at">colour=</span>species)) <span class="sc">+</span> </span>
+<span id="cb582-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb582-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-3" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb582-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-4" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb582-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-5" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">59</span>, </span>
+<span id="cb582-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-6" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200</span>,<span class="dv">2400</span>,<span class="dv">2600</span>),</span>
+<span id="cb582-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-7" tabindex="-1"></a>    <span class="at">data =</span> label_data, <span class="fu">aes</span>(<span class="at">label =</span> label), <span class="co">#specificerer etiketdata fra ovenstående</span></span>
+<span id="cb582-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-8" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>, <span class="at">hjust =</span> <span class="dv">1</span></span>
+<span id="cb582-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-9" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
+<span id="cb582-10"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-10" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">&quot;Set2&quot;</span>) <span class="sc">+</span></span>
+<span id="cb582-11"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-11" tabindex="-1"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">2000</span>) <span class="sc">+</span></span>
+<span id="cb582-12"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb582-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
+<p><img src="visualisation_2027_files/figure-html/trends-regression-labels-visible-1.png" alt="" width="576" /></p>
+</div>
+</div>
+<div id="multipel-regression-og-model-sammenligning" class="section level2 hasAnchor" number="9.5">
+<h2><span class="header-section-number">9.5</span> Multipel regression og model sammenligning<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#multipel-regression-og-model-sammenligning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Her udvider vi den lineære regression med flere uafhængige variabler og bruger <code>anova()</code> til at sammenligne modellerne.</p>
+<div id="tre-modeller-på-hele-datasættet" class="section level3 hasAnchor" number="9.5.1">
+<h3><span class="header-section-number">9.5.1</span> Tre modeller på hele datasættet<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#tre-modeller-p%C3%A5-hele-datas%C3%A6ttet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Før vi benytter <code>nest()</code> og <code>map()</code>, lad os først se på de tre modeller for alle pingviner samlet. Vi benytter det samme <code>penguins</code>-datasæt som ovenfor, hvor rækker med manglende værdier er fjernet med <code>drop_na()</code>.</p>
+<div class="sourceCode" id="cb584"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb584-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb584-1" tabindex="-1"></a>model_sex_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex, <span class="at">data=</span>penguins)</span>
+<span id="cb584-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb584-2" tabindex="-1"></a>model_sex_bill_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex <span class="sc">+</span> bill_length_mm, <span class="at">data=</span>penguins)</span>
+<span id="cb584-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb584-3" tabindex="-1"></a>model_sex_bill_flipper_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex <span class="sc">+</span> bill_length_mm <span class="sc">+</span> flipper_length_mm,</span>
+<span id="cb584-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb584-4" tabindex="-1"></a>                               <span class="at">data=</span>penguins)</span></code></pre></div>
+<p>Lad os se på outputtet fra den tredje model:</p>
+<div class="sourceCode" id="cb585"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb585-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb585-1" tabindex="-1"></a><span class="fu">summary</span>(model_sex_bill_flipper_all)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## lm(formula = body_mass_g ~ sex + bill_length_mm + flipper_length_mm, 
+##     data = penguins)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -878.71 -246.26   -0.71  226.67 1061.40 
+## 
+## Coefficients:
+##                    Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)       -5433.534    286.558 -18.961  &lt; 2e-16 ***
+## sexmale             358.631     41.572   8.627 2.73e-16 ***
+## bill_length_mm       -5.201      4.860  -1.070    0.285    
+## flipper_length_mm    48.209      1.841  26.179  &lt; 2e-16 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 355.8 on 329 degrees of freedom
+## Multiple R-squared:  0.8065, Adjusted R-squared:  0.8047 
+## F-statistic: 457.1 on 3 and 329 DF,  p-value: &lt; 2.2e-16</code></pre>
+<p>Koefficienten for hver uafhængig variabel beskriver her sammenhængen med <code>body_mass_g</code>, når vi tager højde for de øvrige variabler i modellen. Prøv også at se <code>summary()</code> for de to mindre modeller.</p>
+<p>For en faktor sammenlignes hvert niveau med et referenceniveau: <code>sexmale</code> er her forskellen i forventet kropsvægt mellem hanner og hunner (<code>female</code>), når de øvrige variabler holdes ens. En faktor med fire niveauer giver tilsvarende tre koefficienter, én for hvert niveau ud over referencen.</p>
+<p>Vi kan bruge <code>glance()</code> til at se R-squared værdierne og antallet af observationer for alle tre modeller:</p>
+<div class="sourceCode" id="cb587"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb587-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb587-1" tabindex="-1"></a><span class="fu">glance</span>(model_sex_all) <span class="sc">%&gt;%</span> <span class="fu">select</span>(r.squared, adj.r.squared, nobs)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   r.squared adj.r.squared  nobs
+##       &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
+## 1     0.181         0.178   333</code></pre>
+<div class="sourceCode" id="cb589"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb589-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb589-1" tabindex="-1"></a><span class="fu">glance</span>(model_sex_bill_all) <span class="sc">%&gt;%</span> <span class="fu">select</span>(r.squared, adj.r.squared, nobs)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   r.squared adj.r.squared  nobs
+##       &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
+## 1     0.403         0.400   333</code></pre>
+<div class="sourceCode" id="cb591"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb591-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb591-1" tabindex="-1"></a><span class="fu">glance</span>(model_sex_bill_flipper_all) <span class="sc">%&gt;%</span> <span class="fu">select</span>(r.squared, adj.r.squared, nobs)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   r.squared adj.r.squared  nobs
+##       &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
+## 1     0.807         0.805   333</code></pre>
+<p>Et højere R-squared er ikke i sig selv nok til at vælge den større model. Med <code>anova()</code> kan vi undersøge, om <code>bill_length_mm</code> forklarer yderligere variation i <code>body_mass_g</code>, når modellen allerede indeholder <code>sex</code>:</p>
+<div class="sourceCode" id="cb593"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb593-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb593-1" tabindex="-1"></a>myaov_all <span class="ot">&lt;-</span> <span class="fu">anova</span>(model_sex_all, model_sex_bill_all)</span>
+<span id="cb593-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb593-2" tabindex="-1"></a>myaov_all <span class="sc">%&gt;%</span> <span class="fu">tidy</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 7
+##   term                      df.residual    rss    df   sumsq statistic   p.value
+##   &lt;chr&gt;                           &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+## 1 body_mass_g ~ sex                 331 1.76e8    NA NA            NA  NA       
+## 2 body_mass_g ~ sex + bill…         330 1.28e8     1  4.80e7      123.  1.51e-24</code></pre>
+<p>Nulhypotesen er, at koefficienten for den ekstra variabel er nul. Den første række beskriver den lille model; anden række viser testen af at tilføje <code>bill_length_mm</code>. Det er derfor p-værdien i anden række, vi senere trækker ud med <code>pluck()</code>.</p>
+<p>Modellerne skal være indlejrede (den lille models variabler indgår også i den store model) og beregnet på de samme observationer. Her bruger alle tre modeller de samme 333 pingviner.</p>
+<p>Vi kan derefter undersøge, hvad <code>flipper_length_mm</code> tilføjer til modellen med både <code>sex</code> og <code>bill_length_mm</code>:</p>
+<div class="sourceCode" id="cb595"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb595-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb595-1" tabindex="-1"></a><span class="fu">anova</span>(model_sex_bill_all, model_sex_bill_flipper_all) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 7
+##   term                      df.residual    rss    df   sumsq statistic   p.value
+##   &lt;chr&gt;                           &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+## 1 body_mass_g ~ sex + bill…         330 1.28e8    NA NA            NA  NA       
+## 2 body_mass_g ~ sex + bill…         329 4.17e7     1  8.68e7      685.  1.94e-82</code></pre>
+<p>Her er modellerne beregnet for alle arter samlet. Nu gentager vi den samme analyse for hver art.</p>
+</div>
+<div id="de-samme-modeller-med-nest-og-map" class="section level3 hasAnchor" number="9.5.2">
+<h3><span class="header-section-number">9.5.2</span> De samme modeller med <code>nest()</code> og <code>map()</code><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#de-samme-modeller-med-nest-og-map" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi kan også benytte samme ramme som ovenfor til at sammenligne forskellige modeller på tværs af de samme tre datasæt. Her definerer jeg <code>lm_model_func</code>, som kun har <code>sex</code> som den uafhængige variabel, og jeg bygger videre på denne model ved at definere <code>lm_model_func2</code> og <code>lm_model_func3</code>, hvor jeg tilføjer ekstra uafhængige variabler, <code>bill_length_mm</code> og <code>flipper_length_mm</code>. Jeg er interesseret i, hvor meget af variansen i <code>body_mass_g</code>, de tre variabler kan forklare tilsammen, og om der er forskelle mellem de tre arter i <code>species</code>.</p>
+<div class="sourceCode" id="cb597"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb597-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb597-1" tabindex="-1"></a>lm_model_func <span class="ot">&lt;-</span>  <span class="er">~</span><span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex                                      ,<span class="at">data=</span>.x)</span>
+<span id="cb597-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb597-2" tabindex="-1"></a>lm_model_func2 <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex <span class="sc">+</span> bill_length_mm                     ,<span class="at">data=</span>.x)</span>
+<span id="cb597-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb597-3" tabindex="-1"></a>lm_model_func3 <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">lm</span>(body_mass_g <span class="sc">~</span> sex <span class="sc">+</span> bill_length_mm <span class="sc">+</span> flipper_length_mm ,<span class="at">data=</span>.x)</span></code></pre></div>
+<p>Bemærk, at jeg endnu ikke har tilføjet <code>glance()</code> her, men jeg har planer om at gøre det lidt senere i processen for at undgå at få for mange statistikker i min dataframe med mine resultater. Jeg anvender først <code>group_by()</code> efter <code>species</code> og derefter <code>nest()</code>:</p>
+<div class="sourceCode" id="cb598"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb598-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb598-1" tabindex="-1"></a>penguins_nest <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> </span>
+<span id="cb598-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb598-2" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb598-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb598-3" tabindex="-1"></a>  <span class="fu">nest</span>()</span>
+<span id="cb598-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb598-4" tabindex="-1"></a>penguins_nest</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+## # Groups:   species [3]
+##   species   data              
+##   &lt;fct&gt;     &lt;list&gt;            
+## 1 Adelie    &lt;tibble [146 × 7]&gt;
+## 2 Gentoo    &lt;tibble [119 × 7]&gt;
+## 3 Chinstrap &lt;tibble [68 × 7]&gt;</code></pre>
+<p>Her bruger jeg <code>map</code> tre gange indenfor den samme <code>mutate</code>-funktion for at konstruere de tre modeller for hver art (ni modeller i alt).</p>
+<div class="sourceCode" id="cb600"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb600-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-1" tabindex="-1"></a>penguins_nest_lm <span class="ot">&lt;-</span> penguins_nest <span class="sc">%&gt;%</span> </span>
+<span id="cb600-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-2" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb600-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-3" tabindex="-1"></a>    <span class="at">model_sex =</span>              <span class="fu">map</span>(data,lm_model_func),</span>
+<span id="cb600-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-4" tabindex="-1"></a>    <span class="at">model_sex_bill =</span>         <span class="fu">map</span>(data,lm_model_func2),</span>
+<span id="cb600-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-5" tabindex="-1"></a>    <span class="at">model_sex_bill_flipper =</span> <span class="fu">map</span>(data,lm_model_func3))</span>
+<span id="cb600-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb600-6" tabindex="-1"></a>penguins_nest_lm</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+## # Groups:   species [3]
+##   species   data               model_sex model_sex_bill model_sex_bill_flipper
+##   &lt;fct&gt;     &lt;list&gt;             &lt;list&gt;    &lt;list&gt;         &lt;list&gt;                
+## 1 Adelie    &lt;tibble [146 × 7]&gt; &lt;lm&gt;      &lt;lm&gt;           &lt;lm&gt;                  
+## 2 Gentoo    &lt;tibble [119 × 7]&gt; &lt;lm&gt;      &lt;lm&gt;           &lt;lm&gt;                  
+## 3 Chinstrap &lt;tibble [68 × 7]&gt;  &lt;lm&gt;      &lt;lm&gt;           &lt;lm&gt;</code></pre>
+<p>Nu vil jeg gerne trække nogle statistikker fra modellerne, så jeg kan sammenligne dem. Jeg vil gerne udføre samme proces på alle ni modeller - hvor jeg benytter funktionen <code>glance</code> til at få outputtet i en tidy-form, og så trække <code>r.squared</code> ud bagefter for at undgå at få for mange statistikker i min nye dataframe.</p>
+<div class="sourceCode" id="cb602"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb602-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb602-1" tabindex="-1"></a>get_r2_func <span class="ot">&lt;-</span> <span class="er">~</span>.x <span class="sc">%&gt;%</span> <span class="fu">glance</span>() <span class="sc">%&gt;%</span> <span class="fu">pull</span>(r.squared)</span></code></pre></div>
+<p>Nu gælder det om at køre ovenstående funktion på alle mine modeller, som er gemt i tre kolonner, <code>model_sex</code>,<code>model_sex_bill</code> og <code>model_sex_bill_flipper</code>. Jeg gør dette indenfor <code>map</code>, så det også bliver udført for hver af de tre arter.</p>
+<div class="sourceCode" id="cb603"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb603-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb603-1" tabindex="-1"></a>penguins_nest_lm <span class="ot">&lt;-</span>  penguins_nest_lm <span class="sc">%&gt;%</span></span>
+<span id="cb603-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb603-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model_sex_r2 =</span>              <span class="fu">map_dbl</span>(model_sex,              get_r2_func),</span>
+<span id="cb603-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb603-3" tabindex="-1"></a>         <span class="at">model_sex_bill_r2 =</span>         <span class="fu">map_dbl</span>(model_sex_bill,         get_r2_func),</span>
+<span id="cb603-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb603-4" tabindex="-1"></a>         <span class="at">model_sex_bill_flipper_r2 =</span> <span class="fu">map_dbl</span>(model_sex_bill_flipper, get_r2_func))</span>
+<span id="cb603-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb603-5" tabindex="-1"></a>penguins_nest_lm <span class="sc">%&gt;%</span> <span class="fu">select</span>(species,model_sex_r2,model_sex_bill_r2,model_sex_bill_flipper_r2)</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 4
+## # Groups:   species [3]
+##   species   model_sex_r2 model_sex_bill_r2 model_sex_bill_flipper_r2
+##   &lt;fct&gt;            &lt;dbl&gt;             &lt;dbl&gt;                     &lt;dbl&gt;
+## 1 Adelie           0.545             0.563                     0.602
+## 2 Gentoo           0.649             0.691                     0.716
+## 3 Chinstrap        0.291             0.331                     0.476</code></pre>
+<p>Omdann til et plot:</p>
+<div class="sourceCode" id="cb605"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb605-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb605-1" tabindex="-1"></a>penguins_nest_lm <span class="sc">%&gt;%</span> </span>
+<span id="cb605-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb605-2" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols=</span><span class="fu">c</span>(<span class="st">&quot;model_sex_r2&quot;</span>,<span class="st">&quot;model_sex_bill_r2&quot;</span>,<span class="st">&quot;model_sex_bill_flipper_r2&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb605-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb605-3" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>species,<span class="at">y=</span>value,<span class="at">fill=</span>name)) <span class="sc">+</span></span>
+<span id="cb605-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb605-4" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;identity&quot;</span>,<span class="at">position=</span><span class="st">&quot;dodge&quot;</span>) <span class="sc">+</span></span>
+<span id="cb605-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb605-5" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-441-1.png" alt="" width="480" /></p>
+<p>Man kan se i plottet, at <code>body_mass_g</code> for arten “Gentoo” bedst forklares af de tre variabler, og den laveste <code>r.squared</code> er i det tilfælde, hvor variablen <code>sex</code> er den eneste uafhængige variabel og <code>species</code> er “Chinstrap”.</p>
+</div>
+<div id="anova-til-at-sammenligne-de-forskellige-modeller" class="section level3 hasAnchor" number="9.5.3">
+<h3><span class="header-section-number">9.5.3</span> <code>anova</code> til at sammenligne de forskellige modeller<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anova-til-at-sammenligne-de-forskellige-modeller" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi bruger nu den samme sammenligning som ovenfor, men gentager den for hver art.</p>
+<p>Årsagen til, at jeg valgte at bruge <code>glance()</code> i en ny funktion til at udtrække <code>r.squared</code> værdier, var fordi jeg gerne ville bevare mine modeller i deres oprindelige form, så de kunne bruges indenfor <code>anova()</code>. Med <code>anova()</code> kan jeg direkte sammenligne to modeller og dermed få en p-værdi, der tester hypotesen om, at den ekstra variabel i den ene model signifikant forklarer den afhængige variabel (når man tager højde for de variabler, der er fælles for begge modeller).</p>
+<p>I det følgende skriver jeg en funktion, hvor jeg kan sammenligne to modeller med <code>anova</code> og udtrække p-værdien:</p>
+<div class="sourceCode" id="cb606"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb606-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb606-1" tabindex="-1"></a>aov_func <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">anova</span>(.x,.y) <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;p.value&quot;</span>,<span class="dv">2</span>)</span></code></pre></div>
+<ul>
+<li>~ fordi det er en funktion (som jeg benytter for hver art og model sammenligning - i alt 9 gange!)</li>
+<li><code>anova</code> for at sammenligne modellerne, der er angivet ved <code>.x</code> og <code>.y</code> (vi bruger <code>map2</code>, der tager to input i stedet for én, som i <code>map</code>)</li>
+<li><code>tidy()</code> fungerer ligesom glance, men giver oversigt over statistikker og flere linjer - herunder p-værdien</li>
+<li><code>pluck</code> - jeg vil kun have én statistik (“p.value”) - og den er gemt på anden position.</li>
+</ul>
+<p>Se følgende kode for anvendelse af <code>anova</code> og <code>tidy</code> på modellerne <code>model_sex</code> og <code>model_sex_bill</code> i arten “Adelie” (da jeg har brugt <code>pluck</code> med “1”, hvilket betyder den første position i listen):</p>
+<div class="sourceCode" id="cb607"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb607-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb607-1" tabindex="-1"></a>myaov <span class="ot">&lt;-</span> <span class="fu">anova</span>(penguins_nest_lm <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;model_sex&quot;</span>,<span class="dv">1</span>),</span>
+<span id="cb607-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb607-2" tabindex="-1"></a>               penguins_nest_lm <span class="sc">%&gt;%</span> <span class="fu">pluck</span>(<span class="st">&quot;model_sex_bill&quot;</span>,<span class="dv">1</span>))</span>
+<span id="cb607-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb607-3" tabindex="-1"></a>myaov <span class="sc">%&gt;%</span> <span class="fu">tidy</span>() <span class="co">#p.value for comparing the two models is in the second position</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 7
+##   term                        df.residual    rss    df   sumsq statistic p.value
+##   &lt;chr&gt;                             &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+## 1 body_mass_g ~ sex                   144 1.39e7    NA     NA      NA    NA     
+## 2 body_mass_g ~ sex + bill_l…         143 1.33e7     1 551805.      5.92  0.0162</code></pre>
+<p>Man kan se, at p-værdien er 0.016, som er signifikant. Det betyder, at <code>bill_length_mm</code> forklarer yderligere variation i <code>body_mass_g</code>, når vi tager højde for <code>sex</code>.</p>
+<p>Man kan lave en lignende sammenligning mellem samtlige par af modeller for de tre arter:</p>
+<div class="sourceCode" id="cb609"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb609-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb609-1" tabindex="-1"></a>penguins_nest_lm <span class="ot">&lt;-</span>  penguins_nest_lm <span class="sc">%&gt;%</span></span>
+<span id="cb609-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb609-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model_sex_vs_model_sex_bill =</span>              <span class="fu">map2_dbl</span>(model_sex,model_sex_bill,aov_func),</span>
+<span id="cb609-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb609-3" tabindex="-1"></a>         <span class="at">model_sex_vs_model_sex_bill_flipper =</span>      <span class="fu">map2_dbl</span>(model_sex,model_sex_bill_flipper,aov_func),</span>
+<span id="cb609-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb609-4" tabindex="-1"></a>         <span class="at">model_sex_bill_vs_model_sex_bill_flipper =</span> <span class="fu">map2_dbl</span>(model_sex_bill,model_sex_bill_flipper,aov_func))</span>
+<span id="cb609-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb609-5" tabindex="-1"></a>penguins_nest_lm <span class="sc">%&gt;%</span> <span class="fu">select</span>(species,model_sex_vs_model_sex_bill,model_sex_vs_model_sex_bill_flipper,model_sex_bill_vs_model_sex_bill_flipper)</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 4
+## # Groups:   species [3]
+##   species   model_sex_vs_model_s…¹ model_sex_vs_model_s…² model_sex_bill_vs_mo…³
+##   &lt;fct&gt;                      &lt;dbl&gt;                  &lt;dbl&gt;                  &lt;dbl&gt;
+## 1 Adelie                  0.0162               0.0000730               0.000273 
+## 2 Gentoo                  0.000142             0.00000592              0.00193  
+## 3 Chinstrap               0.0540               0.0000621               0.0000795
+## # ℹ abbreviated names: ¹​model_sex_vs_model_sex_bill,
+## #   ²​model_sex_vs_model_sex_bill_flipper,
+## #   ³​model_sex_bill_vs_model_sex_bill_flipper</code></pre>
+<p>Det kunne være nyttigt at inddrage p-værdierne i ovenstående plot med <code>r.squared</code> værdierne, for at se om der er en signifikant effekt, når man tilføjer flere variabler til modellen, samtidig med at <code>r.squared</code> stiger. I det følgende omsætter jeg <code>r.squared</code> statistikkerne for kun “Chinstrap” til et plot:</p>
+<div class="sourceCode" id="cb611"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb611-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-1" tabindex="-1"></a><span class="fu">library</span>(ggsignif) </span>
+<span id="cb611-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-2" tabindex="-1"></a></span>
+<span id="cb611-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-3" tabindex="-1"></a>stats_plot <span class="ot">&lt;-</span> penguins_nest_lm <span class="sc">%&gt;%</span> </span>
+<span id="cb611-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-4" tabindex="-1"></a>  <span class="fu">filter</span>(species<span class="sc">==</span><span class="st">&quot;Chinstrap&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb611-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-5" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols=</span><span class="fu">c</span>(<span class="st">&quot;model_sex_r2&quot;</span>,<span class="st">&quot;model_sex_bill_r2&quot;</span>,<span class="st">&quot;model_sex_bill_flipper_r2&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb611-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-6" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>name,<span class="at">y=</span>value,<span class="at">fill=</span>name)) <span class="sc">+</span></span>
+<span id="cb611-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-7" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;identity&quot;</span>,<span class="at">position=</span><span class="st">&quot;dodge&quot;</span>)  <span class="sc">+</span></span>
+<span id="cb611-8"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-8" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb611-9"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-9" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb611-10"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb611-10" tabindex="-1"></a>stats_plot</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-445-1.png" alt="" width="768" /></p>
+<p>I det følgende tilføjer jeg funktionen <code>geom_signif</code> til plottet - den tillader mig at tilføje signifikanslinjer/annotationer til plottet - det vil sige, den viser, hvilke to modeller jeg sammenligner, og angiver stjerner i henhold til de beregnede p-værdier. Du er velkommen til at kopiere min kode og tilpasse den til dine egne behov.</p>
+<ul>
+<li>Når jeg sammenligner modellerne “model_sex” og “model_sex_bill” for “Chinstrap”, er p-værdien over 0.05, så tilføjelsen af <code>bill_length_mm</code> i modellen var ikke signifikant - jeg tilføjer ingen stjerner men skriver “.” for at matche outputtet i <code>lm</code>.</li>
+<li>Når jeg sammenligner modellerne “model_sex” og “model_sex_bill_flipper”, kan jeg se, at p-værdien er under 0.05, så der er en signifikant effekt - <code>bill_length_mm</code> og <code>flipper_length_mm</code> forklarer den afhængige variabel <code>body_mass_g</code>, udover variablen <code>sex</code>. Jeg angiver “***“, fordi p-værdien er under 0.001 (se signifikanskoder i <code>lm</code> summary).</li>
+<li>Indstillingen <code>y_position</code> angiver, hvor jeg vil placere linjerne.</li>
+</ul>
+<div class="sourceCode" id="cb612"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb612-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-1" tabindex="-1"></a>stats_plot <span class="sc">+</span></span>
+<span id="cb612-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-2" tabindex="-1"></a>  <span class="fu">geom_signif</span>(<span class="at">comparisons =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;model_sex_r2&quot;</span>, <span class="st">&quot;model_sex_bill_r2&quot;</span>)), </span>
+<span id="cb612-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-3" tabindex="-1"></a>              <span class="at">annotations=</span><span class="st">&quot;.&quot;</span>, <span class="at">y_position =</span> <span class="fl">0.35</span>, <span class="at">tip_length =</span> <span class="fl">0.03</span>) <span class="sc">+</span></span>
+<span id="cb612-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-4" tabindex="-1"></a>  <span class="fu">geom_signif</span>(<span class="at">comparisons =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;model_sex_bill_r2&quot;</span>, <span class="st">&quot;model_sex_bill_flipper_r2&quot;</span>)), </span>
+<span id="cb612-5"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-5" tabindex="-1"></a>              <span class="at">annotations=</span><span class="st">&quot;***&quot;</span>, <span class="at">y_position =</span> <span class="fl">0.5</span>, <span class="at">tip_length =</span> <span class="fl">0.03</span>) <span class="sc">+</span></span>
+<span id="cb612-6"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-6" tabindex="-1"></a>  <span class="fu">geom_signif</span>(<span class="at">comparisons =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;model_sex_r2&quot;</span>, <span class="st">&quot;model_sex_bill_flipper_r2&quot;</span>)), </span>
+<span id="cb612-7"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb612-7" tabindex="-1"></a>              <span class="at">annotations=</span><span class="st">&quot;***&quot;</span>, <span class="at">y_position =</span> <span class="fl">0.55</span>, <span class="at">tip_length =</span> <span class="fl">0.03</span>)</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-446-1.png" alt="" width="768" /></p>
+</div>
+</div>
+<div id="resource" class="section level2 hasAnchor" number="9.6">
+<h2><span class="header-section-number">9.6</span> Resource<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#resource" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tabellen giver et overblik over, hvad <code>.x</code> er inde i funktionen, og hvilket output <code>map()</code> giver for forskellige typer input.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="32%" />
+<col width="17%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input til <code>.x</code> i <code>map(.x, .f)</code></th>
+<th>Hvad <code>.x</code> er inde i funktionen</th>
+<th>Output fra <code>map()</code></th>
+<th>Eksempel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atomisk vektor (numeric/character/logical)</td>
+<td>Ét enkelt element fra vektoren</td>
+<td>Liste med samme længde som input</td>
+<td><code>map(1:3, ~ .x^2)</code></td>
+</tr>
+<tr class="even">
+<td>Liste</td>
+<td>Ét liste-element (kan være vektor, df, model, osv.)</td>
+<td>Liste med samme længde som input</td>
+<td><code>map(list(1:2, 10:12), mean)</code></td>
+</tr>
+<tr class="odd">
+<td>Data frame / tibble</td>
+<td>Én kolonne ad gangen (data frames er lister af kolonner/variable)</td>
+<td>Liste med én entry pr. kolonne</td>
+<td><code>map(mtcars, mean)</code></td>
+</tr>
+<tr class="even">
+<td>Liste af data frames</td>
+<td>Ét data frame ad gangen</td>
+<td>Liste med samme længde som input-listen</td>
+<td><code>map(list(mtcars[1:3,], mtcars[4:6,]), nrow)</code></td>
+</tr>
+<tr class="odd">
+<td>Nested tibble med en liste-kolonne fra <code>nest()</code> (fx kolonnen <code>data</code>)</td>
+<td>Ét gruppe-opdelt data frame ad gangen (ét element i liste-kolonnen)</td>
+<td>Liste-kolonne med én entry pr. gruppe</td>
+<td><code>nested %&gt;% mutate(n = map(data, nrow))</code></td>
+</tr>
+</tbody>
+</table>
+<div class="pin">
+<p>OBS i denne Kapital beskæftiger vi os meget med den sidste linje i tabellen (Nested tibble med en liste-kolonne)</p>
+</div>
+</div>
+<div id="problemstillinger-6" class="section level2 hasAnchor" number="9.7">
+<h2><span class="header-section-number">9.7</span> Problemstillinger<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#problemstillinger-6" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Problem 1</strong>) Quizzen på Absalon.</p>
+<hr />
+<p><strong>Datasættet</strong></p>
+<p>Vi undersøger seks udvalgte gener målt i de samme <strong>24 kulturer af bagegær</strong>, <em>Saccharomyces cerevisiae</em>, fra <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2174172/">Brauer et al. (2008)</a>. Hvordan hænger genekspression sammen med vækstrate og begrænsende næringsstof?</p>
+<ul>
+<li><code>gene</code>: gennavn; hver række er ét gen målt i én kultur.</li>
+<li><code>growth_rate</code>: vækstrate i h⁻¹ (pr. time), fra 0,05 til 0,30.</li>
+<li><code>nutrient</code>: glukose, ammonium, fosfat eller sulfat.</li>
+<li><code>expression</code>: log₂ af ekspressionssignalet i forhold til en fælles reference. 0 betyder samme signal, 1 det dobbelte og −1 det halve. Tag ikke logaritmen igen.</li>
+</ul>
+<p><strong>Problem 2</strong>) <em>Indlæs data og beregn én korrelation</em></p>
+<p>Hent <code>yeast_growth_six_genes.csv</code> på Absalon, og gem filen i samme mappe som dit R Markdown-dokument. Indlæs data med følgende kode:</p>
+<div class="sourceCode" id="cb613"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb613-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb613-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb613-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb613-2" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb613-3"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb613-3" tabindex="-1"></a></span>
+<span id="cb613-4"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb613-4" tabindex="-1"></a>yeast <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;yeast_growth_six_genes.csv&quot;</span>)</span></code></pre></div>
+<p><em>Du behøver ikke at bruge <code>nest()</code> og <code>map()</code> i denne opgave.</em></p>
+<p><strong>a)</strong> Ændr variablen <code>nutrient</code> til at være en factor.</p>
+<p><strong>b)</strong> Brug derefter <code>glimpse()</code> og <code>count()</code> til kort at undersøge data: hvor mange gener er der, og hvor mange målinger er der for hvert gen?</p>
+<p><strong>c)</strong> Udvælg kun genet <code>RPS13</code>, og gem data i en ny dataframe. Lav et scatterplot med <code>growth_rate</code> på x-aksen og <code>expression</code> på y-aksen.</p>
+<p><strong>d)</strong> Brug <code>cor.test()</code> til at beregne korrelationen mellem de to variabler i din dataframe fra c). Anvend <code>glance()</code> ved at tilføje den efter <code>cor.test()</code> med <code>%&gt;%</code>. Find korrelationskoefficienten og p-værdien i tabellen, og skriv en kort fortolkning.</p>
+<hr />
+<p><strong>Problem 3</strong>) <em>Nest data efter gen</em></p>
+<p><strong>a)</strong> Brug <code>group_by()</code> og <code>nest()</code> til at lave en ny dataframe med én række pr. gen og en liste-kolonne med navnet <code>data</code>.</p>
+<p><strong>b)</strong> Få vist den <strong>første dataframe</strong> i kolonnen <code>data</code>, og find antallet af rækker i den. Hvilket gen hører den til?</p>
+<p><em>Hint:</em> Brug <code>pluck()</code> til at hente den første dataframe fra liste-kolonnen <code>data</code>.</p>
+<p><strong>c)</strong> Tilføj en kolonne <code>n_obs</code>, hvor du bruger <code>map()</code> indenfor <code>mutate()</code> til at finde antallet af rækker i hver af de nestede dataframes. Få vist resultatet.</p>
+<p><em>Hint:</em> Hvad skal være input og funktion i <code>map(???, ???)</code>?</p>
+<p>Skift derefter <code>map()</code> ud med <code>map_dbl()</code>, og kør koden igen. Hvad ændrer sig i kolonnen <code>n_obs</code>? Sammenlign den første værdi med dit svar i b).</p>
+<hr />
+<p><strong>Problem 4</strong>) <em>Gentag korrelationsanalysen for alle gener</em></p>
+<p>Nu vil vi gentage analysen fra <strong>Problem 2</strong> for hvert af de seks gener.</p>
+<p><strong>a)</strong> Skriv en funktion <code>my_cor_test</code>, der beregner korrelationen mellem <code>growth_rate</code> og <code>expression</code> i et datasæt og bruger <code>glance()</code> til at returnere statistikkerne som en tabel.</p>
+<p><em>Hint:</em> Med <code>~</code>-syntaksen er <code>.x</code> én dataframe. Du kan tage udgangspunkt i <code>~cor.test(???, ???) %&gt;% glance()</code>.</p>
+<p><strong>b)</strong> Brug <code>map()</code> indenfor <code>mutate()</code> til at anvende funktionen på <code>data</code> i din dataframe fra problem 3a. Gem resultaterne i en ny liste-kolonne <code>cor_stats</code>, og gem tabellen som en ny dataframe.</p>
+<p><strong>c)</strong> Åbn resultatet for genet <code>RPS13</code> i <code>cor_stats</code>. Kan du genkende statistikkerne fra problem 2?</p>
+<p><strong>d)</strong> Brug <code>unnest()</code> til at pakke <code>cor_stats</code> ud, og gem resultatet i en ny dataframe. Behold din nestede dataframe fra problem 3a, så den kan bruges igen til regression senere.</p>
+<hr />
+<p><strong>Problem 5</strong>) <em>Visualisér korrelationerne</em></p>
+<p><strong>a)</strong> Lav et plot af <code>estimate</code> for hvert gen med udgangspunkt i din dataframe fra problem 4d. Tilføj de 95 %-konfidensintervaller og en referencelinje ved nul.</p>
+<p><em>Hint:</em> Se <a href="visualisering-af-trends.html?v=7ca6ef63488a.html#korrelation-over-flere-datas%C3%A6t-p%C3%A5-en-gang">Trin 5 i afsnit 9.2.2</a>. Se på kolonnerne <code>conf.low</code> og <code>conf.high</code>. Du kan bruge <code>geom_errorbar()</code>.</p>
+<p><strong>b)</strong> Lav scatterplots af ekspression mod vækstrate med ét delplot pr. gen. Sørg for, at alle delplots har de samme akser.</p>
+<p><strong>c)</strong> Vælg et gen med en positiv og et gen med en negativ korrelation. Passer korrelationskoefficienterne med det, du kan se i dine scatterplots fra b)? Hvad fortæller konfidensintervallerne fra a) om usikkerheden på de to korrelationer?</p>
+<hr />
+<p><strong>Problem 6</strong>) <em>Tilpas én lineær model</em></p>
+<p><strong>a)</strong> Brug din dataframe for <code>RPS13</code> fra Problem 2c til at lave en model med <code>lm()</code>, hvor <code>expression</code> er den afhængige variabel og <code>growth_rate</code> den uafhængige variabel (predictor). Gem modellen.</p>
+<p><strong>b)</strong> Brug <code>summary()</code> til at se på outputtet. Find skæringspunktet og hældningen. Hvor meget ændres den forventede log₂-ekspression, hvis vækstraten stiger med <strong>0,10 h⁻¹</strong>?</p>
+<p><strong>c)</strong> Brug <code>glance()</code> til at finde modellens R² og p-værdi. Hvad fortæller R² om sammenhængen?</p>
+<p><strong>d)</strong> Brug modellens koefficienter til at beregne den forventede ekspression ved en vækstrate på <strong>0,20 h⁻¹</strong>, ligesom i eksemplet med forudsigelse ved 50 mm i kursusnotaterne.</p>
+<p><strong>e)</strong> Lav et normal-Q-Q-plot af residualerne fra modellen i a). Ligger punkterne nogenlunde langs referencelinjen? Vurder, om plottet er foreneligt med tilnærmelsesvis normalfordelte residualer.</p>
+<p>Se <a href="statistik.html?v=2e5b7d0d04b8.html#stats-regressionsantagelser">afsnit 2.12.3 om regressionsantagelser i Emne 2: Statistik</a>.</p>
+<hr />
+<p><strong>Problem 7</strong>) <em>Visualisér regressionslinjerne</em></p>
+<p><strong>a)</strong> Tilføj en regressionslinje med <code>geom_smooth(method="lm")</code> til scatterplottet for <code>RPS13</code> fra problem 2.</p>
+<p><strong>b)</strong> Det burde være den samme linje som den, du beregnede med <code>lm()</code> i problem 6. Brug din forudsigelse ved 0,20 h⁻¹ til at undersøge, om det passer nogenlunde på dit plot.</p>
+<p><strong>c)</strong> Prøv både med og uden <code>se=FALSE</code>. Hvad viser båndet omkring linjen? Viser det spredningen af de enkelte observationer?</p>
+<p><strong>d)</strong> Farv punkterne efter <code>nutrient</code>, først med én fælles regressionslinje og derefter med en linje for hver næringsstofbetingelse. Hvordan ændrer linjerne sig?</p>
+<p>Se <a href="visualisering-af-trends.html?v=7ca6ef63488a.html#geom_smooth-flere-lm-trendlinjer-p%C3%A5-samme-plot">afsnit 9.3.3 om flere regressionslinjer på samme plot</a>.</p>
+<hr />
+<p><strong>Problem 8</strong>) <em>Gentag regressionen for alle gener</em></p>
+<p><strong>a)</strong> Skriv en custom funktion <code>lm_model_func</code>, der tilpasser den samme simple regression som i problem 6 og bruger <code>.x</code> som datasæt. Tilføj <strong>ikke</strong> <code>glance()</code> her.</p>
+<p><strong>b)</strong> Byg videre på din nestede dataframe fra problem 3a: Brug <code>map()</code> indenfor <code>mutate()</code> til at gemme én model pr. gen i en kolonne <code>model1</code>. Gem resultatet i en ny dataframe.</p>
+<p><strong>c)</strong> Hvilken type objekt indeholder <code>model1</code>? Hvorfor bruger vi <code>map()</code> og ikke <code>map_dbl()</code> til at gemme modellerne?</p>
+<p><strong>d)</strong> Hent modellen for <code>RPS13</code>, og tjek, at den giver de samme koefficienter som din model fra problem 6a.</p>
+<p><em>Hint:</em> <code>pluck()</code> eller <code>[[ ]]</code> kan bruges til at hente ét gemt modelobjekt.</p>
+<hr />
+<p><strong>Problem 9</strong>) <em>Saml og plot modelstatistikker</em></p>
+<p><strong>a)</strong> Brug <code>map()</code> til at anvende <code>glance()</code> på de gemte modeller i <code>model1</code> i din dataframe fra problem 8b. Gem resultaterne i en ny liste-kolonne <code>lm_stats</code>, og åbn det første resultat.</p>
+<p><strong>b)</strong> Brug <code>unnest()</code> til at pakke statistikkerne ud. Gem resultatet i en ny dataframe, og behold din dataframe fra problem 8b med modelobjekterne til de næste opgaver.</p>
+<p><strong>c)</strong> Vis <code>gene</code>, <code>nobs</code>, <code>r.squared</code> og <code>p.value</code>. Lav plots, der sammenligner R² og p-værdierne for de seks gener.</p>
+<p>Se <a href="visualisering-af-trends.html?v=7ca6ef63488a.html#anvendelse-af-lm-over-nestede-datas%C3%A6t">afsnit 9.4.1 i kursusnotaterne</a>.</p>
+<p><strong>d)</strong> Vælg et gen med en høj R² og et gen med en lavere R². Sammenlign med deres scatterplots fra problem 5. Hvad viser R², som p-værdien ikke fortæller?</p>
+<hr />
+<p><strong>Problem 10</strong>) <em>Sammenlign to modeller for ét gen</em></p>
+<p><code>GDH1</code> er involveret i assimilation af ammonium. Vi vil undersøge, hvad næringsstofbetingelsen tilføjer til modellen med vækstrate alene.</p>
+<p><strong>a)</strong> Udvælg <code>GDH1</code>, og gem data i en ny dataframe. Lav et scatterplot af ekspression mod vækstrate, farvet efter <code>nutrient</code>.</p>
+<p><strong>b)</strong> Brug din dataframe fra a) til at køre følgende to modeller: én med vækstrate alene og én med både vækstrate og næringsstofbetingelse. Begge skal have ekspression som afhængig variabel (aka respons-variablen). Model 2 skal være additiv, uden interaktion.</p>
+<div class="sourceCode" id="cb614"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb614-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb614-1" tabindex="-1"></a>lm1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(expression <span class="sc">~</span> growth_rate, <span class="at">data =</span> ...)</span>
+<span id="cb614-2"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb614-2" tabindex="-1"></a>lm2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(expression <span class="sc">~</span> growth_rate <span class="sc">+</span> nutrient, <span class="at">data =</span> ...)</span></code></pre></div>
+<p><em>Erstat <code>...</code> med navnet på din dataframe fra a).</em></p>
+<p><strong>c)</strong> Sammenlign R² for de to modeller. Fortolk også koefficienten <code>nutrientFosfat</code> i model 2: Hvad betyder den ved samme vækstrate?</p>
+<p><strong>d)</strong> Sammenlign modellerne med <code>anova()</code>, og tilføj funktionen <code>tidy()</code> fra <code>broom</code>-pakken for at få resultatet som en tabel. Hvilken række indeholder testen af at tilføje næringsstofbetingelsen? Formulér nulhypotesen, og find antallet af ekstra koefficienter, der testes.</p>
+<p><em>Hint:</em> Den generelle syntaks er <code>anova(lille_model, stor_model)</code>.</p>
+<hr />
+<p><strong>Problem 11</strong>) <em>Tilpas begge modeller for alle gener</em></p>
+<p><strong>a)</strong> Byg videre på din dataframe fra problem 8b (som indeholder kolonnen <code>model1</code>).</p>
+<p>Skriv en custom funktion for den additive model (modellen med både vækstrate og næringsstofbetingelse) fra problem 10, og anvend den med <code>map()</code> til at tilføje en kolonne <code>model2</code>. Behold begge modelkolonner som <code>lm</code>-objekter.</p>
+<p><strong>b)</strong> Skriv en custom funktion <code>get_r2_func</code>, som udtrækker R² fra ét modelobjekt. Brug den med <code>map_dbl()</code> til at tilføje kolonnerne <code>model1_r2</code> og <code>model2_r2</code> til din dataframe fra a).</p>
+<p><em>Hint:</em> Her er <code>.x</code> et modelobjekt. Hvilke funktioner skal du bruge for først at få en tabel og derefter ét tal fra kolonnen <code>r.squared</code>?</p>
+<p><strong>c)</strong> Lav et plot, hvor R² for de to modeller vises ved siden af hinanden for hvert gen. Hvilke gener får den største stigning i R², når næringsstofbetingelsen tilføjes?</p>
+<p>Se <a href="visualisering-af-trends.html?v=7ca6ef63488a.html#de-samme-modeller-med-nest-og-map">afsnit 9.5.2 i kursusnotaterne</a>.</p>
+<hr />
+<p><strong>Problem 12</strong>) <em>Gentag modelsammenligningen</em></p>
+<p><strong>a)</strong> Skriv en custom funktion <code>my_aov_func</code>, der sammenligner to modeller med <code>anova()</code>, omdanner resultatet med <code>tidy()</code> og returnerer p-værdien for tilføjelsen af næringsstofbetingelsen.</p>
+<p><strong>b)</strong> Brug funktionen med <code>map2_dbl()</code> på kolonnerne <code>model1</code> og <code>model2</code> i din dataframe fra problem 11b. Gem p-værdierne som <code>p_comparison</code> i en ny dataframe.</p>
+<p><em>Hint til funktionen og <code>map2_dbl()</code>:</em></p>
+<p>Tag udgangspunkt i din sammenligning for <code>GDH1</code> i problem 10. Med <code>~</code>-syntaksen er de to modelobjekter <code>.x</code> og <code>.y</code>. <code>pluck()</code> kan udtrække en bestemt værdi fra en kolonne; vælg rækken ud fra outputtet i problem 10. <code>map2_dbl()</code> tager én model fra hver modelkolonne og returnerer ét tal pr. par.</p>
+<p><strong>c)</strong> Vis <code>gene</code>, <code>model1_r2</code>, <code>model2_r2</code> og <code>p_comparison</code>. Kontrollér, at resultatet for <code>GDH1</code> svarer til din sammenligning fra problem 10.</p>
+<p><strong>d)</strong> Hvorfor behøver vi ikke <code>unnest()</code> efter <code>map2_dbl()</code>? Hvad er forskellen på <code>p_comparison</code> og p-værdien fra <code>glance()</code> i problem 9?</p>
+<hr />
+<p><strong>Problem 13</strong>) <em>Visualisér og fortolk sammenligningerne</em></p>
+<p><strong>a)</strong> Lav et plot af <code>p_comparison</code> for de seks gener med udgangspunkt i din dataframe fra problem 12b. Vis eventuelt p-værdierne på en −log₁₀-skala, og markér grænsen svarende til p = 0,05.</p>
+<p><strong>b)</strong> Sammenhold plottet med R²-figuren fra problem 11 og scatterplottene. Tilføjer næringsstofbetingelsen lige meget information for alle gener? Hvorfor er en stigning i R² alene ikke tilstrækkelig til at foretrække den større model?</p>
+<p><strong>c)</strong> Sammenlign især <code>RPS13</code> og <code>GDH1</code>. Skriv 3–4 sætninger om deres forskellige mønstre med støtte i figurerne og genernes funktioner i oversigten nedenfor. Hvad kan du konkludere for disse kulturer?</p>
+<p><strong>d) Valgfrit:</strong> Tilføj etiketter med modelstatistikker ved hjælp af <code>glue()</code>, eller brug <code>geom_signif()</code> til at markere én modelsammenligning i R²-figuren. Brug den beregnede sammenligning fra problem 12. Du må gerne tilpasse koden fra kursusnotaterne.</p>
+<p><strong>De seks geners funktioner (hvis nysgerrig)</strong></p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Gen</th>
+<th align="left">Kort biologisk beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>RPS13</code></td>
+<td align="left">Protein i ribosomets lille underenhed.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>RPL5</code></td>
+<td align="left">Protein i ribosomets store underenhed.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>HSP26</code></td>
+<td align="left">Chaperone forbundet med cellens stressrespons.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>GCN4</code></td>
+<td align="left">Transkriptionsfaktor, der blandt andet regulerer aminosyrebiosyntese.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>GDH1</code></td>
+<td align="left">Enzym involveret i dannelse af glutamat og assimilation af ammonium.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ACT1</code></td>
+<td align="left">Aktin, en del af cytoskelettet.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kilde</strong></p>
+<p>Brauer MJ et al. (2008). <em>Coordination of Growth Rate, Cell Cycle, Stress Response, and Metabolic Activity in Yeast</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2174172/">Artikel og supplementer</a>, <a href="https://doi.org/10.1091/mbc.E07-08-0779">DOI</a>. Udsnittet er lavet fra <a href="http://varianceexplained.org/files/Brauer2008_DataSet1.tds">denne mirror af DataSet1</a>; ekspressionsværdierne er uændrede.</p>
+</div>
+<div id="ekstra" class="section level2 hasAnchor" number="9.8">
+<h2><span class="header-section-number">9.8</span> Ekstra<a href="visualisering-af-trends.html?v=7ca6ef63488a.html#ekstra" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Ekstra øvelser med <code>LungCapData</code> (valgfrit)</strong></p>
+<p>Her kan du gentage processen med et andet datasæt og med færre hints. De følgende øvelser bygger på de tidligere problemstillinger med <code>LungCapData</code>.</p>
+<div class="sourceCode" id="cb615"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb615-1"><a href="visualisering-af-trends.html?v=7ca6ef63488a.html#cb615-1" tabindex="-1"></a>LungCapData <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://www.dropbox.com/s/ke27fs5d37ks1hm/LungCapData.csv?dl=1&quot;</span>)</span></code></pre></div>
+<p><strong>Ekstra 1</strong>) <em>Lineær regressionsøvelse</em></p>
+<ul>
+<li>Undersøg variablerne i <code>LungCapData</code>, og anvend <code>lm()</code> med <code>LungCap</code> som den afhængige variabel og <code>Age</code> som den uafhængige variabel.</li>
+<li>Hvad er skæringspunktet og hældningen af den beregnede linje?</li>
+<li>Brug <code>glance()</code> på modellen, og angiv værdierne for <code>r.squared</code> og <code>p.value</code>.</li>
+</ul>
+<hr />
+<p><strong>Ekstra 2</strong>) <em>Visualisér regressionslinjerne</em></p>
+<ul>
+<li>Lav et scatterplot med <code>Age</code> på x-aksen og <code>LungCap</code> på y-aksen, og tilføj en lineær regressionslinje.</li>
+<li>Prøv med og uden konfidensintervallet omkring linjen.</li>
+<li>Specificer nu en forskellig farve baseret på <code>Gender</code>. Hvordan adskiller de to linjer sig?</li>
+<li>Specificer dernæst en forskellig farve baseret på <code>Smoke</code>. Hvordan adskiller de to linjer sig?</li>
+</ul>
+<hr />
+<p><strong>Ekstra 3</strong>) <em>Lineær regression på flere datasæt</em></p>
+<p><strong>a)</strong> Brug <code>group_by()</code> og <code>nest()</code> til at opdele datasættet efter <code>Smoke</code>. Gem resultatet i en ny dataframe.</p>
+<p><strong>b)</strong> Lav en funktion, som beregner en lineær regression med <code>LungCap</code> som den afhængige variabel og <code>Age</code> som den uafhængige variabel. Tilføj <code>glance()</code> til funktionen.</p>
+<p><strong>c)</strong> Anvend funktionen på de nestede dataframes med <code>map()</code> indenfor <code>mutate()</code>, og pak statistikkerne ud med <code>unnest()</code>. Gem resultatet i en ny dataframe, og behold din nestede dataframe fra Ekstra 3a, så den kan bruges igen.</p>
+<p><strong>d)</strong> Er variablen <code>LungCap</code> bedre forklaret af variablen <code>Age</code> hos rygere eller ikke-rygere? Sammenhold R² med scatterplottet.</p>
+<hr />
+<p><strong>Ekstra 4</strong>) <em>Tre modeller for hver gruppe</em></p>
+<p>Vi vil nu tilpasse tre modeller, alle med <code>LungCap</code> som den afhængige variabel:</p>
+<ol style="list-style-type: decimal">
+<li><code>Age</code> alene.</li>
+<li><code>Age</code> og <code>Gender</code>.</li>
+<li><code>Age</code>, <code>Gender</code> og <code>Height</code>.</li>
+</ol>
+<p><strong>a)</strong> Definer en funktion for hver model. Brug <code>map()</code> til at gemme modellerne i tre nye kolonner i din nestede dataframe fra Ekstra 3a. Behold <code>lm</code>-objekterne, så de kan bruges i næste øvelse.</p>
+<p><strong>b)</strong> Kontrollér, at de tre modeller indenfor hver gruppe er beregnet på de samme observationer.</p>
+<p><strong>c)</strong> Skriv en funktion, der udtrækker R² fra en model, og brug den med <code>map_dbl()</code> til at tilføje R² for alle modellerne.</p>
+<p><strong>d)</strong> Omsæt de beregnede R²-værdier til et plot, så de tre modeller kan sammenlignes for hver gruppe.</p>
+<hr />
+<p><strong>Ekstra 5</strong>) <em>Sammenlign modellerne</em></p>
+<p><strong>a)</strong> Skriv en funktion, som anvender <code>anova()</code> til at sammenligne to modeller og derefter udtrækker p-værdien.</p>
+<p><strong>b)</strong> Anvend funktionen med <code>map2_dbl()</code> til at sammenligne de tre modeller parvist indenfor hver af de to grupper fra <code>Smoke</code>.</p>
+<p><strong>c)</strong> Lav et plot med dine resultater, og sammenhold med R²-figuren fra Ekstra 4. Hvad tilføjer <code>Gender</code> og <code>Height</code> til modellerne?</p>
+<p><strong>d)</strong> Tilføj signifikansannotationer med <code>geom_signif()</code> og de beregnede sammenligningers p-værdier. Du må gerne tilpasse koden fra kursusnotaterne.</p>
+<p><strong>Læs mere</strong></p>
+<p><a href="https://www.tidymodels.org/learn/statistics/tidy-analysis/" class="uri">https://www.tidymodels.org/learn/statistics/tidy-analysis/</a></p>
+
+</div>
+</div>
+<script src="assets/downloads.js"></script>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="functional-programming-med-purrr-pakken.html?v=125b10ab3404.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js?v=c5d1340a9646"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": [
+    ["visualisation_2027.pdf", "Alle kursusnotater (PDF)"]
+  ],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

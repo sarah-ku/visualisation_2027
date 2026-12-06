@@ -38,5 +38,9 @@
   "functional-programming-med-purrr-pakken.html": {
     "path": "pdf/functional-programming-med-purrr-pakken.pdf",
     "title": "Kapitel 8 Functional programming med purrr-pakken"
+  },
+  "visualisering-af-trends.html": {
+    "path": "pdf/visualisering-af-trends.pdf",
+    "title": "Kapitel 9 Visualisering af trends"
   }
 }

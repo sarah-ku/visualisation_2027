@@ -31,3 +31,50 @@ function Code(code)
   latex = latex:gsub("([,;/(])", "%1\\allowbreak{}")
   return pandoc.RawInline("latex", latex:gsub("%s+$", ""))
 end
+
+-- Keep Unicode units and subscripts legible with the book's LaTeX fonts.
+function Str(str)
+  if not FORMAT:match("latex") then return nil end
+  local replacements = {
+    ["⁻¹"] = "\\textsuperscript{-1}",
+    ["₂"] = "\\textsubscript{2}",
+    ["₁"] = "\\textsubscript{1}",
+    ["₀"] = "\\textsubscript{0}"
+  }
+  local needed = false
+  for character in pairs(replacements) do
+    if str.text:find(character, 1, true) then needed = true end
+  end
+  if not needed then return nil end
+  local latex = pandoc.write(pandoc.Pandoc({pandoc.Plain({str})}), "latex")
+  for character, replacement in pairs(replacements) do
+    latex = latex:gsub(character, function() return replacement end)
+  end
+  return pandoc.RawInline("latex", latex:gsub("%s+$", ""))
+end
+
+-- The browser accepts encoded fragments; LaTeX needs the actual heading ID.
+function Link(link)
+  if not FORMAT:match("latex") or link.target:sub(1, 1) ~= "#" then return nil end
+  link.target = link.target:gsub("%%(%x%x)", function(hex)
+    return string.char(tonumber(hex, 16))
+  end)
+  return link
+end
+
+-- Syntax highlighting can keep a long select() argument list unbreakable.
+-- Wrap only bare-column pipeline selections in PDFs; keep HTML code unchanged.
+function CodeBlock(block)
+  if not FORMAT:match("latex") then return nil end
+  local changed = false
+  block.text = block.text:gsub("[^\n]+", function(line)
+    local prefix, columns, suffix = line:match("^(.-%%>%%%s*select%()([%w_,]+)(%).*)$")
+    if prefix and #line > 100 then
+      changed = true
+      return prefix .. columns:gsub(",", ",\n  ") .. suffix
+    end
+    return line
+  end)
+  if changed then return block end
+  return nil
+end

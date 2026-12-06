@@ -1,0 +1,1039 @@
+
+# Visualisering af trends
+
+```{r, echo=FALSE,fig.width = 1,fig.height=1,comment=FALSE,warning=FALSE,out.width="25%"}
+# Bigger fig.width
+library(png)
+library(knitr)
+#include_graphics("plots/hex-tidyverse.png")
+include_graphics("plots/purrr.png")
+```
+
+
+```{r,comment=FALSE,message=FALSE,warning=FALSE,echo=TRUE}
+#load following packages
+library(ggplot2)
+library(tidyverse)
+library(broom)
+library(glue)
+library(ggsignif)
+```
+
+
+```{r,comment=FALSE,message=FALSE,echo=FALSE}
+#load the eukaryotes data
+eukaryotes <- read_tsv("https://www.dropbox.com/s/3u4nuj039itzg8l/eukaryotes.tsv?dl=1")
+```
+
+## Indledning
+
+I statistikafsnittet arbejdede du med korrelation og lineær regression for ét datasæt. I purrr-kapitlet lærte du at gentage en beregning over flere grupper. Her kombinerer vi de to dele: Vi udfører en velkendt analyse for hver gruppe og sammenligner resultaterne i tabeller og figurer.
+
+Vi starter med korrelation (`cor.test()`) og går videre til lineær regression (`lm()`) og visualisering af trends med `geom_smooth()`. Undervejs bruger vi `broom`-pakken til at omforme model- og testoutput til tidy tibbles, så resultater nemt kan sammenlignes og plottes.
+
+:::pin
+Dette emne opleves generelt som det mest krævende i kurset. Vi genbruger rammen med `nest()` og `map()` i de kommende emner, så du får mere øvelse undervejs. De næste emner opleves generelt som mindre krævende.
+:::
+
+:::goals
+Du skal være i stand til at
+
+* Anvende `nest()` til at samle deldatasæt i en liste-kolonne og derefter bruge `map` til at gentage en bestemt analyse på tværs af flere deldatasæt uden at copy/paste koder.
+* Bruge funktionen `geom_smooth()` til at visualisere lineær regression eller loess-kurver.
+* Omdanne output fra statistiske tests og modeller til tidy tibbles med `broom`-pakken (fx `glance()` og `tidy()`)
+* bruge anova() til at sammenligne indlejrede (nested) modeller, der er fit’et på samme datasæt.
+* (valgfrit) tilføje modelstatistikker og signifikans-annotationer til figurer med `glue`-pakken og `ggsignif()`.
+:::
+
+
+:::checklist
+* Se videoerne
+* Quizzen - visualisation of trends
+* Lav problemstillingerne
+:::
+
+
+
+
+### Videoressourcer
+
+Der er mange videoer til i dag i forhold til de andre emner, men de gentager samme proces fra sidste emner med `group_by`/`nest` og `map` mange gange (med forskellige statistiske metoder).
+
+Se også overbliksfigur her: [afsnit 9.2.3](#overblik-fem-trin).
+
+* Video 1: Korrelationskoefficient med `nest()` og `map()` ([afsnit 9.2.1](#eksempel-med-korrelation))
+  + Jeg gennemgår processen langsomt med en korrelationsanalyse
+  + Jeg introducerer `glance` til at lave outputtet fra statistiske metoder i pæn-format.
+
+*OBS: Jeg sagde "antal gener" flere gange i videoen, men variablen `log10_size_mb` er faktisk genomstørrelse i megabaser.*
+
+```{r,echo=FALSE}
+library("vembedr")
+#Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/709225323
+
+embed_url("https://vimeo.com/709225323")  #2022
+```
+
+---
+
+* Video 2: Lineær regression linjer med ggplot2 ([afsnit 9.3](#lineær-regression---visualisering))
+  + Jeg viser hvordan man tilføjer regression linjer på et plot
+  + Jeg sammenligner linjen med resultatet fra `lm()`
+
+```{r,echo=FALSE}
+#library("vembedr")
+#Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/709225203
+
+
+embed_url("https://vimeo.com/709225203") #2022
+```
+
+---
+
+* Video 3: Lineær regression med `nest()` og `map()` ([afsnit 9.4.1](#anvendelse-af-lm-over-nestede-datasæt))
+  + Den process igen fra Video 1 men anvendte på lineær regression
+
+```{r,echo=FALSE}
+#library("vembedr")
+#Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/709225158
+
+
+embed_url("https://vimeo.com/709225158")  #2022
+```
+
+---
+
+* Video 4: Multiple linær regression model ([afsnit 9.5.2](#de-samme-modeller-med-nest-og-map))
+  + Den samme process men med flere modeller og flere uafhængige variabler
+
+```{r,echo=FALSE}
+#library("vembedr")
+#Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/709225266
+
+embed_url("https://vimeo.com/709225266")  #2022
+```
+
+---
+
+* Video 5: anova+map (OBS: muligvis mest udfordrende del i kurset) ([afsnit 9.5.3](#anova-til-at-sammenligne-de-forskellige-modeller))
+  + Benyt funktionen `anova` for at sammenligne to modeller, beregnet på datasættet `penguins`, og få outputtet i "tidy"-format med funktionen `broom:::tidy()`
+  + Lav en funktion med `anova`, der kan anvendes over alle arter med `map2()`
+  + Omsæt p-værdier fra sammenligningerne til et plot og tilføj signifikansannotationer
+
+```{r,echo=FALSE}
+#library("vembedr")
+#Link her hvis det ikke virker nedenunder: https://player.vimeo.com/video/710108716
+
+embed_url("https://vimeo.com/710108716")  #2022
+```
+
+
+## `nest()` og `map()` {#nest-og-map-eksempel-med-korrelation}
+
+Med `nest()` og `map()` kan man gentage den samme analyse for flere grupper i et datasæt. Vi starter med at lave én korrelationsanalyse og viser bagefter, hvordan vi kan gentage den for hver gruppe.
+
+### Eksempel med korrelation
+
+Man laver en korrelationsanalyse i R ved at benytte `cor.test()` (`cor()` fungerer også, hvis du kun ønsker at beregne koefficienten og ikke signifikans). Forestil dig, at du gerne vil finde ud af korrelationen mellem GC-indhold (variablen `gc`, procent G/C baser i genomet) og genomstørrelse (variablen `log10_size_mb`) i datasættet `eukaryotes` fra sidste lektion.
+
+Vi ser først på sammenhængen mellem `gc` og den transformerede variabel `log10_size_mb`, som er log10 genomstørrelse (ikke antal gener, som jeg sagde i videoen).
+
+```{r}
+eukaryotes <- eukaryotes %>% 
+  mutate(log10_size_mb = log10(size_mb))
+```
+
+I det følgende ser vi også på fordelingen af hver variabel med density plots.
+
+```{r,fig.width=7,fig.height=3.5,warning=FALSE}
+eukaryotes %>% 
+  mutate(log10_size_mb = log10(size_mb)) %>%
+  select(log10_size_mb,gc) %>% 
+  pivot_longer(everything()) %>%
+  ggplot(aes(x=value,fill=name)) + 
+  geom_density(colour="black") +
+  facet_wrap(~name,scales="free") +
+  theme_bw()
+```
+
+Plottet ser ud til at have flere "peaks", og jeg mistænker, at der kan være nogle understrukturer indenfor dataene - eksempelvis på grund af de forskellige organismegrupper i variablen `group` (Animals, Plants osv.).
+
+I det følgende benytter jeg `cor.test()` til at teste for korrelation mellem `gc` og `log10_size_mb` over hele datasættet:
+
+```{r}
+my_cor_test <- cor.test(eukaryotes %>% pull(gc),
+                        eukaryotes %>% pull(log10_size_mb))
+my_cor_test
+```
+
+Outputtet fra `cor.test` (og mange andre metoder i R) er ikke særlig velegnet til at bruge indenfor en dataframe, så jeg introducerer en funktion, der hedder `glance()`, som findes i R-pakken `broom`. Funktionen `glance()` anvendes til at omdanne outputtet fra en statistisk test (f.eks. `cor.test()` eller `lm()`) til et __tidy__ dataframe. Det gør det nemmere, for eksempel til at lave et plot, eller til at samle statistikker fra forskellige tests.
+
+:::tip
+**Pakken `broom`**
+
+`broom` omdanner statistisk output til tidy tabeller:
+
+* `glance()` giver én række med statistikker for en hel model eller test.
+* `tidy()` giver fx én række pr. koefficient i en lineær model. Funktionen introduceres senere i dette kapitel.
+
+Vi kan derefter bruge resultaterne med `dplyr` og `ggplot2`. [Læs mere om `broom`](https://broom.tidymodels.org/).
+:::
+
+```{r,results="hold",message=FALSE,warning=FALSE,comment=NA}
+library(broom)
+my_cor_test %>% glance()
+```
+
+Man kan se, at over hele datasættet, er der en signifikant negativ korrelation (estimate `r round(my_cor_test %>% pluck("estimate"),3)` og p-værdi `r formatC(my_cor_test %>% pluck("p.value"),format="e",digits=2)`) mellem de to variabler. Men jeg er imidlertid stadig mistænkelig over for eventuelle forskelle blandt de fem grupper fra variablen `group`. 
+
+### Korrelation over flere datasæt på en gang
+
+Jeg vil gerne gentage den samme analyse for de fem grupper fra variablen `group` hver for sig. En god tilgang til at undersøge det er at bruge rammen med `group_by()` og `nest()`, som vi lærte sidst.
+
+Jeg tjekker først fordelingen af de to variabler opdelt efter variablen `group`:
+
+```{r,fig.width=7,fig.height=3.5,warning=FALSE}
+eukaryotes %>%
+  select(log10_size_mb,gc,group) %>% 
+  pivot_longer(-group) %>%
+  ggplot(aes(x=value,fill=group)) + 
+  geom_density(colour="black",alpha=0.5) +
+  #geom_histogram(bins=40,alpha=0.5,colour="black") +
+  scale_fill_brewer(palette = "Set1") +
+  facet_wrap(~name,scales="free") +
+  theme_bw()
+```
+
+Man kan se, at der er forskelle blandt de fem grupper, og der kan sagtens forekomme forskellige sammenhænge mellem de to variabler.
+
+Jeg tjekker derefter sammenhængen mellem de to variabler opdelt efter variablen `group`. Akserne er ens i alle fem delplots, så vi kan sammenligne grupperne:
+
+```{r trends-cor-scatter-groups, fig.width=7, fig.height=5,warning=FALSE}
+ggplot(eukaryotes, aes(x=log10_size_mb, y=gc, colour=group)) +
+  geom_point(alpha=0.25, size=0.6, show.legend=FALSE) +
+  facet_wrap(~group, ncol=3) +
+  scale_colour_brewer(palette="Set1") +
+  labs(x="log10(genomstørrelse i Mb)", y="GC-indhold (%)") +
+  theme_bw()
+```
+
+I det følgende benytter jeg rammen `group_by()` + `nest()`, som blev introduceret i sidste lektion.
+
+::: {.trends-step-heading style="font-size:1.15em;margin-top:1.5em;"}
+__Trin 1: Benyt `group_by()` + `nest()`__
+:::
+
+Jeg anvender `group_by()` på variablen `group` og derefter funktionen `nest()` for at opdele `eukaryotes` i fem forskellige datasæt (gemt i samme dataframe i en kolonne ved navn `data`):
+
+```{r}
+eukaryotes_nest <- eukaryotes %>% 
+  group_by(group) %>% 
+  nest()
+eukaryotes_nest
+``` 
+
+Vi har nu fem rækker, én for hver gruppe. Lad os åbne det første datasæt i liste-kolonnen `data` og se de første seks observationer. Det er ét sådant datasæt, der bliver sendt videre som `.x` i funktionen nedenfor.
+
+```{r trends-cor-inspect-data}
+eukaryotes_nest %>% pluck("group",1)
+eukaryotes_nest %>% pluck("data",1) %>% head()
+```
+
+::: {.trends-step-heading style="font-size:1.15em;margin-top:1.5em;"}
+__Trin 2: Definer korrelationsfunktion__
+:::
+
+Lad os definere korrelationstesten mellem `gc` og `log10_size_mb` i en funktion.
+
+* Brug `~` lige i starten for at fortælle R, at man arbejder med en funktion.
+* Specificer et bestemt datasæt (som er en delmængde af `eukaryotes`) indenfor `cor.test()` med `.x` 
+* For det specifikke datasæt benytter jeg `.x %>% pull(gc)` og `.x %>% pull(log10_size_mb)` til at udtrække de relevante vektorer for at udføre testen `cor.test`.
+
+```{r}
+my_cor_test <- ~cor.test(.x %>% pull(gc),
+                        .x %>% pull(log10_size_mb))
+```
+
+Vi vil gerne få statistikkerne fra `cor.test()` i en pæn form, så vi tilføjer `glance()` til den ovenstående funktion: 
+
+```{r}
+library(broom) 
+my_cor_test <- ~cor.test(.x %>% pull(gc),
+                        .x %>% pull(log10_size_mb)) %>% broom::glance()
+```
+
+For hver gruppe sker den samme omformning, som vi så ovenfor for hele datasættet: `cor.test()` giver et testobjekt, og `glance()` samler statistikkerne i en tabel med én række.
+
+::: {.trends-step-heading style="font-size:1.15em;margin-top:1.5em;"}
+__Trin 3: Brug map() på det nestede datasæt__
+:::
+
+Nu lad os køre vores funktion på det nestede dataframe. Vi bruger `map()` til at anvende funktionen `my_cor_test` på hvert af de fem datasæt. Det gøres ved at bruge funktionen `map()` indenfor funktionen `mutate()` til at oprette en ny kolonne, der hedder `test_stats`, hvor resultaterne fra hver af de fem tests gemmes.
+
+```{r}  
+eukaryotes_cor <- eukaryotes_nest %>% 
+  mutate(test_stats=map(data,my_cor_test))
+eukaryotes_cor
+```
+
+Vi har stadig fem rækker, men nu indeholder hver celle i `test_stats` en lille tabel. Vi kan åbne den første og genkende korrelationskoefficienten (`estimate`) og dens 95 %-konfidensinterval (`conf.low` og `conf.high`):
+
+```{r trends-cor-inspect-result}
+eukaryotes_cor %>% pluck("test_stats",1)
+```
+
+::: {.trends-step-heading style="font-size:1.15em;margin-top:1.5em;"}
+__Trin 4: Anvend `unnest()` for at kunne se resultaterne__
+:::
+
+For at kunne se statistikkerne bruger jeg funktionen `unnest()` på den nye variabel `test_stats`:
+
+```{r}
+eukaryotes_cor <- eukaryotes_cor %>%
+  unnest(test_stats)
+eukaryotes_cor
+```
+
+Efter `unnest()` er statistikkerne almindelige kolonner. Der er stadig én række pr. gruppe. Her vælger vi de kolonner, vi skal bruge i figuren:
+
+```{r trends-cor-inspect-columns}
+eukaryotes_cor %>% select(group, estimate, conf.low, conf.high)
+```
+
+::: {.trends-step-heading style="font-size:1.15em;margin-top:1.5em;"}
+__Trin 5: Lav et plot fra statistikker__
+:::
+
+Vi kan bruge det direkte i et plot. Jeg fokuserer på korrelationskoefficienten i variablen `estimate` og omsætter den til et plot som følger. De lodrette streger viser 95 %-konfidensintervallerne, og den stiplede linje markerer en korrelation på nul:
+
+```{r,eval=TRUE,fig.width=4,fig.height=4}
+cor_plot <- eukaryotes_cor %>%
+  ggplot(aes(x=group,y=estimate,fill=group)) + 
+  geom_hline(yintercept=0, linetype="dashed", colour="grey40") +
+  geom_bar(stat="identity",colour="black") +
+  geom_errorbar(aes(ymin=conf.low, ymax=conf.high), width=0.15) +
+  scale_fill_brewer(palette = "Set3") + 
+  scale_y_continuous(limits=c(-1, 1)) +
+  labs(x="Organismegruppe", y="Korrelation (r)") +
+  theme_classic() 
+cor_plot
+```
+
+### Overblik over de fem trin {#overblik-fem-trin}
+
+Her er et overblik over de fem trin i eksemplet ovenfor.
+
+Bemærk at den overordnede proces her med `cor.test` ligner processen, hvis man anvender andre metoder såsom `t.test`, `lm` osv. Jeg gennemgår lidt om lineær regression og visualisering, og dernæst anvender processen på et eksempel med funktionen `lm()` og datasættet `penguins`.
+
+::: {.pin style="padding:12px;background-size:36px;background-position:12px 10px;"}
+<p style="margin:0 0 8px;padding-left:48px;min-height:36px;display:flex;align-items:center;"><strong>De fem trin med <code>nest()</code> + <code>map()</code></strong></p>
+<p style="margin:0 0 12px;">Studér figuren, og sørg for, at du forstår, hvordan de fem trin hænger sammen.</p>
+<p style="margin:0;"><img src="plots/trends-five-steps.svg?v=5" alt="Overblik over de fem trin: Animals og Fungi opdeles med group_by() og nest(); en funktion med cor.test() og glance() gentages med map(); test_stats pakkes ud med unnest(); resultaterne plottes." width="736" style="max-width:100%;height:auto;"></p>
+
+```{r trends-five-steps-pdf, echo=FALSE, eval=knitr::is_latex_output(), results="asis"}
+knitr::include_graphics("plots/trends-five-steps.pdf")
+```
+:::
+
+## Lineær regression - visualisering
+
+I dette afsnit bruger vi `geom_smooth()` til at visualisere sammenhænge mellem to variabler. Vi ser på lineær regression, konfidensintervaller og forskellen på at tilpasse én linje til hele datasættet eller én linje for hver gruppe.
+
+### Lineære trends
+
+Vi skifter over til datasættet `penguins`, som findes i pakken `palmerpenguins`. Man kan se i det følgende scatterplot mellem `bill_length_mm` og `body_mass_g`, at der er plottet en bedste rette linje gennem punkterne, som viser, at der er en positiv sammenhæng mellem de to variabler.
+
+```{r,echo=FALSE,fig.width=4,fig.height=3.5,message=FALSE}
+library(palmerpenguins)
+penguins <- drop_na(penguins)
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="lm",se=FALSE)
+```
+
+Dette er en påmindelse om [simpel lineær regression fra Statistik](statistik.html#stats-regression). Her bruger vi næblængde til at beskrive den forventede kropsvægt hos pingviner.
+
+:::tip
+**Kort påmindelse: `lm()`**
+
+Funktionen `lm(y ~ x, data=...)` tilpasser en ret linje $y = a + bx$ til dataene.
+
+* **Skæringspunktet ($a$)** er linjens forventede værdi af $y$, når $x=0$. I outputtet hedder det `(Intercept)`.
+* **Hældningen ($b$)** viser, hvor meget den forventede værdi af $y$ ændres, når $x$ stiger med 1.
+:::
+
+```{r}
+mylm <- lm(body_mass_g~bill_length_mm,data=penguins)
+mylm
+```
+
+Skæringspunktet er således `r round(mylm$coefficients[1],2)` g og hældningen er `r round(mylm$coefficients[2],2)` g/mm. Det betyder, at hvis variablen `bill_length_mm` stiger med 1 mm, så ville den forventede `body_mass_g` stige med `r round(mylm$coefficients[2],2)` g. Man kan således bruge linjen til at lave forudsigelser. For eksempel, hvis jeg målte en ny pingvin og fandt ud af, at den havde en `bill_length_mm` på 50 mm, kunne jeg bruge min linje til at gætte dens `body_mass_g`:
+
+```{r}
+y <- mylm$coefficients[1] + mylm$coefficients[2]  * 50
+y
+```
+
+Jeg forventer derfor, at en pingvin med en næblængde på 50 mm vil have en vægt omkring `r y` g:
+
+```{r,echo=FALSE,fig.width=4,fig.height=3.5,message=FALSE}
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="lm",se=FALSE) + 
+  geom_vline(xintercept = 50,lty=2,colour="red") + 
+  geom_hline(yintercept = y,lty=2,colour="red")
+```
+
+Værdien på linjen er modellens forventede gennemsnitlige kropsvægt ved 50 mm. En enkelt pingvin kan veje mere eller mindre end denne værdi.
+
+### `geom_smooth()`: `lm` trendlinjer
+
+Indbygget i `ggplot2` er en funktion kaldet `geom_smooth()`, som kan bruges til at tilføje den bedste rette linje til plottet. Man benytter den ved at specificere `+ geom_smooth(method="lm")` i plot-kommandoen:
+
+```{r,echo=TRUE,fig.width=4,fig.height=3.5,message=FALSE}
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="lm",se=FALSE)
+```
+
+**Er det den samme linje som fra `lm()`?** Ja: Med de samme observationer, samme respons og samme prædiktor tilpasser `geom_smooth(method="lm")` her den samme rette linje som `lm(body_mass_g ~ bill_length_mm, data=penguins)`. `geom_smooth()` tegner linjen, mens vi med det gemte `lm()`-objekt kan undersøge koefficienterne og modelstatistikkerne.
+
+Det er nemt at bruge, og man kan tilføje et konfidensinterval, hvis man ønsker det. I ovenstående plot specificerede jeg `se=FALSE`, men hvis jeg angav `se=TRUE` (som er standard), ville jeg få følgende plot:
+
+```{r,echo=TRUE,fig.width=4,fig.height=3.5,message=FALSE}
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="lm",se=TRUE)
+```
+
+Båndet viser som standard et **punktvist 95 %-konfidensinterval for den forventede gennemsnitlige kropsvægt** ved hver næblængde. Det viser usikkerheden om den estimerede linje, ikke spredningen af de enkelte pingviners vægt. Et bånd til forudsigelse af en enkelt pingvins vægt ville være bredere. Med `se=FALSE` skjuler vi kun båndet; den tilpassede linje er den samme.
+
+### `geom_smooth()`: flere `lm` trendlinjer på samme plot
+
+For at tilføje en bedste rette linje for hver af de tre `species` i stedet for alle dataene samlet, er det meget nemt i `ggplot2`: man angiver bare `colour=species` indenfor æstetik (`aes`):
+
+```{r,echo=TRUE,fig.width=5,fig.height=3.5,message=FALSE}
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g,colour=species)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="lm",se=FALSE)
+```
+
+Så kan vi se, at der faktisk er tre forskellige trends her, så det giver god mening at bruge de tre forskellige linjer i stedet for kun én.
+
+**Hvad ændrer `colour=species`?** `geom_smooth()` tilpasser nu én model pr. art, så hver linje kun bygger på observationerne fra den pågældende art. Det er de samme tre modeller, vi nedenfor beregner mere eksplicit med `nest()` og `map()`. Sammenlign de artsopdelte linjer med linjen for alle pingviner samlet: Hvad ændrer sig?
+
+### Trendlinjer med `method=="loess"`
+
+I `ggplot` er vi ikke begrænset til `method="lm"` indenfor `geom_smooth()`. Lad os prøve med `method="loess"` i stedet:
+
+```{r,echo=TRUE,fig.width=5,fig.height=3.5,message=FALSE}
+library(palmerpenguins)
+penguins <- drop_na(penguins)
+ggplot(penguins,aes(x=bill_length_mm,y=body_mass_g,colour=species)) + 
+  geom_point() + 
+  theme_minimal() + 
+  geom_smooth(method="loess",se=FALSE)
+```
+
+På denne måde kan man fange trends, som ikke nødvendigvis er lineære - men bemærk, at det er mere ligetil at beskrive og fortolke en lineær trend (og beregne forudsigelser ud fra en lineær trend).
+
+## Plot linear regression estimates
+
+For at finde vores estimates og tjekke signifikansen af en lineær trend, arbejder vi direkte med den lineære model funktion `lm()`:
+
+```{r}
+my_lm <- lm(body_mass_g~bill_length_mm,data=penguins)
+summary(my_lm)
+```
+
+Husk, at de tal, der er vigtige her (se også emne 1 og 2):
+
+* __p-værdien__: `<2e-16` - den uafhængige variabel `bill_length_mm` har en signifikant effekt/betydning for `body_mass_g`.
+* __R-squared værdien__: - den viser den andel af variancen i `body_mass_g`, som `bill_length_mm` forklarer:
+  + Hvis R-squared er tæt på 1, er der tæt på en perfekt korrespondance mellem `bill_length_mm` og `body_mass_g`. 
+  + Hvis R-squared er tæt på 0, er der nærmest ingen korrespondance.
+  
+### Anvendelse af `lm()` over nestede datasæt
+
+Vi kan benytte den samme proces som ovenpå i korrelationsanalysen. Vi bruger `group_by` til at opdele efter de tre `species` og så "nester" vi de tre datarammer:
+
+```{r}
+penguins_nest <- penguins %>% 
+  group_by(species) %>%
+  nest()
+penguins_nest
+```
+
+Jeg definerer en funktion, hvor man kan lave lineær regression og tilføjer `glance()` for at få modelstatistikkerne i en pæn form.
+
+```{r}
+#husk ~ og skriv .x for data og IKKE penguins
+lm_model_func <- ~lm(body_mass_g~bill_length_mm,data=.x) %>% glance()
+```
+
+Vi kører en lineær model på hver af de tre datasæt med `map()` og ved at specificere funktionen `lm_model_func`, som vi definerede ovenfor. Vi bruger `mutate()` ligesom før til at tilføje statistikkerne som en ny kolonne kaldet `lm_stats`:
+
+```{r}
+penguins_lm <- penguins_nest %>%
+  mutate(lm_stats=map(data,lm_model_func))
+penguins_lm
+```
+
+Til sidst bruger vi funktionen `unnest()` på vores statistikker:
+
+```{r}
+penguins_lm <- penguins_lm %>%
+  unnest(cols=lm_stats)
+penguins_lm
+```
+
+Før vi sammenligner p-værdierne, undersøger vi resultatet for én art. Vi tager Adelie som eksempel og bruger den samme model som i de artsopdelte linjer:
+
+```{r trends-regression-adelie}
+adelie_data <- penguins %>% filter(species=="Adelie")
+adelie_model <- lm(body_mass_g ~ bill_length_mm, data=adelie_data)
+coef(adelie_model)
+summary(adelie_model)$r.squared
+```
+
+Nu kan vi se, at vi har fået en dataramme med vores lineære modelstatistikker. Jeg tager `r.squared` og `p.value` og omsætter dem til et plot for at sammenligne dem over de tre `species` af pingviner.
+
+```{r,fig.width=8,fig.height=2.5}
+penguins_lm %>% 
+  select(species,r.squared,p.value) %>%
+  mutate("-log10pval" = -log10(p.value)) %>%
+  select(-p.value) %>%
+  pivot_longer(-species) %>%
+  ggplot(aes(x=species,y=value,fill=species)) + 
+  geom_bar(stat="identity") + 
+  scale_fill_brewer(palette = "Set2") +
+  facet_wrap(~name,scale="free",ncol=4) +
+  coord_flip() +
+  theme_bw()
+```
+
+### Funktionen `glue()` til at tilføje etiketter
+
+Det kan være nyttigt at tilføje etiketter til vores plots, der indeholder de statistikker, vi netop har beregnet. For at gøre dette kan vi benytte følgende kode. Vi tager vores datasæt `penguins_lm` med vores beregnede statistikker og bruger det til at lave et datasæt, som kan benyttes i `geom_text()` i vores trend plot. Funktionen `glue()` (fra pakken `glue`) er en praktisk måde at sammensætte `r.squared` og `p.value` værdierne i en streng, der beskriver vores forskellige trends (lidt ligesom `paste` i base-R).
+
+```{r,comment=NA,warning=FALSE,message=FALSE}
+library(glue)  # til at sammensætte værdierne i en etiket
+label_data <- penguins_lm %>%
+  mutate(
+    rsqr = signif(r.squared, 2),  # afrunder til 2 signifikante cifre
+    pval = signif(p.value, 2),
+    label = glue("r^2 = {rsqr}, p-værdi = {pval}")
+  ) %>%
+  select(species, label)
+label_data
+```
+
+Vi kan tilføje vores etiketdata ved hjælp af `geom_text()`. `x` og `y` specificerer, hvor på plottet teksten skal placeres, og husk at angive `data=label_data` og `label=label` indenfor `aes()`, når det drejer sig om en variabel i `label_data`.
+
+```{r trends-regression-labels-visible,echo=TRUE,fig.width=6,fig.height=4}
+ggplot(penguins, aes(bill_length_mm, body_mass_g, colour=species)) + 
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  geom_text(
+    x = 59, 
+    y = c(2200,2400,2600),
+    data = label_data, aes(label = label), #specificerer etiketdata fra ovenstående
+    size = 4, hjust = 1
+  ) + 
+  scale_color_brewer(palette = "Set2") +
+  expand_limits(y = 2000) +
+  theme_minimal() 
+```
+
+
+## Multipel regression og model sammenligning
+
+Her udvider vi den lineære regression med flere uafhængige variabler og bruger `anova()` til at sammenligne modellerne.
+
+### Tre modeller på hele datasættet
+
+Før vi benytter `nest()` og `map()`, lad os først se på de tre modeller for alle pingviner samlet. Vi benytter det samme `penguins`-datasæt som ovenfor, hvor rækker med manglende værdier er fjernet med `drop_na()`.
+
+```{r trends-models-all-fit}
+model_sex_all <- lm(body_mass_g ~ sex, data=penguins)
+model_sex_bill_all <- lm(body_mass_g ~ sex + bill_length_mm, data=penguins)
+model_sex_bill_flipper_all <- lm(body_mass_g ~ sex + bill_length_mm + flipper_length_mm,
+                               data=penguins)
+```
+
+Lad os se på outputtet fra den tredje model:
+
+```{r trends-models-all-summary}
+summary(model_sex_bill_flipper_all)
+```
+
+Koefficienten for hver uafhængig variabel beskriver her sammenhængen med `body_mass_g`, når vi tager højde for de øvrige variabler i modellen. Prøv også at se `summary()` for de to mindre modeller.
+
+For en faktor sammenlignes hvert niveau med et referenceniveau: `sexmale` er her forskellen i forventet kropsvægt mellem hanner og hunner (`female`), når de øvrige variabler holdes ens. En faktor med fire niveauer giver tilsvarende tre koefficienter, én for hvert niveau ud over referencen.
+
+Vi kan bruge `glance()` til at se R-squared værdierne og antallet af observationer for alle tre modeller:
+
+```{r trends-models-all-stats}
+glance(model_sex_all) %>% select(r.squared, adj.r.squared, nobs)
+glance(model_sex_bill_all) %>% select(r.squared, adj.r.squared, nobs)
+glance(model_sex_bill_flipper_all) %>% select(r.squared, adj.r.squared, nobs)
+```
+
+Et højere R-squared er ikke i sig selv nok til at vælge den større model. Med `anova()` kan vi undersøge, om `bill_length_mm` forklarer yderligere variation i `body_mass_g`, når modellen allerede indeholder `sex`:
+
+```{r trends-models-all-anova-bill}
+myaov_all <- anova(model_sex_all, model_sex_bill_all)
+myaov_all %>% tidy()
+```
+
+Nulhypotesen er, at koefficienten for den ekstra variabel er nul. Den første række beskriver den lille model; anden række viser testen af at tilføje `bill_length_mm`. Det er derfor p-værdien i anden række, vi senere trækker ud med `pluck()`.
+
+Modellerne skal være indlejrede (den lille models variabler indgår også i den store model) og beregnet på de samme observationer. Her bruger alle tre modeller de samme 333 pingviner.
+
+Vi kan derefter undersøge, hvad `flipper_length_mm` tilføjer til modellen med både `sex` og `bill_length_mm`:
+
+```{r trends-models-all-anova-flipper}
+anova(model_sex_bill_all, model_sex_bill_flipper_all) %>% tidy()
+```
+
+Her er modellerne beregnet for alle arter samlet. Nu gentager vi den samme analyse for hver art.
+
+### De samme modeller med `nest()` og `map()`
+
+Vi kan også benytte samme ramme som ovenfor til at sammenligne forskellige modeller på tværs af de samme tre datasæt. Her definerer jeg `lm_model_func`, som kun har `sex` som den uafhængige variabel, og jeg bygger videre på denne model ved at definere `lm_model_func2` og `lm_model_func3`, hvor jeg tilføjer ekstra uafhængige variabler, `bill_length_mm` og `flipper_length_mm`. Jeg er interesseret i, hvor meget af variansen i `body_mass_g`, de tre variabler kan forklare tilsammen, og om der er forskelle mellem de tre arter i `species`.
+
+```{r}
+lm_model_func <-  ~lm(body_mass_g ~ sex                                      ,data=.x)
+lm_model_func2 <- ~lm(body_mass_g ~ sex + bill_length_mm                     ,data=.x)
+lm_model_func3 <- ~lm(body_mass_g ~ sex + bill_length_mm + flipper_length_mm ,data=.x)
+```
+
+Bemærk, at jeg endnu ikke har tilføjet `glance()` her, men jeg har planer om at gøre det lidt senere i processen for at undgå at få for mange statistikker i min dataframe med mine resultater. Jeg anvender først `group_by()` efter `species` og derefter `nest()`:
+
+```{r}
+penguins_nest <- penguins %>% 
+  group_by(species) %>%
+  nest()
+penguins_nest
+```
+
+Her bruger jeg `map` tre gange indenfor den samme `mutate`-funktion for at konstruere de tre modeller for hver art (ni modeller i alt).
+
+
+```{r}
+penguins_nest_lm <- penguins_nest %>% 
+  mutate(
+    model_sex =              map(data,lm_model_func),
+    model_sex_bill =         map(data,lm_model_func2),
+    model_sex_bill_flipper = map(data,lm_model_func3))
+penguins_nest_lm
+```
+
+Nu vil jeg gerne trække nogle statistikker fra modellerne, så jeg kan sammenligne dem. Jeg vil gerne udføre samme proces på alle ni modeller - hvor jeg benytter funktionen `glance` til at få outputtet i en tidy-form, og så trække `r.squared` ud bagefter for at undgå at få for mange statistikker i min nye dataframe.
+
+```{r}
+get_r2_func <- ~.x %>% glance() %>% pull(r.squared)
+```
+
+Nu gælder det om at køre ovenstående funktion på alle mine modeller, som er gemt i tre kolonner, `model_sex`,`model_sex_bill` og `model_sex_bill_flipper`. Jeg gør dette indenfor `map`, så det også bliver udført for hver af de tre arter.
+
+```{r}
+penguins_nest_lm <-  penguins_nest_lm %>%
+  mutate(model_sex_r2 =              map_dbl(model_sex,              get_r2_func),
+         model_sex_bill_r2 =         map_dbl(model_sex_bill,         get_r2_func),
+         model_sex_bill_flipper_r2 = map_dbl(model_sex_bill_flipper, get_r2_func))
+penguins_nest_lm %>% select(species,model_sex_r2,model_sex_bill_r2,model_sex_bill_flipper_r2)
+```
+
+Omdann til et plot:
+
+```{r,fig.width=5,fig.height=4}
+penguins_nest_lm %>% 
+  pivot_longer(cols=c("model_sex_r2","model_sex_bill_r2","model_sex_bill_flipper_r2")) %>%
+  ggplot(aes(x=species,y=value,fill=name)) +
+  geom_bar(stat="identity",position="dodge") +
+  theme_minimal()
+```
+
+Man kan se i plottet, at `body_mass_g` for arten "Gentoo" bedst forklares af de tre variabler, og den laveste `r.squared` er i det tilfælde, hvor variablen `sex` er den eneste uafhængige variabel og `species` er "Chinstrap".
+
+### `anova` til at sammenligne de forskellige modeller
+
+Vi bruger nu den samme sammenligning som ovenfor, men gentager den for hver art.
+
+Årsagen til, at jeg valgte at bruge `glance()` i en ny funktion til at udtrække `r.squared` værdier, var fordi jeg gerne ville bevare mine modeller i deres oprindelige form, så de kunne bruges indenfor `anova()`. Med `anova()` kan jeg direkte sammenligne to modeller og dermed få en p-værdi, der tester hypotesen om, at den ekstra variabel i den ene model signifikant forklarer den afhængige variabel (når man tager højde for de variabler, der er fælles for begge modeller).
+
+I det følgende skriver jeg en funktion, hvor jeg kan sammenligne to modeller med `anova` og udtrække p-værdien:
+
+```{r}
+aov_func <- ~anova(.x,.y) %>% tidy() %>% pluck("p.value",2)
+```
+
+* ~ fordi det er en funktion (som jeg benytter for hver art og model sammenligning - i alt 9 gange!)
+* `anova` for at sammenligne modellerne, der er angivet ved `.x` og `.y` (vi bruger `map2`, der tager to input i stedet for én, som i `map`)
+* `tidy()` fungerer ligesom glance, men giver oversigt over statistikker og flere linjer - herunder p-værdien
+* `pluck` - jeg vil kun have én statistik ("p.value") - og den er gemt på anden position.
+
+Se følgende kode for anvendelse af `anova` og `tidy` på modellerne `model_sex` og `model_sex_bill` i arten "Adelie" (da jeg har brugt `pluck` med "1", hvilket betyder den første position i listen):
+
+```{r}
+myaov <- anova(penguins_nest_lm %>% pluck("model_sex",1),
+               penguins_nest_lm %>% pluck("model_sex_bill",1))
+myaov %>% tidy() #p.value for comparing the two models is in the second position
+```
+
+Man kan se, at p-værdien er `r round(myaov %>% broom::tidy() %>% pluck("p.value",2),3)`, som er signifikant. Det betyder, at `bill_length_mm` forklarer yderligere variation i `body_mass_g`, når vi tager højde for `sex`.
+
+Man kan lave en lignende sammenligning mellem samtlige par af modeller for de tre arter:
+
+```{r}
+penguins_nest_lm <-  penguins_nest_lm %>%
+  mutate(model_sex_vs_model_sex_bill =              map2_dbl(model_sex,model_sex_bill,aov_func),
+         model_sex_vs_model_sex_bill_flipper =      map2_dbl(model_sex,model_sex_bill_flipper,aov_func),
+         model_sex_bill_vs_model_sex_bill_flipper = map2_dbl(model_sex_bill,model_sex_bill_flipper,aov_func))
+penguins_nest_lm %>% select(species,model_sex_vs_model_sex_bill,model_sex_vs_model_sex_bill_flipper,model_sex_bill_vs_model_sex_bill_flipper)
+```
+Det kunne være nyttigt at inddrage p-værdierne i ovenstående plot med `r.squared` værdierne, for at se om der er en signifikant effekt, når man tilføjer flere variabler til modellen, samtidig med at `r.squared` stiger. I det følgende omsætter jeg `r.squared` statistikkerne for kun "Chinstrap" til et plot:
+
+```{r,fig.width=8,fig.height=3}
+library(ggsignif) 
+
+stats_plot <- penguins_nest_lm %>% 
+  filter(species=="Chinstrap") %>%
+  pivot_longer(cols=c("model_sex_r2","model_sex_bill_r2","model_sex_bill_flipper_r2")) %>%
+  ggplot(aes(x=name,y=value,fill=name)) +
+  geom_bar(stat="identity",position="dodge")  +
+  coord_flip() +
+  theme_bw()
+stats_plot
+```
+
+I det følgende tilføjer jeg funktionen `geom_signif` til plottet - den tillader mig at tilføje signifikanslinjer/annotationer til plottet - det vil sige, den viser, hvilke to modeller jeg sammenligner, og angiver stjerner i henhold til de beregnede p-værdier. Du er velkommen til at kopiere min kode og tilpasse den til dine egne behov.
+
+* Når jeg sammenligner modellerne "model_sex" og "model_sex_bill" for "Chinstrap", er p-værdien over 0.05, så tilføjelsen af `bill_length_mm` i modellen var ikke signifikant - jeg tilføjer ingen stjerner men skriver "." for at matche outputtet i `lm`.
+* Når jeg sammenligner modellerne "model_sex" og "model_sex_bill_flipper", kan jeg se, at p-værdien er under 0.05, så der er en signifikant effekt - `bill_length_mm` og `flipper_length_mm` forklarer den afhængige variabel `body_mass_g`, udover variablen `sex`. Jeg angiver "***", fordi p-værdien er under 0.001 (se signifikanskoder i `lm` summary).
+* Indstillingen `y_position` angiver, hvor jeg vil placere linjerne.
+
+```{r,fig.width=8,fig.height=3}
+stats_plot +
+  geom_signif(comparisons = list(c("model_sex_r2", "model_sex_bill_r2")), 
+              annotations=".", y_position = 0.35, tip_length = 0.03) +
+  geom_signif(comparisons = list(c("model_sex_bill_r2", "model_sex_bill_flipper_r2")), 
+              annotations="***", y_position = 0.5, tip_length = 0.03) +
+  geom_signif(comparisons = list(c("model_sex_r2", "model_sex_bill_flipper_r2")), 
+              annotations="***", y_position = 0.55, tip_length = 0.03)
+```
+
+## Resource
+
+Tabellen giver et overblik over, hvad `.x` er inde i funktionen, og hvilket output `map()` giver for forskellige typer input.
+
+| Input til `.x` i `map(.x, .f)`                                       | Hvad `.x` er inde i funktionen | Output fra `map()`                      | Eksempel                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------- | --------------------------------------------- |
+| Atomisk vektor (numeric/character/logical)                           | Ét enkelt element fra vektoren                                           | Liste med samme længde som input        | `map(1:3, ~ .x^2)`                            |
+| Liste                                                                | Ét liste-element (kan være vektor, df, model, osv.)                      | Liste med samme længde som input        | `map(list(1:2, 10:12), mean)`                 |
+| Data frame / tibble                                                  | Én kolonne ad gangen (data frames er lister af kolonner/variable)        | Liste med én entry pr. kolonne          | `map(mtcars, mean)`                           |
+| Liste af data frames                                                 | Ét data frame ad gangen                                                  | Liste med samme længde som input-listen | `map(list(mtcars[1:3,], mtcars[4:6,]), nrow)` |
+| Nested tibble med en liste-kolonne fra `nest()` (fx kolonnen `data`) | Ét gruppe-opdelt data frame ad gangen (ét element i liste-kolonnen)      | Liste-kolonne med én entry pr. gruppe   | `nested %>% mutate(n = map(data, nrow))`      |
+
+:::pin
+OBS i denne Kapital beskæftiger vi os meget med den sidste linje i tabellen (Nested tibble med en liste-kolonne)
+:::
+
+## Problemstillinger
+
+__Problem 1__) Quizzen på Absalon.
+
+---
+
+**Datasættet**
+
+Vi undersøger seks udvalgte gener målt i de samme **24 kulturer af bagegær**, *Saccharomyces cerevisiae*, fra [Brauer et al. (2008)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2174172/). Hvordan hænger genekspression sammen med vækstrate og begrænsende næringsstof?
+
+- `gene`: gennavn; hver række er ét gen målt i én kultur.
+- `growth_rate`: vækstrate i h⁻¹ (pr. time), fra 0,05 til 0,30.
+- `nutrient`: glukose, ammonium, fosfat eller sulfat.
+- `expression`: log₂ af ekspressionssignalet i forhold til en fælles reference. 0 betyder samme signal, 1 det dobbelte og −1 det halve. Tag ikke logaritmen igen.
+
+__Problem 2__) *Indlæs data og beregn én korrelation*
+
+Hent `yeast_growth_six_genes.csv` på Absalon, og gem filen i samme mappe som dit R Markdown-dokument. Indlæs data med følgende kode:
+
+```{r trends-yeast-load-data, eval=FALSE}
+library(tidyverse)
+library(broom)
+
+yeast <- read_csv("yeast_growth_six_genes.csv")
+```
+
+*Du behøver ikke at bruge `nest()` og `map()` i denne opgave.*
+
+**a)** Ændr variablen `nutrient` til at være en factor.
+
+**b)** Brug derefter `glimpse()` og `count()` til kort at undersøge data: hvor mange gener er der, og hvor mange målinger er der for hvert gen?
+
+**c)** Udvælg kun genet `RPS13`, og gem data i en ny dataframe. Lav et scatterplot med `growth_rate` på x-aksen og `expression` på y-aksen.
+
+**d)** Brug `cor.test()` til at beregne korrelationen mellem de to variabler i din dataframe fra c). Anvend `glance()` ved at tilføje den efter `cor.test()` med `%>%`. Find korrelationskoefficienten og p-værdien i tabellen, og skriv en kort fortolkning.
+
+---
+
+__Problem 3__) *Nest data efter gen*
+
+**a)** Brug `group_by()` og `nest()` til at lave en ny dataframe med én række pr. gen og en liste-kolonne med navnet `data`.
+
+**b)** Få vist den **første dataframe** i kolonnen `data`, og find antallet af rækker i den. Hvilket gen hører den til?
+
+*Hint:* Brug `pluck()` til at hente den første dataframe fra liste-kolonnen `data`.
+
+**c)** Tilføj en kolonne `n_obs`, hvor du bruger `map()` indenfor `mutate()` til at finde antallet af rækker i hver af de nestede dataframes. Få vist resultatet.
+
+*Hint:* Hvad skal være input og funktion i `map(???, ???)`?
+
+Skift derefter `map()` ud med `map_dbl()`, og kør koden igen. Hvad ændrer sig i kolonnen `n_obs`? Sammenlign den første værdi med dit svar i b).
+
+---
+
+__Problem 4__) *Gentag korrelationsanalysen for alle gener*
+
+Nu vil vi gentage analysen fra **Problem 2** for hvert af de seks gener.
+
+**a)** Skriv en funktion `my_cor_test`, der beregner korrelationen mellem `growth_rate` og `expression` i et datasæt og bruger `glance()` til at returnere statistikkerne som en tabel.
+
+*Hint:* Med `~`-syntaksen er `.x` én dataframe. Du kan tage udgangspunkt i `~cor.test(???, ???) %>% glance()`.
+
+**b)** Brug `map()` indenfor `mutate()` til at anvende funktionen på `data` i din dataframe fra problem 3a. Gem resultaterne i en ny liste-kolonne `cor_stats`, og gem tabellen som en ny dataframe.
+
+**c)** Åbn resultatet for genet `RPS13` i `cor_stats`. Kan du genkende statistikkerne fra problem 2?
+
+**d)** Brug `unnest()` til at pakke `cor_stats` ud, og gem resultatet i en ny dataframe. Behold din nestede dataframe fra problem 3a, så den kan bruges igen til regression senere.
+
+---
+
+__Problem 5__) *Visualisér korrelationerne*
+
+**a)** Lav et plot af `estimate` for hvert gen med udgangspunkt i din dataframe fra problem 4d. Tilføj de 95 %-konfidensintervaller og en referencelinje ved nul.
+
+*Hint:* Se [Trin 5 i afsnit 9.2.2](#korrelation-over-flere-datas%C3%A6t-p%C3%A5-en-gang). Se på kolonnerne `conf.low` og `conf.high`. Du kan bruge `geom_errorbar()`.
+
+**b)** Lav scatterplots af ekspression mod vækstrate med ét delplot pr. gen. Sørg for, at alle delplots har de samme akser.
+
+**c)** Vælg et gen med en positiv og et gen med en negativ korrelation. Passer korrelationskoefficienterne med det, du kan se i dine scatterplots fra b)? Hvad fortæller konfidensintervallerne fra a) om usikkerheden på de to korrelationer?
+
+---
+
+__Problem 6__) *Tilpas én lineær model*
+
+**a)** Brug din dataframe for `RPS13` fra Problem 2c til at lave en model med `lm()`, hvor `expression` er den afhængige variabel og `growth_rate` den uafhængige variabel (predictor). Gem modellen.
+
+**b)** Brug `summary()` til at se på outputtet. Find skæringspunktet og hældningen. Hvor meget ændres den forventede log₂-ekspression, hvis vækstraten stiger med **0,10 h⁻¹**?
+
+**c)** Brug `glance()` til at finde modellens R² og p-værdi. Hvad fortæller R² om sammenhængen?
+
+**d)** Brug modellens koefficienter til at beregne den forventede ekspression ved en vækstrate på **0,20 h⁻¹**, ligesom i eksemplet med forudsigelse ved 50 mm i kursusnotaterne.
+
+**e)** Lav et normal-Q-Q-plot af residualerne fra modellen i a). Ligger punkterne nogenlunde langs referencelinjen? Vurder, om plottet er foreneligt med tilnærmelsesvis normalfordelte residualer.
+
+Se [afsnit 2.12.3 om regressionsantagelser i Emne 2: Statistik](statistik.html#stats-regressionsantagelser).
+
+---
+
+__Problem 7__) *Visualisér regressionslinjerne*
+
+**a)** Tilføj en regressionslinje med `geom_smooth(method="lm")` til scatterplottet for `RPS13` fra problem 2.
+
+**b)** Det burde være den samme linje som den, du beregnede med `lm()` i problem 6. Brug din forudsigelse ved 0,20 h⁻¹ til at undersøge, om det passer nogenlunde på dit plot.
+
+**c)** Prøv både med og uden `se=FALSE`. Hvad viser båndet omkring linjen? Viser det spredningen af de enkelte observationer?
+
+**d)** Farv punkterne efter `nutrient`, først med én fælles regressionslinje og derefter med en linje for hver næringsstofbetingelse. Hvordan ændrer linjerne sig?
+
+Se [afsnit 9.3.3 om flere regressionslinjer på samme plot](#geom_smooth-flere-lm-trendlinjer-p%C3%A5-samme-plot).
+
+---
+
+__Problem 8__) *Gentag regressionen for alle gener*
+
+**a)** Skriv en custom funktion `lm_model_func`, der tilpasser den samme simple regression som i problem 6 og bruger `.x` som datasæt. Tilføj **ikke** `glance()` her.
+
+**b)** Byg videre på din nestede dataframe fra problem 3a: Brug `map()` indenfor `mutate()` til at gemme én model pr. gen i en kolonne `model1`. Gem resultatet i en ny dataframe.
+
+**c)** Hvilken type objekt indeholder `model1`? Hvorfor bruger vi `map()` og ikke `map_dbl()` til at gemme modellerne?
+
+**d)** Hent modellen for `RPS13`, og tjek, at den giver de samme koefficienter som din model fra problem 6a.
+
+*Hint:* `pluck()` eller `[[ ]]` kan bruges til at hente ét gemt modelobjekt.
+
+---
+
+__Problem 9__) *Saml og plot modelstatistikker*
+
+**a)** Brug `map()` til at anvende `glance()` på de gemte modeller i `model1` i din dataframe fra problem 8b. Gem resultaterne i en ny liste-kolonne `lm_stats`, og åbn det første resultat.
+
+**b)** Brug `unnest()` til at pakke statistikkerne ud. Gem resultatet i en ny dataframe, og behold din dataframe fra problem 8b med modelobjekterne til de næste opgaver.
+
+**c)** Vis `gene`, `nobs`, `r.squared` og `p.value`. Lav plots, der sammenligner R² og p-værdierne for de seks gener.
+
+Se [afsnit 9.4.1 i kursusnotaterne](#anvendelse-af-lm-over-nestede-datas%C3%A6t).
+
+**d)** Vælg et gen med en høj R² og et gen med en lavere R². Sammenlign med deres scatterplots fra problem 5. Hvad viser R², som p-værdien ikke fortæller?
+
+---
+
+__Problem 10__) *Sammenlign to modeller for ét gen*
+
+`GDH1` er involveret i assimilation af ammonium. Vi vil undersøge, hvad næringsstofbetingelsen tilføjer til modellen med vækstrate alene.
+
+**a)** Udvælg `GDH1`, og gem data i en ny dataframe. Lav et scatterplot af ekspression mod vækstrate, farvet efter `nutrient`.
+
+**b)** Brug din dataframe fra a) til at køre følgende to modeller: én med vækstrate alene og én med både vækstrate og næringsstofbetingelse. Begge skal have ekspression som afhængig variabel (aka respons-variablen). Model 2 skal være additiv, uden interaktion.
+
+```{r trends-yeast-model-formulas, eval=FALSE}
+lm1 <- lm(expression ~ growth_rate, data = ...)
+lm2 <- lm(expression ~ growth_rate + nutrient, data = ...)
+```
+
+*Erstat `...` med navnet på din dataframe fra a).*
+
+**c)** Sammenlign R² for de to modeller. Fortolk også koefficienten `nutrientFosfat` i model 2: Hvad betyder den ved samme vækstrate?
+
+**d)** Sammenlign modellerne med `anova()`, og tilføj funktionen `tidy()` fra `broom`-pakken for at få resultatet som en tabel. Hvilken række indeholder testen af at tilføje næringsstofbetingelsen? Formulér nulhypotesen, og find antallet af ekstra koefficienter, der testes.
+
+*Hint:* Den generelle syntaks er `anova(lille_model, stor_model)`.
+
+---
+
+__Problem 11__) *Tilpas begge modeller for alle gener*
+
+**a)** Byg videre på din dataframe fra problem 8b (som indeholder kolonnen `model1`).
+
+Skriv en custom funktion for den additive model (modellen med både vækstrate og næringsstofbetingelse) fra problem 10, og anvend den med `map()` til at tilføje en kolonne `model2`. Behold begge modelkolonner som `lm`-objekter.
+
+**b)** Skriv en custom funktion `get_r2_func`, som udtrækker R² fra ét modelobjekt. Brug den med `map_dbl()` til at tilføje kolonnerne `model1_r2` og `model2_r2` til din dataframe fra a).
+
+*Hint:* Her er `.x` et modelobjekt. Hvilke funktioner skal du bruge for først at få en tabel og derefter ét tal fra kolonnen `r.squared`?
+
+**c)** Lav et plot, hvor R² for de to modeller vises ved siden af hinanden for hvert gen. Hvilke gener får den største stigning i R², når næringsstofbetingelsen tilføjes?
+
+Se [afsnit 9.5.2 i kursusnotaterne](#de-samme-modeller-med-nest-og-map).
+
+---
+
+__Problem 12__) *Gentag modelsammenligningen*
+
+**a)** Skriv en custom funktion `my_aov_func`, der sammenligner to modeller med `anova()`, omdanner resultatet med `tidy()` og returnerer p-værdien for tilføjelsen af næringsstofbetingelsen.
+
+**b)** Brug funktionen med `map2_dbl()` på kolonnerne `model1` og `model2` i din dataframe fra problem 11b. Gem p-værdierne som `p_comparison` i en ny dataframe.
+
+*Hint til funktionen og `map2_dbl()`:*
+
+Tag udgangspunkt i din sammenligning for `GDH1` i problem 10. Med `~`-syntaksen er de to modelobjekter `.x` og `.y`. `pluck()` kan udtrække en bestemt værdi fra en kolonne; vælg rækken ud fra outputtet i problem 10. `map2_dbl()` tager én model fra hver modelkolonne og returnerer ét tal pr. par.
+
+**c)** Vis `gene`, `model1_r2`, `model2_r2` og `p_comparison`. Kontrollér, at resultatet for `GDH1` svarer til din sammenligning fra problem 10.
+
+**d)** Hvorfor behøver vi ikke `unnest()` efter `map2_dbl()`? Hvad er forskellen på `p_comparison` og p-værdien fra `glance()` i problem 9?
+
+---
+
+__Problem 13__) *Visualisér og fortolk sammenligningerne*
+
+**a)** Lav et plot af `p_comparison` for de seks gener med udgangspunkt i din dataframe fra problem 12b. Vis eventuelt p-værdierne på en −log₁₀-skala, og markér grænsen svarende til p = 0,05.
+
+**b)** Sammenhold plottet med R²-figuren fra problem 11 og scatterplottene. Tilføjer næringsstofbetingelsen lige meget information for alle gener? Hvorfor er en stigning i R² alene ikke tilstrækkelig til at foretrække den større model?
+
+**c)** Sammenlign især `RPS13` og `GDH1`. Skriv 3–4 sætninger om deres forskellige mønstre med støtte i figurerne og genernes funktioner i oversigten nedenfor. Hvad kan du konkludere for disse kulturer?
+
+**d) Valgfrit:** Tilføj etiketter med modelstatistikker ved hjælp af `glue()`, eller brug `geom_signif()` til at markere én modelsammenligning i R²-figuren. Brug den beregnede sammenligning fra problem 12. Du må gerne tilpasse koden fra kursusnotaterne.
+
+
+
+**De seks geners funktioner (hvis nysgerrig)**
+
+| Gen | Kort biologisk beskrivelse |
+|:---|:---|
+| `RPS13` | Protein i ribosomets lille underenhed. |
+| `RPL5` | Protein i ribosomets store underenhed. |
+| `HSP26` | Chaperone forbundet med cellens stressrespons. |
+| `GCN4` | Transkriptionsfaktor, der blandt andet regulerer aminosyrebiosyntese. |
+| `GDH1` | Enzym involveret i dannelse af glutamat og assimilation af ammonium. |
+| `ACT1` | Aktin, en del af cytoskelettet. |
+
+**Kilde**
+
+Brauer MJ et al. (2008). *Coordination of Growth Rate, Cell Cycle, Stress Response, and Metabolic Activity in Yeast*. [Artikel og supplementer](https://pmc.ncbi.nlm.nih.gov/articles/PMC2174172/), [DOI](https://doi.org/10.1091/mbc.E07-08-0779). Udsnittet er lavet fra [denne mirror af DataSet1](http://varianceexplained.org/files/Brauer2008_DataSet1.tds); ekspressionsværdierne er uændrede.
+
+## Ekstra
+
+**Ekstra øvelser med `LungCapData` (valgfrit)**
+
+Her kan du gentage processen med et andet datasæt og med færre hints. De følgende øvelser bygger på de tidligere problemstillinger med `LungCapData`.
+
+```{r trends-lungcap-load-data, eval=FALSE}
+LungCapData <- read.csv("https://www.dropbox.com/s/ke27fs5d37ks1hm/LungCapData.csv?dl=1")
+```
+
+__Ekstra 1__) *Lineær regressionsøvelse*
+
+* Undersøg variablerne i `LungCapData`, og anvend `lm()` med `LungCap` som den afhængige variabel og `Age` som den uafhængige variabel.
+* Hvad er skæringspunktet og hældningen af den beregnede linje?
+* Brug `glance()` på modellen, og angiv værdierne for `r.squared` og `p.value`.
+
+---
+
+__Ekstra 2__) *Visualisér regressionslinjerne*
+
+* Lav et scatterplot med `Age` på x-aksen og `LungCap` på y-aksen, og tilføj en lineær regressionslinje.
+* Prøv med og uden konfidensintervallet omkring linjen.
+* Specificer nu en forskellig farve baseret på `Gender`. Hvordan adskiller de to linjer sig?
+* Specificer dernæst en forskellig farve baseret på `Smoke`. Hvordan adskiller de to linjer sig?
+
+---
+
+__Ekstra 3__) *Lineær regression på flere datasæt*
+
+**a)** Brug `group_by()` og `nest()` til at opdele datasættet efter `Smoke`. Gem resultatet i en ny dataframe.
+
+**b)** Lav en funktion, som beregner en lineær regression med `LungCap` som den afhængige variabel og `Age` som den uafhængige variabel. Tilføj `glance()` til funktionen.
+
+**c)** Anvend funktionen på de nestede dataframes med `map()` indenfor `mutate()`, og pak statistikkerne ud med `unnest()`. Gem resultatet i en ny dataframe, og behold din nestede dataframe fra Ekstra 3a, så den kan bruges igen.
+
+**d)** Er variablen `LungCap` bedre forklaret af variablen `Age` hos rygere eller ikke-rygere? Sammenhold R² med scatterplottet.
+
+---
+
+__Ekstra 4__) *Tre modeller for hver gruppe*
+
+Vi vil nu tilpasse tre modeller, alle med `LungCap` som den afhængige variabel:
+
+1. `Age` alene.
+2. `Age` og `Gender`.
+3. `Age`, `Gender` og `Height`.
+
+**a)** Definer en funktion for hver model. Brug `map()` til at gemme modellerne i tre nye kolonner i din nestede dataframe fra Ekstra 3a. Behold `lm`-objekterne, så de kan bruges i næste øvelse.
+
+**b)** Kontrollér, at de tre modeller indenfor hver gruppe er beregnet på de samme observationer.
+
+**c)** Skriv en funktion, der udtrækker R² fra en model, og brug den med `map_dbl()` til at tilføje R² for alle modellerne.
+
+**d)** Omsæt de beregnede R²-værdier til et plot, så de tre modeller kan sammenlignes for hver gruppe.
+
+---
+
+__Ekstra 5__) *Sammenlign modellerne*
+
+**a)** Skriv en funktion, som anvender `anova()` til at sammenligne to modeller og derefter udtrækker p-værdien.
+
+**b)** Anvend funktionen med `map2_dbl()` til at sammenligne de tre modeller parvist indenfor hver af de to grupper fra `Smoke`.
+
+**c)** Lav et plot med dine resultater, og sammenhold med R²-figuren fra Ekstra 4. Hvad tilføjer `Gender` og `Height` til modellerne?
+
+**d)** Tilføj signifikansannotationer med `geom_signif()` og de beregnede sammenligningers p-værdier. Du må gerne tilpasse koden fra kursusnotaterne.
+
+**Læs mere**
+
+https://www.tidymodels.org/learn/statistics/tidy-analysis/

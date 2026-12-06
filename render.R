@@ -1,7 +1,7 @@
 # Give each published revision of a course chapter its own browser cache entry.
 version_chapter_links <- function(html_dir, html_files) {
   chapters <- intersect(c("index", "baser", "statistik", "rmarkdown", "visual1", "visual2", "data", "data2",
-                          "functional-programming-med-purrr-pakken"),
+                          "functional-programming-med-purrr-pakken", "visualisering-af-trends"),
                         tools::file_path_sans_ext(basename(html_files)))
   if (!length(chapters)) return(invisible(NULL))
 
@@ -70,7 +70,7 @@ course_knit_environment <- function() {
 # Rebuild the website, the complete PDF, and one PDF per published topic.
 render_course <- function() {
   packages <- c("bookdown", "qpdf", "jsonlite", "xml2", "vembedr", "jpeg", "ggplot2", "tidyr",
-                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse", "titanic", "gridExtra", "broom")
+                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse", "titanic", "gridExtra", "broom", "glue", "ggsignif")
   missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing)) {
     stop("Install the required R packages first: install.packages(c(",
@@ -81,8 +81,16 @@ render_course <- function() {
          call. = FALSE)
   }
 
+  python <- Sys.getenv("COURSE_PYTHON", unset = unname(Sys.which("python3")))
+  if (!nzchar(python) || system2(python, c("-c", shQuote("import pypdf")),
+                                stdout = FALSE, stderr = FALSE) != 0L) {
+    stop("Topic PDF links need Python 3 and pypdf. Run python3 -m pip install pypdf, or set COURSE_PYTHON to a Python with pypdf installed.",
+         call. = FALSE)
+  }
+
   config <- yaml::read_yaml("_bookdown.yml")
   book_name <- config$book_filename
+  site_url <- rmarkdown::yaml_front_matter("index.Rmd")$url
   output_dir <- config$output_dir
   stage <- tempfile("course-pdf-")
   dir.create(stage)
@@ -135,8 +143,12 @@ render_course <- function() {
                                   title = "Alle kursusnotater (PDF)"))
   for (i in seq_len(nrow(starts))) {
     chapter <- chapters[[starts$id[i]]]
-    qpdf::pdf_subset(pdf, pages = seq.int(starts$page[i], ends[i]),
-                     output = file.path(html_dir, chapter$path))
+    # Preserve named section destinations and bookmarks in each topic PDF.
+    status <- system2(python, shQuote(c("assets/pdf-topic.py", pdf,
+                                        file.path(html_dir, chapter$path),
+                                        starts$page[i], ends[i], "--site-url", site_url)))
+    if (status != 0L) stop("Could not build the topic PDF for ", chapter$title,
+                           call. = FALSE)
     manifest[[chapter$html]] <- list(path = chapter$path, title = chapter$title)
   }
   file.copy(pdf, file.path(html_dir, paste0(book_name, ".pdf")), overwrite = TRUE)

@@ -9,6 +9,7 @@ rmd_files:
   - uge49_tidyverse_dag1.Rmd
   - uge49_tidyverse_dag2.Rmd
   - uge50_purrr.Rmd
+  - uge50_trends.Rmd
 delete_merged_file: true
 output_dir: "docs"
 language:

@@ -34,5 +34,9 @@
   "data2.html": {
     "path": "pdf/data2.pdf",
     "title": "Kapitel 7 Bearbejdning - tidyverse dag 2"
+  },
+  "functional-programming-med-purrr-pakken.html": {
+    "path": "pdf/functional-programming-med-purrr-pakken.pdf",
+    "title": "Kapitel 8 Functional programming med purrr-pakken"
   }
 }

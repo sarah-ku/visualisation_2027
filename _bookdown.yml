@@ -8,6 +8,7 @@ rmd_files:
   - uge47_ggplot2_dag2.Rmd
   - uge49_tidyverse_dag1.Rmd
   - uge49_tidyverse_dag2.Rmd
+  - uge50_purrr.Rmd
 delete_merged_file: true
 output_dir: "docs"
 language:

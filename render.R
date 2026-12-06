@@ -1,6 +1,7 @@
 # Give each published revision of a course chapter its own browser cache entry.
 version_chapter_links <- function(html_dir, html_files) {
-  chapters <- intersect(c("index", "baser", "statistik", "rmarkdown", "visual1", "visual2", "data", "data2"),
+  chapters <- intersect(c("index", "baser", "statistik", "rmarkdown", "visual1", "visual2", "data", "data2",
+                          "functional-programming-med-purrr-pakken"),
                         tools::file_path_sans_ext(basename(html_files)))
   if (!length(chapters)) return(invisible(NULL))
 
@@ -57,13 +58,19 @@ course_knit_environment <- function() {
       utils::read.table(file, ...)
     }
   })
+  envir$read_tsv <- function(file, ...) {
+    if (identical(file, "https://www.dropbox.com/s/3u4nuj039itzg8l/eukaryotes.tsv?dl=1")) {
+      file <- "data/eukaryotes.tsv"
+    }
+    readr::read_tsv(file, ...)
+  }
   envir
 }
 
 # Rebuild the website, the complete PDF, and one PDF per published topic.
 render_course <- function() {
   packages <- c("bookdown", "qpdf", "jsonlite", "xml2", "vembedr", "jpeg", "ggplot2", "tidyr",
-                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse", "titanic", "gridExtra")
+                "RColorBrewer", "ggrepel", "png", "palmerpenguins", "tidyverse", "titanic", "gridExtra", "broom")
   missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing)) {
     stop("Install the required R packages first: install.packages(c(",

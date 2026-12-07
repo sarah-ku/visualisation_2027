@@ -809,7 +809,7 @@ Nu vil vi gentage analysen fra **Problem 2** for hvert af de seks gener.
 
 **b)** Brug `map()` indenfor `mutate()` til at anvende funktionen på `data` i din dataframe fra problem 3a. Gem resultaterne i en ny liste-kolonne `cor_stats`, og gem tabellen som en ny dataframe.
 
-**c)** Åbn resultatet for genet `RPS13` i `cor_stats`. Kan du genkende statistikkerne fra problem 2?
+**c)** Vis resultatet for genet `RPS13` i `cor_stats`. Kan du genkende statistikkerne fra problem 2?
 
 **d)** Brug `unnest()` til at pakke `cor_stats` ud, og gem resultatet i en ny dataframe. Behold din nestede dataframe fra problem 3a, så den kan bruges igen til regression senere.
 
@@ -847,7 +847,7 @@ __Problem 7__) *Visualisér regressionslinjerne*
 
 **a)** Tilføj en regressionslinje med `geom_smooth(method="lm")` til scatterplottet for `RPS13` fra problem 2.
 
-**b)** Det burde være den samme linje som den, du beregnede med `lm()` i problem 6. Brug din forudsigelse ved 0,20 h⁻¹ til at undersøge, om det passer nogenlunde på dit plot.
+**b)** Det burde være den samme linje som den, du beregnede med `lm()` i problem 6. Tjek, om det passer.
 
 **c)** Prøv både med og uden `se=FALSE`. Hvad viser båndet omkring linjen? Viser det spredningen af de enkelte observationer?
 
@@ -880,8 +880,6 @@ __Problem 9__) *Saml og plot modelstatistikker*
 **c)** Vis `gene`, `nobs`, `r.squared` og `p.value`. Lav plots, der sammenligner R² og p-værdierne for de seks gener.
 
 Se [afsnit 9.4.1 i kursusnotaterne](#anvendelse-af-lm-over-nestede-datas%C3%A6t).
-
-**d)** Vælg et gen med en høj R² og et gen med en lavere R². Sammenlign med deres scatterplots fra problem 5. Hvad viser R², som p-værdien ikke fortæller?
 
 ---
 

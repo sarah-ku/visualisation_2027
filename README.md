@@ -4,12 +4,12 @@ Course notes for the 2026/27 academic year, using the same R Bookdown / GitBook 
 
 Website: https://sarah-ku.github.io/visualisation_2027/
 
-Published topics: **Lidt om kurset**, **Grundlæggende R**, **Grundlæggende statistik i base R**, **Introduktion til R Markdown**, **Visualisering - ggplot2 dag 1** (Kapitel 4), **Visualisering - ggplot2 dag 2** (Kapitel 5), **Bearbejdning - tidyverse dag 1** (Kapitel 6), **Bearbejdning - tidyverse dag 2** (Kapitel 7), **Functional programming med purrr-pakken** (Kapitel 8), and **Visualisering af trends** (Kapitel 9).
+Published topics: **Lidt om kurset**, **Grundlæggende R**, **Grundlæggende statistik i base R**, **Introduktion til R Markdown**, **Visualisering - ggplot2 dag 1** (Kapitel 4), **Visualisering - ggplot2 dag 2** (Kapitel 5), **Bearbejdning - tidyverse dag 1** (Kapitel 6), **Bearbejdning - tidyverse dag 2** (Kapitel 7), **Functional programming med purrr-pakken** (Kapitel 8), **Visualisering af trends** (Kapitel 9), and **Clustering** (Kapitel 10).
 
 ## Edit and publish
 
 1. Open `visualisation_2027.Rproj` in RStudio.
-2. Edit `index.Rmd` (introduction), `00-baser.Rmd` (base R), `01-statistik.Rmd` (statistics), `01-rmark_v1.Rmd` (R Markdown), `uge47_ggplot2_dag1.Rmd` (ggplot2 day 1), `uge47_ggplot2_dag2.Rmd` (ggplot2 day 2), `uge49_tidyverse_dag1.Rmd` (tidyverse day 1), `uge49_tidyverse_dag2.Rmd` (tidyverse day 2), `uge50_purrr.Rmd` (purrr), or `uge50_trends.Rmd` (trends). Styling lives in `assets/style.css`.
+2. Edit `index.Rmd` (introduction), `00-baser.Rmd` (base R), `01-statistik.Rmd` (statistics), `01-rmark_v1.Rmd` (R Markdown), `uge47_ggplot2_dag1.Rmd` (ggplot2 day 1), `uge47_ggplot2_dag2.Rmd` (ggplot2 day 2), `uge49_tidyverse_dag1.Rmd` (tidyverse day 1), `uge49_tidyverse_dag2.Rmd` (tidyverse day 2), `uge50_purrr.Rmd` (purrr), `uge50_trends.Rmd` (trends), or `10-clustering.Rmd` (Clustering). Styling lives in `assets/style.css`.
 3. Render the site from the R console:
 
    ```r
@@ -23,7 +23,7 @@ GitHub Pages publishes `main` → `/docs`. It serves the rendered HTML; editing 
 If the required R packages are missing, install them once:
 
 ```r
-install.packages(c("bookdown", "rmarkdown", "knitr", "png", "jpeg", "tidyverse", "RColorBrewer", "ggrepel", "palmerpenguins", "qpdf", "vembedr", "titanic", "gridExtra", "broom", "glue", "ggsignif"))
+install.packages(c("bookdown", "rmarkdown", "knitr", "png", "jpeg", "tidyverse", "RColorBrewer", "ggrepel", "palmerpenguins", "qpdf", "vembedr", "titanic", "gridExtra", "broom", "glue", "ggsignif", "NbClust", "dendextend", "ggdendro"))
 ```
 
 Topic PDF exports use Python 3 and `pypdf` to retain working section links and bookmarks. Install the Python package once:
@@ -46,7 +46,7 @@ Install the small LaTeX packages used for wrapping long code lines:
 tinytex::tlmgr_install(c("fvextra", "upquote", "lineno"))
 ```
 
-The mouse example tables for Kapitel 7 and eukaryotes table for Kapitel 8–9 are saved in `data/`. The renderer uses these exact local copies for their original Dropbox URLs so builds do not depend on a network connection; the notes retain the original displayed example code.
+The mouse example tables for Kapitel 7 and eukaryotes table for Kapitel 8–10 are saved in `data/`. The renderer uses these exact local copies for their original Dropbox URLs so builds do not depend on a network connection; the notes retain the original displayed example code.
 
 ## PDF downloads
 
@@ -56,7 +56,7 @@ The download icon at the top of the website offers **Alle kursusnotater (PDF)** 
 
 ## Add a chapter later
 
-Add the chapter's `.Rmd` source and its images, then append its filename to `rmd_files` in `_bookdown.yml` in the desired order. Rebuild and push as above. Only the explicitly listed chapters are included in the site and search. The published course currently includes Kapitel 1–9 and the introduction. Later drafts, including clustering, stay in the ignored local previews.
+Add the chapter's `.Rmd` source and its images, then append its filename to `rmd_files` in `_bookdown.yml` in the desired order. Rebuild and push as above. Only the explicitly listed chapters are included in the site and search. The published course currently includes Kapitel 1–10 and the introduction. Later drafts stay in the ignored local previews.
 
 ## One-time Pages setting
 

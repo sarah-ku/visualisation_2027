@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Kapitel 10 Clustering | Analyse og visualisering af biologiske datasæt – 2027</title>
+  <meta name="description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Kapitel 10 Clustering | Analyse og visualisering af biologiske datasæt – 2027" />
+  <meta property="og:type" content="book" />
+  <meta property="og:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+  <meta property="og:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kapitel 10 Clustering | Analyse og visualisering af biologiske datasæt – 2027" />
+  
+  <meta name="twitter:description" content="Course materials for Analyse og visualisering af biologiske datasæt 2027" />
+  <meta name="twitter:image" content="https://sarah-ku.github.io/visualisation_2027/plots/ai_cover.jpeg" />
+
+
+
+<meta name="date" content="2026-12-12" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="visualisering-af-trends.html?v=a6fcfde21e39.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/vembedr-0.1.5/css/vembedr.css" rel="stylesheet" />
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="assets/style.css?v=c0d91e173a0f" type="text/css" />
+<link rel="stylesheet" href="assets/downloads.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./?v=6e39b9a2a9f5.html">Visualisering_2027</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=6e39b9a2a9f5.html"><i class="fa fa-check"></i>Lidt om kurset</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=6e39b9a2a9f5.html#outline"><i class="fa fa-check"></i>Kursets opbygning</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=6e39b9a2a9f5.html#bed%C3%B8mmelse"><i class="fa fa-check"></i>Bedømmelse</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html?v=6e39b9a2a9f5.html#bare-lidt-om-underviserne"><i class="fa fa-check"></i>Lidt om underviserne</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html"><i class="fa fa-check"></i><b>1</b> Grundlæggende R</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#l%C3%A6ringsm%C3%A5l-og-forberedelse"><i class="fa fa-check"></i><b>1.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#s%C3%A5dan-bruger-du-materialerne"><i class="fa fa-check"></i><b>1.1.1</b> Sådan bruger du materialerne</a></li>
+<li class="chapter" data-level="1.1.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#videoer"><i class="fa fa-check"></i><b>1.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#rstudio-skriv-kode-som-du-kan-k%C3%B8re-igen"><i class="fa fa-check"></i><b>1.2</b> RStudio: skriv kode, som du kan køre igen</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#rstudio"><i class="fa fa-check"></i><b>1.2.1</b> De forskellige paneler i RStudio</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#objekter-giv-en-v%C3%A6rdi-et-navn"><i class="fa fa-check"></i><b>1.3</b> Objekter i R</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#r-udf%C3%B8rer-instruktioner-i-den-r%C3%A6kkef%C3%B8lge-du-k%C3%B8rer-dem"><i class="fa fa-check"></i><b>1.3.1</b> R kører koden i rækkefølge</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#vektorer-og-funktioner"><i class="fa fa-check"></i><b>1.4</b> Vektorer og funktioner</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#en-vektor-indeholder-flere-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.4.1</b> En vektor indeholder flere værdier</a></li>
+<li class="chapter" data-level="1.4.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#funktioner-har-input-og-giver-et-resultat"><i class="fa fa-check"></i><b>1.4.2</b> Funktioner har input og giver et resultat</a></li>
+<li class="chapter" data-level="1.4.3" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#find-hj%C3%A6lp"><i class="fa fa-check"></i><b>1.4.3</b> Find hjælp</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#dataframes-en-tabel-med-observationer-og-variabler"><i class="fa fa-check"></i><b>1.5</b> Dataframes</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#f%C3%A5-overblik-f%C3%B8r-du-regner"><i class="fa fa-check"></i><b>1.5.1</b> Overblik over dataframen</a></li>
+<li class="chapter" data-level="1.5.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#datatyper-tal-tekst-logik-og-kategorier"><i class="fa fa-check"></i><b>1.5.2</b> Datatyper</a></li>
+<li class="chapter" data-level="1.5.3" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#hent-en-kolonne-med"><i class="fa fa-check"></i><b>1.5.3</b> Hent en kolonne med <code>$</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#udv%C3%A6lg-v%C3%A6rdier-r%C3%A6kker-og-kolonner"><i class="fa fa-check"></i><b>1.6</b> Udvælgelse</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#positioner-i-en-vektor"><i class="fa fa-check"></i><b>1.6.1</b> Positioner i en vektor</a></li>
+<li class="chapter" data-level="1.6.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#to-dimensioner-i-en-dataframe"><i class="fa fa-check"></i><b>1.6.2</b> To dimensioner i en dataframe</a></li>
+<li class="chapter" data-level="1.6.3" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#en-betingelse-giver-true-eller-false"><i class="fa fa-check"></i><b>1.6.3</b> En betingelse giver <code>TRUE</code> eller <code>FALSE</code></a></li>
+<li class="chapter" data-level="1.6.4" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#ifelse-og-if-forskellige-opgaver"><i class="fa fa-check"></i><b>1.6.4</b> Brug betingelser med <code>ifelse()</code> og <code>if</code></a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#manglende-v%C3%A6rdier"><i class="fa fa-check"></i><b>1.7</b> Manglende værdier</a>
+<ul>
+<li class="chapter" data-level="1.7.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#manglende-v%C3%A6rdier-i-en-udv%C3%A6lgelse"><i class="fa fa-check"></i><b>1.7.1</b> Manglende værdier i en udvælgelse</a></li>
+</ul></li>
+<li class="chapter" data-level="1.8" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#hvor-kommer-data-fra"><i class="fa fa-check"></i><b>1.8</b> Hvor kommer data fra?</a>
+<ul>
+<li class="chapter" data-level="1.8.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#indbyggede-datas%C3%A6t"><i class="fa fa-check"></i><b>1.8.1</b> Indbyggede datasæt</a></li>
+<li class="chapter" data-level="1.8.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#tilfaeldig-udvaelgelse"><i class="fa fa-check"></i><b>1.8.2</b> Tilfældig udvælgelse med <code>sample()</code></a></li>
+<li class="chapter" data-level="1.8.3" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#arbejdsmappen-og-relative-filstier"><i class="fa fa-check"></i><b>1.8.3</b> Arbejdsmappen og relative filstier</a></li>
+<li class="chapter" data-level="1.8.4" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#gem-og-indl%C3%A6s-en-csv-fil"><i class="fa fa-check"></i><b>1.8.4</b> Gem og indlæs en CSV-fil</a></li>
+<li class="chapter" data-level="1.8.5" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#skilletegn-og-decimaltal"><i class="fa fa-check"></i><b>1.8.5</b> Skilletegn og decimaltal</a></li>
+<li class="chapter" data-level="1.8.6" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#import%C3%A9r-data-fra-excel"><i class="fa fa-check"></i><b>1.8.6</b> Importér data fra Excel</a></li>
+</ul></li>
+<li class="chapter" data-level="1.9" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#dit-f%C3%B8rste-plot-i-base-r"><i class="fa fa-check"></i><b>1.9</b> Dit første plot i base R</a></li>
+<li class="chapter" data-level="1.10" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#r-pakker"><i class="fa fa-check"></i><b>1.10</b> R-pakker</a></li>
+<li class="chapter" data-level="1.11" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#n%C3%A5r-koden-ikke-virker"><i class="fa fa-check"></i><b>1.11</b> Når koden ikke virker</a></li>
+<li class="chapter" data-level="1.12" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#baser-problemer"><i class="fa fa-check"></i><b>1.12</b> Problemstillinger</a>
+<ul>
+<li class="chapter" data-level="1.12.1" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#%C3%B8velser-til-videoerne"><i class="fa fa-check"></i><b>1.12.1</b> Øvelser til videoerne</a></li>
+<li class="chapter" data-level="1.12.2" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#saml-det-du-har-l%C3%A6rt"><i class="fa fa-check"></i><b>1.12.2</b> Øvelser til hele emnet</a></li>
+</ul></li>
+<li class="chapter" data-level="1.13" data-path="baser.html"><a href="baser.html?v=0e291702a23a.html#klar-til-n%C3%A6ste-kapitel"><i class="fa fa-check"></i><b>1.13</b> Klar til næste kapitel?</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html"><i class="fa fa-check"></i><b>2</b> Grundlæggende statistik i base R</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#l%C3%A6ringsm%C3%A5l-og-videoer"><i class="fa fa-check"></i><b>2.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#s%C3%A5dan-bruger-du-kapitlet"><i class="fa fa-check"></i><b>2.1.1</b> Sådan bruger du kapitlet</a></li>
+<li class="chapter" data-level="2.1.2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-videoer"><i class="fa fa-check"></i><b>2.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#fra-biologisk-sp%C3%B8rgsm%C3%A5l-til-observationer"><i class="fa fa-check"></i><b>2.2</b> Population og stikprøve</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#antal-r%C3%A6kker-er-ikke-altid-antal-uafh%C3%A6ngige-observationer"><i class="fa fa-check"></i><b>2.2.1</b> Antal rækker er ikke altid antal uafhængige observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-beskriv"><i class="fa fa-check"></i><b>2.3</b> Databeskrivelse</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#gennemsnit-og-median-to-m%C3%A5l-for-centrum"><i class="fa fa-check"></i><b>2.3.1</b> Gennemsnit og median</a></li>
+<li class="chapter" data-level="2.3.2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#sammenlign-grupper-med-et-boxplot"><i class="fa fa-check"></i><b>2.3.2</b> Sammenlign grupper med et boxplot</a></li>
+<li class="chapter" data-level="2.3.3" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#varians-og-standardafvigelse-hvor-forskellige-er-observationerne"><i class="fa fa-check"></i><b>2.3.3</b> Varians og standardafvigelse</a></li>
+<li class="chapter" data-level="2.3.4" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#ekstra-kvartiler-og-interkvartilafstand"><i class="fa fa-check"></i><b>2.3.4</b> Kvartiler og interkvartilafstand</a></li>
+<li class="chapter" data-level="2.3.5" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#det-samme-for-flere-grupper-med-tapply"><i class="fa fa-check"></i><b>2.3.5</b> <code>tapply()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#fordelinger-og-de-f%C3%B8rste-statistiske-figurer"><i class="fa fa-check"></i><b>2.4</b> Fordelinger</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#normalfordelingen-er-en-model"><i class="fa fa-check"></i><b>2.4.1</b> Normalfordelingen</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-usikkerhed"><i class="fa fa-check"></i><b>2.5</b> Usikkerhed på gennemsnit</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#standardafvigelse-og-standardfejl"><i class="fa fa-check"></i><b>2.5.1</b> Standardafvigelse og standardfejl</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-hypoteser"><i class="fa fa-check"></i><b>2.6</b> Hypoteser og p-værdier</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#hvad-fort%C3%A6ller-en-p-v%C3%A6rdi"><i class="fa fa-check"></i><b>2.6.1</b> Hvad fortæller en p-værdi?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-et-gennemsnit"><i class="fa fa-check"></i><b>2.7</b> Ét gennemsnit mod en reference</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#hvad-fort%C3%A6ller-t-v%C3%A6rdien"><i class="fa fa-check"></i><b>2.7.1</b> Hvad fortæller t-værdien?</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-welch"><i class="fa fa-check"></i><b>2.8</b> T-test: to uafhængige grupper</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#s%C3%A5dan-l%C3%A6ser-du-outputtet"><i class="fa fa-check"></i><b>2.8.1</b> Sådan læser du outputtet</a></li>
+<li class="chapter" data-level="2.8.2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#hvad-skal-vi-unders%C3%B8ge-f%C3%B8r-testen"><i class="fa fa-check"></i><b>2.8.2</b> Se de enkelte observationer</a></li>
+</ul></li>
+<li class="chapter" data-level="2.9" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-parret"><i class="fa fa-check"></i><b>2.9</b> T-test til parrede målinger</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#se-fordelingen-af-%C3%A6ndringerne"><i class="fa fa-check"></i><b>2.9.1</b> Se fordelingen af ændringerne</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-andre-metoder"><i class="fa fa-check"></i><b>2.10</b> Chi-i-anden-test</a></li>
+<li class="chapter" data-level="2.11" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-problemer"><i class="fa fa-check"></i><b>2.11</b> Problemstillinger</a></li>
+<li class="chapter" data-level="2.12" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-regression"><i class="fa fa-check"></i><b>2.12</b> Korrelation og simpel lineær regression</a>
+<ul>
+<li class="chapter" data-level="2.12.1" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#se-sammenh%C3%A6ngen-f%C3%B8r-du-beregner-et-tal"><i class="fa fa-check"></i><b>2.12.1</b> Sammenhænge</a></li>
+<li class="chapter" data-level="2.12.2" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#en-regressionslinje-giver-en-%C3%A6ndring-i-responsens-enhed"><i class="fa fa-check"></i><b>2.12.2</b> Simpel lineær regression</a></li>
+<li class="chapter" data-level="2.12.3" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#stats-regressionsantagelser"><i class="fa fa-check"></i><b>2.12.3</b> Antagelser</a></li>
+<li class="chapter" data-level="2.12.4" data-path="statistik.html"><a href="statistik.html?v=d8356c6aa767.html#opgave-til-n%C3%A6ste-undervisningsgang-om-r-markdown"><i class="fa fa-check"></i><b>2.12.4</b> Opgave til næste undervisningsgang om R Markdown</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html"><i class="fa fa-check"></i><b>3</b> Introduktion til R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#inledning-til-kapitlet"><i class="fa fa-check"></i><b>3.1</b> Inledning til kapitlet</a></li>
+<li class="chapter" data-level="3.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#hvad-er-r-markdown"><i class="fa fa-check"></i><b>3.2</b> Hvad er R Markdown?</a></li>
+<li class="chapter" data-level="3.3" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#installere-r-markdown"><i class="fa fa-check"></i><b>3.3</b> Installere R Markdown</a></li>
+<li class="chapter" data-level="3.4" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#videodemonstrationer"><i class="fa fa-check"></i><b>3.4</b> Videodemonstrationer</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#rmarkdown-video-1"><i class="fa fa-check"></i><b>3.4.1</b> Video 1</a></li>
+<li class="chapter" data-level="3.4.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#rmarkdown-video-2"><i class="fa fa-check"></i><b>3.4.2</b> Video 2</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#opret-et-nyt-dokument-i-r-markdown"><i class="fa fa-check"></i><b>3.5</b> Opret et nyt dokument i R Markdown</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#yaml"><i class="fa fa-check"></i><b>3.5.1</b> YAML</a></li>
+<li class="chapter" data-level="3.5.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#globale-muligheder"><i class="fa fa-check"></i><b>3.5.2</b> Globale muligheder</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#skriv-og-formatere-tekst"><i class="fa fa-check"></i><b>3.6</b> Skriv og formatere tekst</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#headers"><i class="fa fa-check"></i><b>3.6.1</b> Headers</a></li>
+<li class="chapter" data-level="3.6.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#tilf%C3%B8je-en-liste"><i class="fa fa-check"></i><b>3.6.2</b> Tilføje en liste</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#knitte-kode"><i class="fa fa-check"></i><b>3.7</b> Knitte kode</a></li>
+<li class="chapter" data-level="3.8" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#kode-chunks"><i class="fa fa-check"></i><b>3.8</b> Kode chunks</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#knit-l%C3%B8bende-f%C3%B8r-at-undg%C3%A5-problemer"><i class="fa fa-check"></i><b>3.8.1</b> Knit løbende før at undgå problemer</a></li>
+<li class="chapter" data-level="3.8.2" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#chunk-indstillinger"><i class="fa fa-check"></i><b>3.8.2</b> Chunk indstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="3.9" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#r-beregninger-inden-for-teksten-i-dokumentet-inline-code"><i class="fa fa-check"></i><b>3.9</b> R beregninger inden for teksten i dokumentet (‘inline code’)</a></li>
+<li class="chapter" data-level="3.10" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#working-directory"><i class="fa fa-check"></i><b>3.10</b> Working directory</a></li>
+<li class="chapter" data-level="3.11" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#matematik"><i class="fa fa-check"></i><b>3.11</b> Matematik</a></li>
+<li class="chapter" data-level="3.12" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#hyppigt-forekommende-fejl"><i class="fa fa-check"></i><b>3.12</b> Hyppigt forekommende fejl</a></li>
+<li class="chapter" data-level="3.13" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#problemstillinger"><i class="fa fa-check"></i><b>3.13</b> Problemstillinger</a></li>
+<li class="chapter" data-level="3.14" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#forberedelse-af-n%C3%A6ste-emnet-og-lektionen"><i class="fa fa-check"></i><b>3.14</b> Forberedelse af næste emnet og lektionen</a></li>
+<li class="chapter" data-level="3.15" data-path="rmarkdown.html"><a href="rmarkdown.html?v=d3fef614d4ff.html#ekstra-information"><i class="fa fa-check"></i><b>3.15</b> Ekstra information</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html"><i class="fa fa-check"></i><b>4</b> Visualisering - ggplot2 dag 1</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#l%C3%A6ringsm%C3%A5l-og-videoer-1"><i class="fa fa-check"></i><b>4.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#hvad-er-ggplot2"><i class="fa fa-check"></i><b>4.1.1</b> Hvad er <strong>ggplot2</strong>?</a></li>
+<li class="chapter" data-level="4.1.2" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#brugen-af-materialerne"><i class="fa fa-check"></i><b>4.1.2</b> Brugen af materialerne</a></li>
+<li class="chapter" data-level="4.1.3" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#videoressourcer"><i class="fa fa-check"></i><b>4.1.3</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#transition-fra-base-r-til-ggplot2"><i class="fa fa-check"></i><b>4.2</b> Transition fra base R til ggplot2</a></li>
+<li class="chapter" data-level="4.3" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#vores-f%C3%B8rste-ggplot"><i class="fa fa-check"></i><b>4.3</b> Vores første ggplot</a></li>
+<li class="chapter" data-level="4.4" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#lidt-om-ggplot2"><i class="fa fa-check"></i><b>4.4</b> Lidt om ggplot2</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#syntax"><i class="fa fa-check"></i><b>4.4.1</b> Syntax</a></li>
+<li class="chapter" data-level="4.4.2" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#hvad-betyder-egentlig-grammar-of-graphics"><i class="fa fa-check"></i><b>4.4.2</b> Hvad betyder egentlig grammar of graphics?</a></li>
+<li class="chapter" data-level="4.4.3" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#global-versus-lokal-%C3%A6stetik"><i class="fa fa-check"></i><b>4.4.3</b> Global versus lokal æstetik</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#specificere-etiketter-og-titel"><i class="fa fa-check"></i><b>4.5</b> Specificere etiketter og titel</a></li>
+<li class="chapter" data-level="4.6" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#%C3%A6ndre-farver"><i class="fa fa-check"></i><b>4.6</b> Ændre farver</a></li>
+<li class="chapter" data-level="4.7" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#%C3%A6ndre-tema"><i class="fa fa-check"></i><b>4.7</b> Ændre tema</a></li>
+<li class="chapter" data-level="4.8" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#forskellige-geoms"><i class="fa fa-check"></i><b>4.8</b> Forskellige geoms</a>
+<ul>
+<li class="chapter" data-level="4.8.1" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#boxplot-geom_boxplot"><i class="fa fa-check"></i><b>4.8.1</b> Boxplot (<code>geom_boxplot()</code>)</a></li>
+<li class="chapter" data-level="4.8.2" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#barplot-geom_bar"><i class="fa fa-check"></i><b>4.8.2</b> Barplot (<code>geom_bar</code>)</a></li>
+<li class="chapter" data-level="4.8.3" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#histogram-geom_histogram"><i class="fa fa-check"></i><b>4.8.3</b> Histogram (<code>geom_histogram</code>)</a></li>
+<li class="chapter" data-level="4.8.4" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#density-geom_density"><i class="fa fa-check"></i><b>4.8.4</b> Density (<code>geom_density</code>)</a></li>
+<li class="chapter" data-level="4.8.5" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#line-plot-geom_line"><i class="fa fa-check"></i><b>4.8.5</b> Line plot (<code>geom_line()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.9" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#troubleshooting"><i class="fa fa-check"></i><b>4.9</b> Troubleshooting</a></li>
+<li class="chapter" data-level="4.10" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#problemstillinger-1"><i class="fa fa-check"></i><b>4.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="4.11" data-path="visual1.html"><a href="visual1.html?v=902bc7b327f7.html#n%C3%A6ste-gang"><i class="fa fa-check"></i><b>4.11</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html"><i class="fa fa-check"></i><b>5</b> Visualisering - ggplot2 dag 2</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#l%C3%A6ringsm%C3%A5l-og-videoer-2"><i class="fa fa-check"></i><b>5.1</b> Læringsmål og videoer</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#videoressourcer-1"><i class="fa fa-check"></i><b>5.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#koordinatsystemer"><i class="fa fa-check"></i><b>5.2</b> Koordinatsystemer</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#zoom-coord_cartesian-expand_limits"><i class="fa fa-check"></i><b>5.2.1</b> Zoom (<code>coord_cartesian()</code>, <code>expand_limits()</code>)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#transformering-af-akserne-log-sqrt-osv.-scale_x_continuous"><i class="fa fa-check"></i><b>5.2.2</b> Transformering af akserne – log, sqrt osv. (<code>scale_x_continuous()</code>)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#spejl-koordinater-coord_flip"><i class="fa fa-check"></i><b>5.2.3</b> Spejl koordinater (<code>coord_flip()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#mere-om-farver-og-punktformer"><i class="fa fa-check"></i><b>5.3</b> Mere om farver og punktformer</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#automatiske-farver"><i class="fa fa-check"></i><b>5.3.1</b> Automatiske farver</a></li>
+<li class="chapter" data-level="5.3.2" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#manuelle-farver"><i class="fa fa-check"></i><b>5.3.2</b> Manuelle farver</a></li>
+<li class="chapter" data-level="5.3.3" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#punktformer"><i class="fa fa-check"></i><b>5.3.3</b> Punktformer</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#annotationer-geom_text"><i class="fa fa-check"></i><b>5.4</b> Annotationer (<code>geom_text()</code>)</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#tilf%C3%B8jelse-af-etiketter-direkte-p%C3%A5-plottet"><i class="fa fa-check"></i><b>5.4.1</b> Tilføjelse af etiketter direkte på plottet</a></li>
+<li class="chapter" data-level="5.4.2" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#pakken-ggrepel-til-at-tilf%C3%B8je-tekstetiketter"><i class="fa fa-check"></i><b>5.4.2</b> Pakken <code>ggrepel</code> til at tilføje tekstetiketter</a></li>
+<li class="chapter" data-level="5.4.3" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#tilf%C3%B8jelse-af-rektangler-i-interesseomr%C3%A5der-annotate"><i class="fa fa-check"></i><b>5.4.3</b> Tilføjelse af rektangler i interesseområder (<code>annotate()</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.5" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#adskille-plots-med-facets-facet_grid-facet_wrap"><i class="fa fa-check"></i><b>5.5</b> Adskille plots med facets (<code>facet_grid()</code> / <code>facet_wrap()</code>)</a></li>
+<li class="chapter" data-level="5.6" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#gem-dit-plot"><i class="fa fa-check"></i><b>5.6</b> Gem dit plot</a></li>
+<li class="chapter" data-level="5.7" data-path="visual2.html"><a href="visual2.html?v=0cb703247d64.html#problemstillinger-2"><i class="fa fa-check"></i><b>5.7</b> Problemstillinger</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html"><i class="fa fa-check"></i><b>6</b> Bearbejdning - tidyverse dag 1</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#id%C3%A9en-med-tidyverse"><i class="fa fa-check"></i><b>6.1</b> Idéen med tidyverse</a></li>
+<li class="chapter" data-level="6.2" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#videoressourcer-2"><i class="fa fa-check"></i><b>6.2</b> Videoressourcer</a></li>
+<li class="chapter" data-level="6.3" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#oversigt-over-pakker"><i class="fa fa-check"></i><b>6.3</b> Oversigt over pakker</a></li>
+<li class="chapter" data-level="6.4" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#principper-for-tidy-data"><i class="fa fa-check"></i><b>6.4</b> Principper for ‘tidy’ data</a></li>
+<li class="chapter" data-level="6.5" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#lidt-om-tibbles"><i class="fa fa-check"></i><b>6.5</b> Lidt om <code>tibbles</code></a></li>
+<li class="chapter" data-level="6.6" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#transition-fra-base-r-til-tidyverse"><i class="fa fa-check"></i><b>6.6</b> Transition fra base-R til tidyverse</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#om-titanic-datas%C3%A6ttet"><i class="fa fa-check"></i><b>6.6.1</b> Om <strong>Titanic</strong>-datasættet</a></li>
+<li class="chapter" data-level="6.6.2" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#titanic-reng%C3%B8ring"><i class="fa fa-check"></i><b>6.6.2</b> Titanic: Rengøring</a></li>
+<li class="chapter" data-level="6.6.3" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#pipe"><i class="fa fa-check"></i><b>6.6.3</b> Pipe</a></li>
+</ul></li>
+<li class="chapter" data-level="6.7" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#bearbejdning-af-data-dplyr"><i class="fa fa-check"></i><b>6.7</b> Bearbejdning af data: <code>dplyr</code></a>
+<ul>
+<li class="chapter" data-level="6.7.1" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#dplyr-verbs-select"><i class="fa fa-check"></i><b>6.7.1</b> dplyr verbs: <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.2" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#dplyr-verbs-filter"><i class="fa fa-check"></i><b>6.7.2</b> dplyr verbs: <code>filter()</code></a></li>
+<li class="chapter" data-level="6.7.3" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#sammenligningsoperatorer"><i class="fa fa-check"></i><b>6.7.3</b> Sammenligningsoperatorer</a></li>
+<li class="chapter" data-level="6.7.4" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#kombinere-filter-og-select"><i class="fa fa-check"></i><b>6.7.4</b> Kombinere <code>filter()</code> og <code>select()</code></a></li>
+<li class="chapter" data-level="6.7.5" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#dplyr-verbs-mutate"><i class="fa fa-check"></i><b>6.7.5</b> dplyr verbs: <code>mutate()</code></a></li>
+<li class="chapter" data-level="6.7.6" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#rename"><i class="fa fa-check"></i><b>6.7.6</b> <code>rename()</code></a></li>
+<li class="chapter" data-level="6.7.7" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#dplyr-verbs-recode"><i class="fa fa-check"></i><b>6.7.7</b> dplyr verbs: <code>recode()</code></a></li>
+<li class="chapter" data-level="6.7.8" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#dplyr-verbs-arrange"><i class="fa fa-check"></i><b>6.7.8</b> dplyr verbs: <code>arrange()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="6.8" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#visualisering-bruge-som-input-i-ggplot2"><i class="fa fa-check"></i><b>6.8</b> Visualisering: bruge som input i ggplot2</a></li>
+<li class="chapter" data-level="6.9" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#ekstra-funktioner-som-er-nyttige-at-kende"><i class="fa fa-check"></i><b>6.9</b> Ekstra funktioner, som er nyttige at kende</a>
+<ul>
+<li class="chapter" data-level="6.9.1" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#pull"><i class="fa fa-check"></i><b>6.9.1</b> Pull</a></li>
+<li class="chapter" data-level="6.9.2" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#slice"><i class="fa fa-check"></i><b>6.9.2</b> Slice</a></li>
+</ul></li>
+<li class="chapter" data-level="6.10" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#problemstillinger-3"><i class="fa fa-check"></i><b>6.10</b> Problemstillinger</a></li>
+<li class="chapter" data-level="6.11" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#kommentarer"><i class="fa fa-check"></i><b>6.11</b> Kommentarer</a></li>
+<li class="chapter" data-level="6.12" data-path="data.html"><a href="data.html?v=b1b28cdbb18b.html#n%C3%A6ste-gang-1"><i class="fa fa-check"></i><b>6.12</b> Næste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html"><i class="fa fa-check"></i><b>7</b> Bearbejdning - tidyverse dag 2</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#introduktion-og-l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1</b> Introduktion og læringsmål</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>7.1.1</b> Læringsmål</a></li>
+<li class="chapter" data-level="7.1.2" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#videoer-1"><i class="fa fa-check"></i><b>7.1.2</b> Videoer</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#kombinationen-af-group_by-og-summarise-i-dplyr-pakken"><i class="fa fa-check"></i><b>7.2</b> Kombinationen af <code>group_by()</code> og <code>summarise()</code> i <code>dplyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#oversigt-over-summarise-funktioner"><i class="fa fa-check"></i><b>7.2.1</b> Oversigt over <code>summarise()</code>-funktioner</a></li>
+<li class="chapter" data-level="7.2.2" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#flere-opsummerende-statistikker-p%C3%A5-%C3%A9n-gang"><i class="fa fa-check"></i><b>7.2.2</b> Flere opsummerende statistikker på én gang</a></li>
+<li class="chapter" data-level="7.2.3" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#mere-avanceret-group_by"><i class="fa fa-check"></i><b>7.2.3</b> Mere avanceret <code>group_by()</code></a></li>
+<li class="chapter" data-level="7.2.4" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#funktionen-ungroup"><i class="fa fa-check"></i><b>7.2.4</b> Funktionen <code>ungroup()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#pivot_longerpivot_wider-fra-tidyr-pakken"><i class="fa fa-check"></i><b>7.3</b> <code>pivot_longer()</code>/<code>pivot_wider()</code> fra <code>tidyr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#oversigt-over-tidyr-pakken"><i class="fa fa-check"></i><b>7.3.1</b> Oversigt over <code>tidyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.3.2" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#reshape-data-fra-wide-til-long-med-pivot_longer"><i class="fa fa-check"></i><b>7.3.2</b> Reshape data fra wide til long med <code>pivot_longer()</code></a></li>
+<li class="chapter" data-level="7.3.3" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#separate"><i class="fa fa-check"></i><b>7.3.3</b> <code>separate()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#eksempel-opsummerende-statistikker-for-titanic"><i class="fa fa-check"></i><b>7.4</b> Eksempel: Opsummerende statistikker for Titanic</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#pivot_wider"><i class="fa fa-check"></i><b>7.4.1</b> <code>pivot_wider()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="7.5" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#left_join-forbinde-dataframes"><i class="fa fa-check"></i><b>7.5</b> <code>left_join()</code>: forbinde dataframes</a>
+<ul>
+<li class="chapter" data-level="7.5.1" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#left_join-fra-dplyr-pakken"><i class="fa fa-check"></i><b>7.5.1</b> <code>left_join()</code> fra <code>dplyr</code>-pakken</a></li>
+<li class="chapter" data-level="7.5.2" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#anvend-left_join-p%C3%A5-vores-datas%C3%A6t"><i class="fa fa-check"></i><b>7.5.2</b> Anvend <code>left_join()</code> på vores datasæt</a></li>
+</ul></li>
+<li class="chapter" data-level="7.6" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#problemstillinger-4"><i class="fa fa-check"></i><b>7.6</b> Problemstillinger</a></li>
+<li class="chapter" data-level="7.7" data-path="data2.html"><a href="data2.html?v=eccbc43a3d85.html#ekstra-links"><i class="fa fa-check"></i><b>7.7</b> Ekstra links</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html"><i class="fa fa-check"></i><b>8</b> Functional programming med <code>purrr</code>-pakken</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#indledning-og-l%C3%A6ringsm%C3%A5l"><i class="fa fa-check"></i><b>8.1</b> Indledning og læringsmål</a>
+<ul>
+<li class="chapter" data-level="8.1.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#videoressourcer-3"><i class="fa fa-check"></i><b>8.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#iterative-processer-med-map-funktioner"><i class="fa fa-check"></i><b>8.2</b> Iterative processer med <code>map()</code>-funktioner</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#introduktion-til-map-funktioner"><i class="fa fa-check"></i><b>8.2.1</b> Introduktion til <code>map()</code>-funktioner</a></li>
+<li class="chapter" data-level="8.2.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#oversigt-over-de-forskellige-map-funktioner"><i class="fa fa-check"></i><b>8.2.2</b> Oversigt over de forskellige <code>map</code>-funktioner</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#brugerdefinerede-funktioner"><i class="fa fa-check"></i><b>8.3</b> Brugerdefinerede funktioner</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#simple-funktioner"><i class="fa fa-check"></i><b>8.3.1</b> Simple funktioner</a></li>
+<li class="chapter" data-level="8.3.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#brugerdefinerede-funktioner-med-map"><i class="fa fa-check"></i><b>8.3.2</b> Brugerdefinerede funktioner med <code>map()</code></a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#effekten-af-map-p%C3%A5-vektorer-dataframes-eller-lister"><i class="fa fa-check"></i><b>8.4</b> Effekten af <code>map()</code> på vektorer, dataframes eller lister</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#input-vektor"><i class="fa fa-check"></i><b>8.4.1</b> <strong>Input: vektor</strong></a></li>
+<li class="chapter" data-level="8.4.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#input-dataframe"><i class="fa fa-check"></i><b>8.4.2</b> <strong>Input: dataframe</strong></a></li>
+<li class="chapter" data-level="8.4.3" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#input-liste"><i class="fa fa-check"></i><b>8.4.3</b> <strong>Input: liste</strong></a></li>
+<li class="chapter" data-level="8.4.4" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#liste-af-dataframes"><i class="fa fa-check"></i><b>8.4.4</b> <strong>Liste af dataframes</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#nesting-med-nest"><i class="fa fa-check"></i><b>8.5</b> Nesting med <code>nest()</code></a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#anvendelse-af-map-p%C3%A5-nestede-data"><i class="fa fa-check"></i><b>8.5.1</b> Anvendelse af <code>map()</code> på nestede data</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#andre-brugbare-purrr-funktioner"><i class="fa fa-check"></i><b>8.6</b> Andre brugbare <code>purrr</code>-funktioner</a>
+<ul>
+<li class="chapter" data-level="8.6.1" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#map2-funktionen-til-to-inputvektorer"><i class="fa fa-check"></i><b>8.6.1</b> <code>map2()</code>-funktionen til to inputvektorer</a></li>
+<li class="chapter" data-level="8.6.2" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#map_if-til-transformering-af-numeriske-variabler"><i class="fa fa-check"></i><b>8.6.2</b> <code>map_if()</code> til transformering af numeriske variabler</a></li>
+</ul></li>
+<li class="chapter" data-level="8.7" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#problemstillinger-5"><i class="fa fa-check"></i><b>8.7</b> Problemstillinger</a></li>
+<li class="chapter" data-level="8.8" data-path="functional-programming-med-purrr-pakken.html"><a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#ekstra-notater"><i class="fa fa-check"></i><b>8.8</b> Ekstra notater</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html"><i class="fa fa-check"></i><b>9</b> Visualisering af trends</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#indledning"><i class="fa fa-check"></i><b>9.1</b> Indledning</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#videoressourcer-4"><i class="fa fa-check"></i><b>9.1.1</b> Videoressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#nest-og-map-eksempel-med-korrelation"><i class="fa fa-check"></i><b>9.2</b> <code>nest()</code> og <code>map()</code></a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#eksempel-med-korrelation"><i class="fa fa-check"></i><b>9.2.1</b> Eksempel med korrelation</a></li>
+<li class="chapter" data-level="9.2.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#korrelation-over-flere-datas%C3%A6t-p%C3%A5-en-gang"><i class="fa fa-check"></i><b>9.2.2</b> Korrelation over flere datasæt på en gang</a></li>
+<li class="chapter" data-level="9.2.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#overblik-fem-trin"><i class="fa fa-check"></i><b>9.2.3</b> Overblik over de fem trin</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#line%C3%A6r-regression---visualisering"><i class="fa fa-check"></i><b>9.3</b> Lineær regression - visualisering</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#line%C3%A6re-trends"><i class="fa fa-check"></i><b>9.3.1</b> Lineære trends</a></li>
+<li class="chapter" data-level="9.3.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#geom_smooth-lm-trendlinjer"><i class="fa fa-check"></i><b>9.3.2</b> <code>geom_smooth()</code>: <code>lm</code> trendlinjer</a></li>
+<li class="chapter" data-level="9.3.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#geom_smooth-flere-lm-trendlinjer-p%C3%A5-samme-plot"><i class="fa fa-check"></i><b>9.3.3</b> <code>geom_smooth()</code>: flere <code>lm</code> trendlinjer på samme plot</a></li>
+<li class="chapter" data-level="9.3.4" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#trendlinjer-med-methodloess"><i class="fa fa-check"></i><b>9.3.4</b> Trendlinjer med <code>method=="loess"</code></a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#plot-linear-regression-estimates"><i class="fa fa-check"></i><b>9.4</b> Plot linear regression estimates</a>
+<ul>
+<li class="chapter" data-level="9.4.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#anvendelse-af-lm-over-nestede-datas%C3%A6t"><i class="fa fa-check"></i><b>9.4.1</b> Anvendelse af <code>lm()</code> over nestede datasæt</a></li>
+<li class="chapter" data-level="9.4.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#funktionen-glue-til-at-tilf%C3%B8je-etiketter"><i class="fa fa-check"></i><b>9.4.2</b> Funktionen <code>glue()</code> til at tilføje etiketter</a></li>
+</ul></li>
+<li class="chapter" data-level="9.5" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#multipel-regression-og-model-sammenligning"><i class="fa fa-check"></i><b>9.5</b> Multipel regression og model sammenligning</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#tre-modeller-p%C3%A5-hele-datas%C3%A6ttet"><i class="fa fa-check"></i><b>9.5.1</b> Tre modeller på hele datasættet</a></li>
+<li class="chapter" data-level="9.5.2" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#de-samme-modeller-med-nest-og-map"><i class="fa fa-check"></i><b>9.5.2</b> De samme modeller med <code>nest()</code> og <code>map()</code></a></li>
+<li class="chapter" data-level="9.5.3" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#anova-til-at-sammenligne-de-forskellige-modeller"><i class="fa fa-check"></i><b>9.5.3</b> <code>anova</code> til at sammenligne de forskellige modeller</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#resource"><i class="fa fa-check"></i><b>9.6</b> Resource</a></li>
+<li class="chapter" data-level="9.7" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#problemstillinger-6"><i class="fa fa-check"></i><b>9.7</b> Problemstillinger</a></li>
+<li class="chapter" data-level="9.8" data-path="visualisering-af-trends.html"><a href="visualisering-af-trends.html?v=a6fcfde21e39.html#ekstra"><i class="fa fa-check"></i><b>9.8</b> Ekstra</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html"><i class="fa fa-check"></i><b>10</b> Clustering</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#indledning-og-l%C3%A6ringsm%C3%A5l-1"><i class="fa fa-check"></i><b>10.1</b> Indledning og læringsmål</a>
+<ul>
+<li class="chapter" data-level="10.1.1" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#l%C3%A6ringsm%C3%A5l-1"><i class="fa fa-check"></i><b>10.1.1</b> Læringsmål</a></li>
+<li class="chapter" data-level="10.1.2" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#video-ressourcer"><i class="fa fa-check"></i><b>10.1.2</b> Video ressourcer</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#method-1-k-means-clustering"><i class="fa fa-check"></i><b>10.2</b> Method 1: K-means clustering</a>
+<ul>
+<li class="chapter" data-level="10.2.1" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#hvordan-fungerer-kmeans"><i class="fa fa-check"></i><b>10.2.1</b> Hvordan fungerer kmeans?</a></li>
+<li class="chapter" data-level="10.2.2" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#withinbetween-sum-of-squares"><i class="fa fa-check"></i><b>10.2.2</b> Within/between sum of squares</a></li>
+<li class="chapter" data-level="10.2.3" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#k%C3%B8r-k-means-i-r"><i class="fa fa-check"></i><b>10.2.3</b> Kør k-means i R</a></li>
+<li class="chapter" data-level="10.2.4" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#ryd-op-i-k-means-resultaterne-med-pakken-broom"><i class="fa fa-check"></i><b>10.2.4</b> Ryd op i k-means resultaterne med pakken <code>broom</code></a></li>
+<li class="chapter" data-level="10.2.5" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#plotcentroids"><i class="fa fa-check"></i><b>10.2.5</b> Plot cluster centroids</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#kmeans-hvor-mange-clusters"><i class="fa fa-check"></i><b>10.3</b> Kmeans: hvor mange clusters?</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#clustering-broom-output"><i class="fa fa-check"></i><b>10.3.1</b> Få Broom output for forskellige antal clusters</a></li>
+<li class="chapter" data-level="10.3.2" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#clustering-elbow-plot"><i class="fa fa-check"></i><b>10.3.2</b> Elbow plot (glance)</a></li>
+<li class="chapter" data-level="10.3.3" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#automatisk-beslutning-med-pakken-nbclust"><i class="fa fa-check"></i><b>10.3.3</b> Automatisk beslutning med pakken <code>NbClust</code></a></li>
+<li class="chapter" data-level="10.3.4" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#visualisering-af-de-forskellige-antal-clusters-augment"><i class="fa fa-check"></i><b>10.3.4</b> Visualisering af de forskellige antal clusters (augment)</a></li>
+<li class="chapter" data-level="10.3.5" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#clustering-nest-map"><i class="fa fa-check"></i><b>10.3.5</b> Nest/map-ramme fra sidste gang</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#clustering-hierarkisk"><i class="fa fa-check"></i><b>10.4</b> Metode 2: Hierarchical clustering</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#v%C3%A6lge-%C3%B8nsket-antal-clusters"><i class="fa fa-check"></i><b>10.4.1</b> Vælge ønsket antal clusters</a></li>
+<li class="chapter" data-level="10.4.2" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#clustering-dendrogram"><i class="fa fa-check"></i><b>10.4.2</b> Lav et pænt plot af dendrogrammet med ggplot2</a></li>
+<li class="chapter" data-level="10.4.3" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#afpr%C3%B8ve-andre-metoder-p%C3%A5-hierachical-clustering"><i class="fa fa-check"></i><b>10.4.3</b> Afprøve andre metoder på hierachical clustering</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="clustering.html"><a href="clustering.html?v=1ed786c4e7f0.html#problemstillinger-7"><i class="fa fa-check"></i><b>10.5</b> Problemstillinger</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://bookdown.org/" target="_blank" rel="noopener">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./?v=6e39b9a2a9f5.html">Analyse og visualisering af biologiske datasæt – 2027</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="clustering" class="section level1 hasAnchor" number="10">
+<h1><span class="header-section-number">Kapitel 10</span> Clustering<a href="clustering.html?v=1ed786c4e7f0.html#clustering" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><img src="plots/logo-clustering.png" alt="Tre grupper af farvede punkter i let overlappende ovaler i en sekskant" width="20%" /></p>
+<blockquote>
+<p>“At inddele data i meningsfulde grupper er en af de mest grundlæggende måder at forstå og lære på.” — Anil K. Jain, <a href="https://biometrics.cse.msu.edu/Publications/Clustering/JainClustering_PRL10.pdf#page=1"><em>Data clustering: 50 years beyond K-means</em> (2010)</a></p>
+</blockquote>
+<div id="indledning-og-læringsmål-1" class="section level2 hasAnchor" number="10.1">
+<h2><span class="header-section-number">10.1</span> Indledning og læringsmål<a href="clustering.html?v=1ed786c4e7f0.html#indledning-og-l%C3%A6ringsm%C3%A5l-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Clustering har til formål at dele observationer op i klynger (clusters), så observationer inden for samme klynge ligner hinanden mest muligt, mens observationer i forskellige klynger adskiller sig mest muligt. Det hjælper os med at afklare spørgsmål som:</p>
+<ul>
+<li>Hvor mange forskellige klynger findes der i datasættet?</li>
+<li>Hvilke observationer tilhører de enkelte klynger?</li>
+<li>Afslører mønstre feks. subtyper, segmenter eller udliggere</li>
+</ul>
+<p>I kapitlet demonstrerer vi to populære metoder, k-means og hierarkisk clustering, begge implementeret i en <strong>tidyverse</strong>-workflow.</p>
+<p><img src="visualisation_2027_files/figure-html/clustering-intro-diagram-1.png" alt="To paneler med de samme seks observationer. K-means viser to grupper med et kryds ved hvert centrum. Dendrogrammet viser, hvordan observationerne samles, med en stiplet linje ved to klynger." width="100%" /></p>
+<div id="læringsmål-1" class="section level3 hasAnchor" number="10.1.1">
+<h3><span class="header-section-number">10.1.1</span> Læringsmål<a href="clustering.html?v=1ed786c4e7f0.html#l%C3%A6ringsm%C3%A5l-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="goals">
+<p>Du skal være i stand til at:</p>
+<ul>
+<li>forklare den grundlæggende idé bag <strong>k-means</strong>-klyngeanalyse (k-means clustering)</li>
+<li>bruge funktionen <code>kmeans()</code> og præsentere resultaterne i et tidy format med <code>broom::augment()</code></li>
+<li>anvende <code>purrr::map()</code> til at afprøve flere k-værdier og argumentere for det antal, der passer bedst til datasættet</li>
+<li>udføre en enkel hierarkisk klyngeanalyse med <code>hclust()</code> og fortolke dendrogrammet</li>
+</ul>
+</div>
+<div class="checklist">
+<ul>
+<li>Se alle tre videoer om k-means samt notatet om hierarkisk clustering</li>
+<li>Læs kapitelteksten (denne fil)</li>
+<li>Gennemfør quizzen “Clustering”</li>
+<li>Lav problemstillingerne</li>
+</ul>
+</div>
+</div>
+<div id="video-ressourcer" class="section level3 hasAnchor" number="10.1.2">
+<h3><span class="header-section-number">10.1.2</span> Video ressourcer<a href="clustering.html?v=1ed786c4e7f0.html#video-ressourcer" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>Video 1: K-means clustering (afsnit <a href="clustering.html?v=1ed786c4e7f0.html#method-1-k-means-clustering">10.2</a>)</li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/553656150" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 2: <code>augment()</code>, <code>glance()</code> og <code>tidy()</code> med k-means (afsnit <a href="clustering.html?v=1ed786c4e7f0.html#ryd-op-i-k-means-resultaterne-med-pakken-broom">10.2.4</a>). <strong>OBS</strong> der er en lille fejl i koden omkring 6:00 - den anden <code>geom_point</code> skal være <code>geom_point(data = kclust_tidy,aes(x=bill_length,y=bill_depth),shape="x",colour="black")</code> fordi tallerne er allerede basaserede på “scaled” data i <code>kclust_tidy</code> - se sektion <a href="clustering.html?v=1ed786c4e7f0.html#plotcentroids">10.2.5</a> for uddybelse.</li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/553656139" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>Video 3: Hvor mange clusters skal man vælge? (afsnit <a href="clustering.html?v=1ed786c4e7f0.html#kmeans-hvor-mange-clusters">10.3</a>)</li>
+</ul>
+<div class="vembedr">
+<div>
+<iframe class="vimeo-embed" src="https://player.vimeo.com/video/553656129" width="533" height="300" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
+<hr />
+<ul>
+<li>“Video” 4: Hierarchical clustering</li>
+</ul>
+<p>Hierarkisk clustering samler gradvist observationer i større og større klynger ud fra deres indbyrdes afstande, og resultatet kan vises som et træ kaldet et dendrogram.</p>
+<p>Der er ikke en video optaget på denne del: læs afsnit <a href="clustering.html?v=1ed786c4e7f0.html#clustering-hierarkisk">10.4</a> i kursusnotaterne.</p>
+<hr />
+</div>
+</div>
+<div id="method-1-k-means-clustering" class="section level2 hasAnchor" number="10.2">
+<h2><span class="header-section-number">10.2</span> Method 1: K-means clustering<a href="clustering.html?v=1ed786c4e7f0.html#method-1-k-means-clustering" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb616"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb616-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb616-1" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="cb616-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb616-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb616-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb616-3" tabindex="-1"></a><span class="fu">library</span>(broom)</span></code></pre></div>
+<p>I k-means clustering bliver samtlige observationer tilknyttet den nærmeste cluster “centroid” (se “hvordan fungerer kmeans?” nedenunder). I k-means skal man specificere antallet af clusters, som observationerne skal opdeles i, på forhånd. Derfor kræver det en vis undersøgelsesindsats at vælge det bedste antal clusters, der passer til problemstillingen, eller som bedst repræsenterer datasættet.</p>
+<p>Lad os tage udgangspunkt i datasættet <code>penguins</code>. Vi begynder med at fjerne observationerne med <code>NA</code> i mindst én variabel ved at bruge funktionen <code>drop_na</code>, og ved at specificere at <code>year</code> skal være en faktor (for at skelne den fra de andre numeriske kolonner):</p>
+<div class="sourceCode" id="cb617"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb617-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb617-1" tabindex="-1"></a><span class="fu">data</span>(penguins)</span>
+<span id="cb617-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb617-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> </span>
+<span id="cb617-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb617-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year=</span><span class="fu">as.factor</span>(year)) <span class="sc">%&gt;%</span></span>
+<span id="cb617-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb617-4" tabindex="-1"></a>  <span class="fu">drop_na</span>() </span></code></pre></div>
+<p>Vi ved allerede i forvejen, at der er 3 <code>species</code> i disse data, som vi plotter her med forskellige farver.</p>
+<div class="sourceCode" id="cb618"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb618-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb618-1" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>body_mass_g,<span class="at">colour=</span>species)) <span class="sc">+</span> </span>
+<span id="cb618-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb618-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb618-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb618-3" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-452-1.png" alt="" width="480" /></p>
+<p>Vi vil gerne bruge k-means clustering på de numeriske variabler i datasættet og beregne 3 clusters ud fra disse. Derefter kan det være interessant at sammenligne de clusters, vi får, med de tre arter af pingviner - hvor gode er disse clusters til at skelne mellem de forskellige arter, eller indfanger de en anden struktur i datasættet (for eksempel køn eller den ø, de bor på)?</p>
+<div id="hvordan-fungerer-kmeans" class="section level3 hasAnchor" number="10.2.1">
+<h3><span class="header-section-number">10.2.1</span> Hvordan fungerer kmeans?<a href="clustering.html?v=1ed786c4e7f0.html#hvordan-fungerer-kmeans" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>K-means er en iterativ proces. Lad os forestille os, at vi gerne vil have tre clusters i vores data.</p>
+<ul>
+<li>Man starter med tre tilfældige observationer og kalder dem for clusterens middelværdier eller “centroids”.</li>
+<li>Man tilknytter alle observationer til én af de tre clusters (den nærmeste af de tre centroids).</li>
+<li>Herefter beregner man en ny middelværdi/centroid for hver cluster.</li>
+<li>Man tilknytter samtlige observationer igen efter den nærmeste af de tre nye cluster centroids, og så gentager man processen flere gange.</li>
+<li>Efter flere gange konvergerer de tre centroids mod nogle faste værdier, der ikke længere ændrer sig meget, hver gang man gentager processen. Disse tre centroids definerer de tre endelige clusters, og samtlige observationer er tilknyttet én af disse.</li>
+</ul>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-453"></span>
+<img src="plots/kmeans.png" alt="source: https://towardsdatascience.com/k-means-a-complete-introduction-1702af9cd8c" width="70%" />
+<p class="caption">
+Figure 10.1: source: <a href="https://towardsdatascience.com/k-means-a-complete-introduction-1702af9cd8c" class="uri">https://towardsdatascience.com/k-means-a-complete-introduction-1702af9cd8c</a>
+</p>
+</div>
+<p>Jeg beder ikke om detaljerne i metoden, men der er mange videoer på YouTube, der bedre forklarer, hvordan k-means fungerer, for eksempel: <a href="https://www.youtube.com/watch?v=4b5d3muPQmA" class="uri">https://www.youtube.com/watch?v=4b5d3muPQmA</a></p>
+<p>Bemærk, at der er noget <strong>tilfældighed</strong> indbygget i algoritmen. Det betyder, at hver gang man anvender k-means, får man et lidt anderledes resultat.</p>
+</div>
+<div id="withinbetween-sum-of-squares" class="section level3 hasAnchor" number="10.2.2">
+<h3><span class="header-section-number">10.2.2</span> Within/between sum of squares<a href="clustering.html?v=1ed786c4e7f0.html#withinbetween-sum-of-squares" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan forestille sig, at hvis man laver en god clustering af et datasæt, så ligner observationerne inden for den samme cluster hinanden meget, mens observationerne i forskellige clusters er meget forskellige fra hinanden. Med andre ord, skal afstanden mellem observationerne i samme cluster være så lille som muligt, og afstanden mellem observationerne i forskellige clusters skal være så stor som muligt. For at måle dette kan man beregne følgende:</p>
+<ul>
+<li><strong>total within sum of squares</strong> - den totale kvadrerede afstand fra observationerne til deres nærmeste centroid.</li>
+<li><strong>total between sum of squares</strong> - den totale afstand fra centroids til alle andre centroids. Denne skal være så stor som muligt.</li>
+</ul>
+</div>
+<div id="kør-k-means-i-r" class="section level3 hasAnchor" number="10.2.3">
+<h3><span class="header-section-number">10.2.3</span> Kør k-means i R<a href="clustering.html?v=1ed786c4e7f0.html#k%C3%B8r-k-means-i-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>K-means <em>fungerer kun på numeriske data</em>, som vi kan vælge fra datasættet med <code>select()</code> i kombination med hjælpefunktionen <code>where(is.numeric)</code>. Vi bruger også <code>scale()</code>, hvilket betyder, at alle variabler får den samme skala, og det forhindrer, at nogle får mere indflydelse end andre i det endelige resultat.</p>
+<div class="sourceCode" id="cb619"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb619-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb619-1" tabindex="-1"></a>penguins_scaled <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> </span>
+<span id="cb619-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb619-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.numeric)) <span class="sc">%&gt;%</span> </span>
+<span id="cb619-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb619-3" tabindex="-1"></a>  <span class="fu">scale</span>()</span></code></pre></div>
+<p>Man er også nødt til at specificere på forhånd, hvor mange clusters man ønsker at opdele datasættet i, så lad os sige <code>centers=3</code> inden for funktionen <code>kmeans()</code> her og beregne vores clusters:</p>
+<div class="sourceCode" id="cb620"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb620-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb620-1" tabindex="-1"></a>kclust <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(penguins_scaled,<span class="at">centers =</span> <span class="dv">3</span>)</span>
+<span id="cb620-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb620-2" tabindex="-1"></a>kclust</span></code></pre></div>
+<pre><code>## K-means clustering with 3 clusters of sizes 144, 119, 70
+## 
+## Cluster means:
+##   bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
+## 1     -0.9732998     0.5408171        -0.8112111  -0.6808149
+## 2      0.6537742    -1.1010497         1.1607163   1.0995561
+## 3      0.8908006     0.7592465        -0.3044405  -0.4687119
+## 
+## Clustering vector:
+##   [1] 1 1 1 1 1 1 1 1 1 1 1 1 3 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+##  [38] 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 3 1 1 1 1 1 1
+##  [75] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 3 1 3 1 1 1 1 1
+## [112] 1 1 1 1 1 1 1 1 1 1 1 1 3 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2
+## [149] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+## [186] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+## [223] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+## [260] 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 1 3 1 3 3 3 3 3 3 3 1
+## [297] 3 1 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 1 3 3 3 3 3 3 3 3 3 3 3 3 3
+## 
+## Within cluster sum of squares by cluster:
+## [1] 152.44363 139.46837  78.96005
+##  (between_SS / total_SS =  72.1 %)
+## 
+## Available components:
+## 
+## [1] &quot;cluster&quot;      &quot;centers&quot;      &quot;totss&quot;        &quot;withinss&quot;     &quot;tot.withinss&quot;
+## [6] &quot;betweenss&quot;    &quot;size&quot;         &quot;iter&quot;         &quot;ifault&quot;</code></pre>
+<p>Man får forskellige ting frem, for eksempel:</p>
+<ul>
+<li><code>Cluster means</code> - det svarer til de centroids markeret med <strong>x</strong> i figuren ovenfor - bemærk, at de er 4-dimensionelle, da vi har brugt 4 variabler til at beregne resultatet.</li>
+<li><code>Clustering</code> vector - hvilken cluster hver observation er blevet tilknyttet.</li>
+<li><code>Within cluster sum of squares</code> - Jo mindre, jo bedre - hvor meget observationerne inden for samme cluster ligner hinanden (den totale kvadrerede afstand fra observationerne til deres nærmeste centroid).</li>
+</ul>
+</div>
+<div id="ryd-op-i-k-means-resultaterne-med-pakken-broom" class="section level3 hasAnchor" number="10.2.4">
+<h3><span class="header-section-number">10.2.4</span> Ryd op i k-means resultaterne med pakken <code>broom</code><a href="clustering.html?v=1ed786c4e7f0.html#ryd-op-i-k-means-resultaterne-med-pakken-broom" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Fra pakken <code>broom</code> har vi indtil videre mest beskæftiget os med <code>glance()</code>. Med <code>glance()</code> får man én-linje baserede summary statistikker fra én eller flere modeller samlet i én dataramme, for at lette et plot/labels osv. Der er også to andre funktioner vi tager i brug her. Her er en beskrivelse af de tre.</p>
+<table>
+<colgroup>
+<col width="39%" />
+<col width="60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Broom verb</th>
+<th>Beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>glance()</code></td>
+<td>én-linje summary (giver bl.a. tot.withinss, vi kan bruge til elbow plot)</td>
+</tr>
+<tr class="even">
+<td><code>augment()</code></td>
+<td>Tilføj datasæt til clusters - feks. lav plots farvet efter cluster</td>
+</tr>
+<tr class="odd">
+<td><code>tidy()</code></td>
+<td>Multi-linje summary - (centroid koordinater)</td>
+</tr>
+</tbody>
+</table>
+<p>For at lave et plot af clusters kan det især være nyttigt at benytte <code>augment</code>. Her kan man se, at vi har fået en kolonne, der hedder <code>.cluster</code> med i den oprindelige dataramme (jeg flyttede kolonnen til første plads i nedenstående kode, så man kan se den i outputtet af kursusnoterne).</p>
+<div class="sourceCode" id="cb622"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb622-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb622-1" tabindex="-1"></a>kc1 <span class="ot">&lt;-</span> <span class="fu">augment</span>(kclust, penguins) <span class="co">#clustering = første plads, data = anden plads</span></span>
+<span id="cb622-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb622-2" tabindex="-1"></a>kc1 <span class="sc">%&gt;%</span> <span class="fu">select</span>(.cluster,<span class="fu">all_of</span>(<span class="fu">names</span>(penguins)))</span></code></pre></div>
+<pre><code>## # A tibble: 333 × 9
+##    .cluster species island    bill_length_mm bill_depth_mm flipper_length_mm
+##    &lt;fct&gt;    &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;
+##  1 1        Adelie  Torgersen           39.1          18.7               181
+##  2 1        Adelie  Torgersen           39.5          17.4               186
+##  3 1        Adelie  Torgersen           40.3          18                 195
+##  4 1        Adelie  Torgersen           36.7          19.3               193
+##  5 1        Adelie  Torgersen           39.3          20.6               190
+##  6 1        Adelie  Torgersen           38.9          17.8               181
+##  7 1        Adelie  Torgersen           39.2          19.6               195
+##  8 1        Adelie  Torgersen           41.1          17.6               182
+##  9 1        Adelie  Torgersen           38.6          21.2               191
+## 10 1        Adelie  Torgersen           34.6          21.1               198
+## # ℹ 323 more rows
+## # ℹ 3 more variables: body_mass_g &lt;int&gt;, sex &lt;fct&gt;, year &lt;fct&gt;</code></pre>
+<p>Nu benytter vi <code>kc1</code> til at lave et plot. Her giver jeg en farve efter <code>.cluster</code> og form efter <code>species</code>, så vi kan sammenligne vores beregnede clusters med de tre forskellige arter. Bemærk her, at jeg kun har to variabler i plottet, men der er faktisk fire variabler, som blev brugt til at lave clusters med funktionen <code>kmeans</code>. En anden måde er at plotte de første to principal components i stedet for to af de fire variabler - det beskæftiger vi os med næste gang.</p>
+<div class="sourceCode" id="cb624"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb624-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb624-1" tabindex="-1"></a><span class="fu">ggplot</span>(kc1, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">scale</span>(bill_length_mm), </span>
+<span id="cb624-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb624-2" tabindex="-1"></a>                <span class="at">y =</span> <span class="fu">scale</span>(bill_depth_mm))) <span class="sc">+</span> </span>
+<span id="cb624-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb624-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> .cluster, <span class="at">shape =</span> species)) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-457-1.png" alt="" width="480" /></p>
+<p>Vi kan også f.eks. optælle, hvor mange af de tre arter vi får i hver af vores tre clusters, hvor vi kan se, at <code>Adelie</code> og <code>Chinstrap</code> er blevet mere blandet mellem to af de tre clusters end <code>Gentoo</code>.</p>
+<div class="sourceCode" id="cb625"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb625-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb625-1" tabindex="-1"></a>kc1 <span class="sc">%&gt;%</span> <span class="fu">count</span>(.cluster, species)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 3
+##   .cluster species       n
+##   &lt;fct&gt;    &lt;fct&gt;     &lt;int&gt;
+## 1 1        Adelie      139
+## 2 1        Chinstrap     5
+## 3 2        Gentoo      119
+## 4 3        Adelie        7
+## 5 3        Chinstrap    63</code></pre>
+</div>
+<div id="plotcentroids" class="section level3 hasAnchor" number="10.2.5">
+<h3><span class="header-section-number">10.2.5</span> Plot cluster centroids<a href="clustering.html?v=1ed786c4e7f0.html#plotcentroids" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Næste skridt er at se på resultatet af funktionen <code>tidy()</code> fra <code>broom</code>-pakken. Her har vi fået en overskuelig dataramme med middelværdierne (centroids) for de tre clusters over de fire variabler, som blev brugt i beregningerne.</p>
+<div class="sourceCode" id="cb627"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb627-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb627-1" tabindex="-1"></a>kclust_tidy <span class="ot">&lt;-</span> kclust <span class="sc">%&gt;%</span> <span class="fu">tidy</span>()</span>
+<span id="cb627-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb627-2" tabindex="-1"></a>kclust_tidy</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 7
+##   bill_length_mm bill_depth_mm flipper_length_mm body_mass_g  size withinss
+##            &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt; &lt;int&gt;    &lt;dbl&gt;
+## 1         -0.973         0.541            -0.811      -0.681   144    152. 
+## 2          0.654        -1.10              1.16        1.10    119    139. 
+## 3          0.891         0.759            -0.304      -0.469    70     79.0
+## # ℹ 1 more variable: cluster &lt;fct&gt;</code></pre>
+<p>Herefter benytter jeg <code>kclust_tidy</code> som et ekstra datasæt i ovenstående plot, men indenfor en anden <code>geom_point()</code> for at tilføje en <code>x</code>-form i midten af de tre clusters - se de følgende tre punkter, der forklarer nogle detaljer i koden:</p>
+<ul>
+<li>Jeg bruger funktionen <code>scale()</code> på <code>bill_length_mm</code> og <code>bill_depth_mm</code>, fordi mine centroids, som også skal med i plottet, blev beregnet på skalerede data.</li>
+<li>Jeg behøver ikke at anvende <code>scale()</code> på mine centroids lagret i <code>kclust_tidy</code>, så jeg angiver bare akser-variablerne i <code>aes()</code> uden at anvende <code>scale()</code>.</li>
+<li>Jeg har brugt <code>color</code> og <code>shape</code> som lokale aesthetics i den første <code>geom_point()</code> her, da de ikke eksisterer som kolonner i <code>kclust_tidy</code>.</li>
+</ul>
+<div class="sourceCode" id="cb629"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb629-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-1" tabindex="-1"></a><span class="fu">ggplot</span>(kc1, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">scale</span>(bill_length_mm), <span class="co"># skal skalere de oprindelige data</span></span>
+<span id="cb629-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-2" tabindex="-1"></a>                <span class="at">y =</span> <span class="fu">scale</span>(bill_depth_mm))) <span class="sc">+</span> </span>
+<span id="cb629-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> .cluster, <span class="at">shape =</span> species)) <span class="sc">+</span></span>
+<span id="cb629-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> kclust_tidy, </span>
+<span id="cb629-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-5" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="co"># behøver ikke at skalere igen</span></span>
+<span id="cb629-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-6" tabindex="-1"></a>                 <span class="at">y =</span> bill_depth_mm),</span>
+<span id="cb629-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-7" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">10</span>, <span class="at">shape =</span> <span class="st">&quot;x&quot;</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb629-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb629-8" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-460-1.png" alt="" width="480" /></p>
+<p>Vi kan se, at vores clusters ikke præcist fanger de samme tre grupper, som variablen <code>species</code> - der er forskelle. Det kan være, at vi også har fanget nogle oplysninger om fx den ø, pingvinerne bor på, eller deres køn.</p>
+</div>
+</div>
+<div id="kmeans-hvor-mange-clusters" class="section level2 hasAnchor" number="10.3">
+<h2><span class="header-section-number">10.3</span> Kmeans: hvor mange clusters?<a href="clustering.html?v=1ed786c4e7f0.html#kmeans-hvor-mange-clusters" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Vi gættede på 3 clusters i den ovenstående analyse (da vi havde oplysninger om arter i forvejen), men det kunne godt være, at et andet antal clusters passer bedre til datasættet. Vi kan beregne flere clusterings og angive forskellige antal clusters, og dernæst bruge resultaterne fra disse til at træffe en beslutning om, hvor mange clusters vi vil angive i vores endelige clustering.</p>
+<p>Det er vigtigt at kunne finde frem til et passende antal clusters:</p>
+<ul>
+<li>For mange clusters kan resultere i overfitting, hvor vi har for mange til at fortolke eller give mening.</li>
+<li>For få kan betyde, at vi overser indsigter i strukturen eller vigtige tendenser i datasættet.</li>
+</ul>
+<div id="clustering-broom-output" class="section level3 hasAnchor" number="10.3.1">
+<h3><span class="header-section-number">10.3.1</span> Få Broom output for forskellige antal clusters<a href="clustering.html?v=1ed786c4e7f0.html#clustering-broom-output" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>I det følgende laver jeg en brugerdefineret funktion, der laver en clustering på datasættet <code>penguins_scaled</code>, og hvor jeg angiver, at antallet af beregnede clusters skal være <code>.x</code>, der er et heltal (fx 1,3,99 osv.). Bemærk derfor, at selve data er den samme hver gang jeg anvender funktionen - det er bare antallet af clusters jeg beregner, der kan variere.</p>
+<div class="sourceCode" id="cb630"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb630-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb630-1" tabindex="-1"></a>my_func <span class="ot">&lt;-</span> <span class="er">~</span><span class="fu">kmeans</span>(penguins_scaled,<span class="at">centers =</span> .x)</span></code></pre></div>
+<p>Dernæst laver jeg en <code>tibble</code> med variablen <code>k</code>, som indeholder heltal fra 1 op til 9. Når jeg anvender funktionen <code>map</code> på kolonnen <code>k</code> med ovenstående funktion <code>my_func</code>, svarer det til, at jeg anvender <code>kmeans</code> ni gange, med antal clusters fra 1 til 9. Jeg gemmer clustering resultaterne i en kolonne kaldet <code>kclust</code>, og så anvender jeg <code>tidy</code>, <code>glance</code> og <code>augment</code> til at få de forskellige outputter fra mine clusterings.</p>
+<div class="sourceCode" id="cb631"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb631-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-1" tabindex="-1"></a>kclusts <span class="ot">&lt;-</span> </span>
+<span id="cb631-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-2" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">k =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb631-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-3" tabindex="-1"></a>  <span class="fu">mutate</span>( <span class="at">kclust =</span> <span class="fu">map</span>(k, my_func),</span>
+<span id="cb631-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-4" tabindex="-1"></a>          <span class="at">tidied =</span> <span class="fu">map</span>(kclust, tidy),</span>
+<span id="cb631-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-5" tabindex="-1"></a>          <span class="at">glanced =</span> <span class="fu">map</span>(kclust, glance),</span>
+<span id="cb631-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-6" tabindex="-1"></a>          <span class="at">augmented =</span> <span class="fu">map</span>(kclust, <span class="sc">~</span>.x <span class="sc">%&gt;%</span> <span class="fu">augment</span>(penguins))</span>
+<span id="cb631-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb631-7" tabindex="-1"></a>        )</span></code></pre></div>
+<p>Husk, at for at få frem resultaterne i de forskellige formater fra <code>tidy</code>,<code>glance</code> og <code>augment</code>, er vi nødt til at anvende funktionen <code>unnest()</code> - her gemmer jeg resultaterne i tre nye dataframes, som vi kan referere til efterfølgende:</p>
+<div class="sourceCode" id="cb632"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb632-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb632-1" tabindex="-1"></a>kclusts_tidy    <span class="ot">&lt;-</span> kclusts <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(tidied)</span>
+<span id="cb632-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb632-2" tabindex="-1"></a>kclusts_augment <span class="ot">&lt;-</span> kclusts <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(augmented)</span>
+<span id="cb632-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb632-3" tabindex="-1"></a>kclusts_glance <span class="ot">&lt;-</span> kclusts <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(glanced)</span></code></pre></div>
+</div>
+<div id="clustering-elbow-plot" class="section level3 hasAnchor" number="10.3.2">
+<h3><span class="header-section-number">10.3.2</span> Elbow plot (glance)<a href="clustering.html?v=1ed786c4e7f0.html#clustering-elbow-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi bruger <code>tot.withinss</code> fra outputtet fra <code>glance()</code> (dataframen <code>kclusts_glance</code>). Det giver målinger for den totale afstand af observationerne fra deres nærmeste centroid (within sum of squares).</p>
+<div class="sourceCode" id="cb633"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb633-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb633-1" tabindex="-1"></a>kclusts_glance</span></code></pre></div>
+<pre><code>## # A tibble: 9 × 8
+##       k kclust   tidied           totss tot.withinss betweenss  iter augmented
+##   &lt;int&gt; &lt;list&gt;   &lt;list&gt;           &lt;dbl&gt;        &lt;dbl&gt;     &lt;dbl&gt; &lt;int&gt; &lt;list&gt;   
+## 1     1 &lt;kmeans&gt; &lt;tibble [1 × 7]&gt; 1328.        1328.  6.14e-12     1 &lt;tibble&gt; 
+## 2     2 &lt;kmeans&gt; &lt;tibble [2 × 7]&gt; 1328.         551.  7.77e+ 2     1 &lt;tibble&gt; 
+## 3     3 &lt;kmeans&gt; &lt;tibble [3 × 7]&gt; 1328.         370.  9.58e+ 2     3 &lt;tibble&gt; 
+## 4     4 &lt;kmeans&gt; &lt;tibble [4 × 7]&gt; 1328.         304.  1.02e+ 3     3 &lt;tibble&gt; 
+## 5     5 &lt;kmeans&gt; &lt;tibble [5 × 7]&gt; 1328.         276.  1.05e+ 3     3 &lt;tibble&gt; 
+## 6     6 &lt;kmeans&gt; &lt;tibble [6 × 7]&gt; 1328.         211.  1.12e+ 3     3 &lt;tibble&gt; 
+## 7     7 &lt;kmeans&gt; &lt;tibble [7 × 7]&gt; 1328.         184.  1.14e+ 3     3 &lt;tibble&gt; 
+## 8     8 &lt;kmeans&gt; &lt;tibble [8 × 7]&gt; 1328.         166.  1.16e+ 3     3 &lt;tibble&gt; 
+## 9     9 &lt;kmeans&gt; &lt;tibble [9 × 7]&gt; 1328.         190.  1.14e+ 3     3 &lt;tibble&gt;</code></pre>
+<p>Jo flere clusters, jo mindre er statistikken <code>tot.withinss</code> typisk, men vi kan se i det følgende plot, at efter 2 eller 3 clusters, er der ikke meget gevinst ved at bruge flere clusters. Derfor vælger man ofte enten 2 eller 3. Dette plot kaldes ofte for en ‘elbow’ plot - man vælger det antal, der ligger på ‘elbuen’, hvor der ikke er meget gevinst ved at inkludere flere clusters i datasættet (men det er selvfølgelig meget subjektivt, hvilket tal man vælger til sidst).</p>
+<div class="sourceCode" id="cb635"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb635-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb635-1" tabindex="-1"></a>kclusts_glance <span class="sc">%&gt;%</span> </span>
+<span id="cb635-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb635-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> k, <span class="at">y =</span> tot.withinss)) <span class="sc">+</span> </span>
+<span id="cb635-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb635-3" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span> </span>
+<span id="cb635-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb635-4" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb635-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb635-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-465-1.png" alt="" width="480" /></p>
+</div>
+<div id="automatisk-beslutning-med-pakken-nbclust" class="section level3 hasAnchor" number="10.3.3">
+<h3><span class="header-section-number">10.3.3</span> Automatisk beslutning med pakken <code>NbClust</code><a href="clustering.html?v=1ed786c4e7f0.html#automatisk-beslutning-med-pakken-nbclust" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Man kan også overveje at prøve noget mere automatisk. For eksempel, pakken <code>NbClust</code> laver 30 forskellige clustering-algoritmer på datasættet for antal clusters fra 2 op til 9, og for hver af disse tages en beslutning om det bedste antal clusters. Man kan således se, hvilket antal clusters der blev valgt flest gange af de forskellige algoritmer.</p>
+<div class="sourceCode" id="cb636"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb636-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-1" tabindex="-1"></a><span class="fu">library</span>(NbClust)</span>
+<span id="cb636-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">24</span>) <span class="co">#fordi outputtet fra NbClust har indbygget tilfældighed</span></span>
+<span id="cb636-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-3" tabindex="-1"></a>cluster_30_indexes <span class="ot">&lt;-</span> <span class="fu">NbClust</span>(<span class="at">data =</span> penguins_scaled, </span>
+<span id="cb636-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-4" tabindex="-1"></a>                              <span class="at">distance =</span> <span class="st">&quot;euclidean&quot;</span>, </span>
+<span id="cb636-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-5" tabindex="-1"></a>                              <span class="at">min.nc =</span> <span class="dv">2</span>, </span>
+<span id="cb636-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-6" tabindex="-1"></a>                              <span class="at">max.nc =</span> <span class="dv">9</span>, </span>
+<span id="cb636-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb636-7" tabindex="-1"></a>                              <span class="at">method =</span> <span class="st">&quot;complete&quot;</span>)</span></code></pre></div>
+<p>Som det ses nedenfor, er enten 2 eller 3 clusters optimalt, hvilket stemmer overens med ‘elbow’ plot-metoden.</p>
+<div class="sourceCode" id="cb637"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb637-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-1" tabindex="-1"></a><span class="fu">as_tibble</span>(cluster_30_indexes<span class="sc">$</span>Best.nc[<span class="dv">1</span>,]) <span class="sc">%&gt;%</span></span>
+<span id="cb637-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span><span class="fu">factor</span>(value))) <span class="sc">+</span> </span>
+<span id="cb637-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-3" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">&quot;count&quot;</span>,<span class="at">fill=</span><span class="st">&quot;blue&quot;</span>) <span class="sc">+</span> </span>
+<span id="cb637-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-4" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;Antal clusters&quot;</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">&quot;Antal clustering-algoritmer der vælger dette antal&quot;</span>) <span class="sc">+</span></span>
+<span id="cb637-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-5" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb637-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb637-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-467-1.png" alt="" width="384" /></p>
+</div>
+<div id="visualisering-af-de-forskellige-antal-clusters-augment" class="section level3 hasAnchor" number="10.3.4">
+<h3><span class="header-section-number">10.3.4</span> Visualisering af de forskellige antal clusters (augment)<a href="clustering.html?v=1ed786c4e7f0.html#visualisering-af-de-forskellige-antal-clusters-augment" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vi kan også visualisere, hvordan de forskellige antal clusters tager sig ud. Her kan vi bruge vores resultater fra <code>augment</code>-funktionen (<code>kclusts_augment</code>), som indeholder tilknytningerne af observationerne til clusters for hver af de ni clusterings. Bemærk, at <code>kclusts_augment</code> har 2997 observationer. Dette svarer til 9 (antal clusterings) x 333 (antal observationer i <code>penguins</code>), fordi vi har brugt <code>unnest</code> til at samle alle resultaterne.</p>
+<div class="sourceCode" id="cb638"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb638-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb638-1" tabindex="-1"></a>kclusts_augment <span class="sc">%&gt;%</span> <span class="fu">glimpse</span>()</span></code></pre></div>
+<pre><code>## Rows: 2,997
+## Columns: 13
+## $ k                 &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
+## $ kclust            &lt;list&gt; [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,…
+## $ tidied            &lt;list&gt; [&lt;tbl_df[1 x 7]&gt;], [&lt;tbl_df[1 x 7]&gt;], [&lt;tbl_df[1 x …
+## $ glanced           &lt;list&gt; [&lt;tbl_df[1 x 4]&gt;], [&lt;tbl_df[1 x 4]&gt;], [&lt;tbl_df[1 x …
+## $ species           &lt;fct&gt; Adelie, Adelie, Adelie, Adelie, Adelie, Adelie, Adel…
+## $ island            &lt;fct&gt; Torgersen, Torgersen, Torgersen, Torgersen, Torgerse…
+## $ bill_length_mm    &lt;dbl&gt; 39.1, 39.5, 40.3, 36.7, 39.3, 38.9, 39.2, 41.1, 38.6…
+## $ bill_depth_mm     &lt;dbl&gt; 18.7, 17.4, 18.0, 19.3, 20.6, 17.8, 19.6, 17.6, 21.2…
+## $ flipper_length_mm &lt;int&gt; 181, 186, 195, 193, 190, 181, 195, 182, 191, 198, 18…
+## $ body_mass_g       &lt;int&gt; 3750, 3800, 3250, 3450, 3650, 3625, 4675, 3200, 3800…
+## $ sex               &lt;fct&gt; male, female, female, female, male, female, male, fe…
+## $ year              &lt;fct&gt; 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007…
+## $ .cluster          &lt;fct&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…</code></pre>
+<p>I den følgende kode laver jeg et plot af <code>flipper_length_mm</code> mod <code>bill_length_mm</code> og anvender <code>facet_wrap</code>, så hver clustering får sit eget plot (så der er 333 observationer pr. plot).</p>
+<div class="sourceCode" id="cb640"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb640-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb640-1" tabindex="-1"></a>kclusts_augment <span class="sc">%&gt;%</span> </span>
+<span id="cb640-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb640-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> bill_length_mm, <span class="at">colour=</span>.cluster)) <span class="sc">+</span></span>
+<span id="cb640-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb640-3" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape=</span><span class="fu">factor</span>(species)), <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span> </span>
+<span id="cb640-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb640-4" tabindex="-1"></a>        <span class="fu">facet_wrap</span>(<span class="sc">~</span> k) <span class="sc">+</span> </span>
+<span id="cb640-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb640-5" tabindex="-1"></a>        <span class="fu">theme_bw</span>() </span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-469-1.png" alt="" width="480" /></p>
+<p>Vi kan nemt inddrage <code>kclusts_tidy()</code> og lave “X”-mærker ved blot at tilføje en ekstra <code>geom_point</code> og specificere <code>kclusts_tidy</code>. Først anvender jeg funktionen <code>rename</code>, så variablen <code>cluster</code> fra <code>kclusts_tidy</code> matcher <code>.cluster</code> fra <code>kclusts_augment</code>.</p>
+<!-- Husk også at da `scale()` blev brugt til at lave clustering, skal man plotter `scale(flipper_length_mm)` og `scale(bill_length_mm)` på plottet, men `aes(x=flipper_length_mm,y=bill_length_mm)` lokalt, fordi jeg behøver ikke at anvende `scale()` igen på min centroids. -->
+<div class="sourceCode" id="cb641"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb641-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-1" tabindex="-1"></a>kclusts_tidy <span class="ot">&lt;-</span> kclusts_tidy <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">.cluster=</span>cluster)</span>
+<span id="cb641-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-2" tabindex="-1"></a></span>
+<span id="cb641-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-3" tabindex="-1"></a>kclusts_augment <span class="sc">%&gt;%</span> </span>
+<span id="cb641-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-4" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">scale</span>(flipper_length_mm), <span class="at">y =</span> <span class="fu">scale</span>(bill_length_mm),<span class="at">colour=</span>.cluster)) <span class="sc">+</span> <span class="co">#scale here</span></span>
+<span id="cb641-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-5" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape=</span><span class="fu">factor</span>(species)), <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span> </span>
+<span id="cb641-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-6" tabindex="-1"></a>        <span class="fu">facet_wrap</span>(<span class="sc">~</span> k) <span class="sc">+</span> </span>
+<span id="cb641-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-7" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> kclusts_tidy,</span>
+<span id="cb641-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-8" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">x=</span>flipper_length_mm,<span class="at">y=</span>bill_length_mm), <span class="co">#already based on scaled data, so don&#39;t scale</span></span>
+<span id="cb641-9"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-9" tabindex="-1"></a>                   <span class="at">size =</span> <span class="dv">10</span>, <span class="at">shape =</span> <span class="st">&quot;x&quot;</span>,<span class="at">col=</span><span class="st">&quot;black&quot;</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb641-10"><a href="clustering.html?v=1ed786c4e7f0.html#cb641-10" tabindex="-1"></a>        <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-470-1.png" alt="" width="480" /></p>
+<p>Vi kan forsøge at kigge endnu dybere ind i resultaterne - her introducerer jeg <code>sex</code> som en ekstra variabel i plottet. Husk, at variablen <code>sex</code> ikke blev brugt i vores k-means clustering, men det kan være, at der er nogle aspekter ved de fire variabler, som kan fortælle os noget om kønnet på pingvinerne. For at spare plads, har jeg kun vist antallet af clusters fra 2 til 5.</p>
+<div class="sourceCode" id="cb642"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb642-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-1" tabindex="-1"></a>kclusts_augment <span class="sc">%&gt;%</span> <span class="fu">filter</span>(k <span class="sc">%in%</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb642-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">scale</span>(flipper_length_mm), <span class="at">y =</span> <span class="fu">scale</span>(bill_length_mm),<span class="at">colour=</span>.cluster)) <span class="sc">+</span></span>
+<span id="cb642-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-3" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape=</span><span class="fu">factor</span>(species)), <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span> </span>
+<span id="cb642-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-4" tabindex="-1"></a>        <span class="fu">facet_grid</span>(sex <span class="sc">~</span> k) <span class="sc">+</span> </span>
+<span id="cb642-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-5" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="at">data =</span> kclusts_tidy <span class="sc">%&gt;%</span> <span class="fu">filter</span>(k <span class="sc">%in%</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>),</span>
+<span id="cb642-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-6" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm,</span>
+<span id="cb642-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-7" tabindex="-1"></a>                       <span class="at">y =</span> bill_length_mm), </span>
+<span id="cb642-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-8" tabindex="-1"></a>                   <span class="at">size =</span> <span class="dv">10</span>, <span class="at">shape =</span> <span class="st">&quot;x&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;black&quot;</span>,<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb642-9"><a href="clustering.html?v=1ed786c4e7f0.html#cb642-9" tabindex="-1"></a>        <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-471-1.png" alt="" width="960" /></p>
+</div>
+<div id="clustering-nest-map" class="section level3 hasAnchor" number="10.3.5">
+<h3><span class="header-section-number">10.3.5</span> Nest/map-ramme fra sidste gang<a href="clustering.html?v=1ed786c4e7f0.html#clustering-nest-map" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Som en sidste bemærkning med k-means, kan man også lave en clustering for hver af de tre arter separat. I det følgende opretter jeg en nested dataframe, som indeholder tre datasæt (<code>penguins</code> opdelt efter variablen <code>species</code>), og jeg anvender den brugerdefinerede funktion <code>scale_me</code> til at udvælge de numeriske variabler og anvende <code>scale()</code> på hvert datasæt.</p>
+<div class="sourceCode" id="cb643"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb643-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-1" tabindex="-1"></a>scale_me <span class="ot">&lt;-</span> <span class="er">~</span>.x <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">where</span>(is.numeric)) <span class="sc">%&gt;%</span> scale</span>
+<span id="cb643-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-2" tabindex="-1"></a></span>
+<span id="cb643-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-3" tabindex="-1"></a>penguins_nest <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> </span>
+<span id="cb643-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-4" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb643-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-5" tabindex="-1"></a>  <span class="fu">nest</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb643-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb643-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">&quot;data_scaled&quot;</span> <span class="ot">=</span> <span class="fu">map</span>(data, scale_me))</span></code></pre></div>
+<p>Dernæst laver jeg en brugerdefineret funktion til at lave en clustering på datasættet <code>.x</code>, og angiver at antallet af clusters skal være 3. Bemærk, at i den ovenstående sektion varierede vi antallet af clusters (indstilling <code>centers</code>), men her fastlægger vi antallet af clusters og varierer i stedet selve datasættet.</p>
+<div class="sourceCode" id="cb644"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb644-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb644-1" tabindex="-1"></a>cluster_me <span class="ot">&lt;-</span> <span class="er">~</span>.x <span class="sc">%&gt;%</span> <span class="fu">kmeans</span>(<span class="at">centers=</span><span class="dv">3</span>)</span></code></pre></div>
+<p>Jeg anvender <code>cluster_me</code> på mine skalerede datasæt, og anvender derefter <code>glance</code>, <code>augment</code> og <code>tidy</code> på clustering-resultaterne ligesom tidligere (bemærk brugen af <code>map</code> til at <code>augment</code> de opdelte datasæt).</p>
+<div class="sourceCode" id="cb645"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb645-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-1" tabindex="-1"></a>penguins_nest <span class="ot">&lt;-</span> penguins_nest <span class="sc">%&gt;%</span> </span>
+<span id="cb645-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">clusters =</span> <span class="fu">map</span>(data_scaled,cluster_me),</span>
+<span id="cb645-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-3" tabindex="-1"></a>         <span class="at">clusters_glance =</span> <span class="fu">map</span>(clusters,glance),</span>
+<span id="cb645-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-4" tabindex="-1"></a>         <span class="at">clusters_augment =</span> <span class="fu">map2</span>(clusters,data_scaled,<span class="sc">~</span>.x <span class="sc">%&gt;%</span> <span class="fu">augment</span>(.y)), <span class="co">#I augment the scaled data so the correct scaling (based on individual datasets) appears in the next plot</span></span>
+<span id="cb645-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-5" tabindex="-1"></a>         <span class="at">clusters_tidy =</span> <span class="fu">map</span>(clusters,tidy))</span>
+<span id="cb645-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-6" tabindex="-1"></a></span>
+<span id="cb645-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-7" tabindex="-1"></a>nested_clusters_augment <span class="ot">&lt;-</span> penguins_nest <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(clusters_augment)</span>
+<span id="cb645-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb645-8" tabindex="-1"></a>nested_clusters_tidy <span class="ot">&lt;-</span> penguins_nest <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(clusters_tidy)</span></code></pre></div>
+<p>Til sidste laver jeg en plot af resultaterne:</p>
+<div class="sourceCode" id="cb646"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb646-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-1" tabindex="-1"></a>nested_clusters_augment <span class="sc">%&gt;%</span> </span>
+<span id="cb646-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>bill_length_mm,<span class="at">y=</span>flipper_length_mm,<span class="at">colour=</span>.cluster)) <span class="sc">+</span> <span class="co">#data already scaled</span></span>
+<span id="cb646-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-3" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb646-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-4" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="sc">~</span>species) <span class="sc">+</span> </span>
+<span id="cb646-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-5" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data=</span>nested_clusters_tidy,</span>
+<span id="cb646-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-6" tabindex="-1"></a>             <span class="at">shape=</span><span class="st">&quot;X&quot;</span>,<span class="at">colour=</span><span class="st">&quot;black&quot;</span>,</span>
+<span id="cb646-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-7" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb646-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb646-8" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-475-1.png" alt="" width="480" /></p>
+</div>
+</div>
+<div id="clustering-hierarkisk" class="section level2 hasAnchor" number="10.4">
+<h2><span class="header-section-number">10.4</span> Metode 2: Hierarchical clustering<a href="clustering.html?v=1ed786c4e7f0.html#clustering-hierarkisk" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>K-means er en meget populær metode til at lave clustering, men der findes mange andre metoder, fx hierarkisk clustering. Vi skifter over til <code>mtcars</code>, og ligesom med <code>kmeans</code> skal vi først anvende <code>scale</code> på de numeriske kolonner i dataene.</p>
+<div class="sourceCode" id="cb647"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb647-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb647-1" tabindex="-1"></a>mtcars_scaled <span class="ot">&lt;-</span> mtcars <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">where</span>(is.numeric)) <span class="sc">%&gt;%</span> <span class="fu">scale</span>()</span></code></pre></div>
+<p>I modsætning til k-means skal man først beregne afstanden mellem alle observationerne i dataene for at lave hierarkisk clustering. Det gør man med funktionen <code>dist()</code> (som bruger den euklidiske afstand som standard):</p>
+<div class="sourceCode" id="cb648"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb648-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb648-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">dist</span>(mtcars_scaled)</span></code></pre></div>
+<p>For at lave en hierarkisk clustering anvender man funktionen <code>hclust()</code>. Metoden <code>complete</code> er standard, men man kan afprøve andre metoder (der er ikke en fast regel for, hvilken metode man skal bruge).</p>
+<div class="sourceCode" id="cb649"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb649-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb649-1" tabindex="-1"></a>mtcars_hc <span class="ot">&lt;-</span> <span class="fu">hclust</span>(d, <span class="at">method =</span> <span class="st">&quot;complete&quot;</span> )</span>
+<span id="cb649-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb649-2" tabindex="-1"></a><span class="co"># Metoder: &quot;average&quot;, &quot;single&quot;, &quot;complete&quot;, &quot;ward.D&quot;</span></span></code></pre></div>
+<p>I det følgende arbejder vi lidt med <code>mtcars_hc</code> for at få nogle clusters frem, og for at lave et plot.</p>
+<div id="vælge-ønsket-antal-clusters" class="section level3 hasAnchor" number="10.4.1">
+<h3><span class="header-section-number">10.4.1</span> Vælge ønsket antal clusters<a href="clustering.html?v=1ed786c4e7f0.html#v%C3%A6lge-%C3%B8nsket-antal-clusters" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Funktionen <code>cutree</code> anvendes til at få clusters fra resultaterne af funktionen <code>hclust</code>. For eksempel, hvis man gerne vil have 4 clusters, bruger man <code>k = 4</code>. Jeg specificerer <code>order_clusters_as_data = FALSE</code> for at få clusters i den rækkefølge, som passer til det plot (dendrogram) vi laver (bemærk at man skal have pakken <code>dendextend</code> installeret for at få det til at fungere).</p>
+<div class="sourceCode" id="cb650"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb650-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb650-1" tabindex="-1"></a><span class="fu">library</span>(dendextend)</span>
+<span id="cb650-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb650-2" tabindex="-1"></a></span>
+<span id="cb650-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb650-3" tabindex="-1"></a>clusters <span class="ot">&lt;-</span> <span class="fu">cutree</span>(mtcars_hc, <span class="at">k =</span> <span class="dv">4</span>, <span class="at">order_clusters_as_data =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<p>Hvis du vil tilføje klyngenumrene som en kolonne i det datasæt, du brugte til at beregne afstandene, kan du bruge <code>stats::cutree()</code>. Den returnerer klyngenumrene i samme rækkefølge som rækkerne i datasættet.</p>
+<p>Her laver jeg et overblik over, hvor mange observationer fra <code>mtcars</code> der er i hver cluster:</p>
+<div class="sourceCode" id="cb651"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb651-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb651-1" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">&quot;cluster&quot;</span><span class="ot">=</span>clusters) <span class="sc">%&gt;%</span> </span>
+<span id="cb651-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb651-2" tabindex="-1"></a>  <span class="fu">group_by</span>(cluster) <span class="sc">%&gt;%</span> </span>
+<span id="cb651-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb651-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">n</span>())</span></code></pre></div>
+<pre><code>FALSE # A tibble: 4 × 2
+FALSE   cluster `n()`
+FALSE     &lt;int&gt; &lt;int&gt;
+FALSE 1       1     7
+FALSE 2       2     8
+FALSE 3       3    12
+FALSE 4       4     5</code></pre>
+<p>Ligesom k-means kan vi også visualiser klyngerne i et simpelt punkt plot:</p>
+<div class="sourceCode" id="cb653"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb653-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-1" tabindex="-1"></a>mtcars <span class="sc">%&gt;%</span></span>
+<span id="cb653-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">car =</span> <span class="fu">rownames</span>(mtcars),</span>
+<span id="cb653-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-3" tabindex="-1"></a>         <span class="at">cluster =</span> <span class="fu">factor</span>(clusters[car])) <span class="sc">%&gt;%</span></span>
+<span id="cb653-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-4" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> hp, <span class="at">y =</span> mpg, <span class="at">colour =</span> cluster, <span class="at">label =</span> car)) <span class="sc">+</span></span>
+<span id="cb653-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-5" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb653-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-6" tabindex="-1"></a>  ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">seed =</span> <span class="dv">42</span>, <span class="at">max.overlaps =</span> <span class="cn">Inf</span>,</span>
+<span id="cb653-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-7" tabindex="-1"></a>                           <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb653-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Hierarkisk clustering af mtcars (complete linkage, k = 4)&quot;</span>,</span>
+<span id="cb653-9"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-9" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Hestekræfter (hp)&quot;</span>,</span>
+<span id="cb653-10"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-10" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Miles per gallon (mpg)&quot;</span>,</span>
+<span id="cb653-11"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-11" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Klynge&quot;</span>) <span class="sc">+</span></span>
+<span id="cb653-12"><a href="clustering.html?v=1ed786c4e7f0.html#cb653-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-481-1.png" alt="" width="672" /></p>
+</div>
+<div id="clustering-dendrogram" class="section level3 hasAnchor" number="10.4.2">
+<h3><span class="header-section-number">10.4.2</span> Lav et pænt plot af dendrogrammet med ggplot2<a href="clustering.html?v=1ed786c4e7f0.html#clustering-dendrogram" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Først anvender jeg funktionen <code>dendro_data()</code> til at udtrække dendrogrammet fra <code>hclust()</code> resultaterne.</p>
+<div class="sourceCode" id="cb654"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb654-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb654-1" tabindex="-1"></a><span class="fu">library</span>(ggdendro)</span>
+<span id="cb654-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb654-2" tabindex="-1"></a>dend_data <span class="ot">&lt;-</span> <span class="fu">dendro_data</span>(mtcars_hc <span class="sc">%&gt;%</span> as.dendrogram, <span class="at">type =</span> <span class="st">&quot;rectangle&quot;</span>)</span></code></pre></div>
+<p>Vi tilføjer vores clusters, som vi beregnede ovenfor (det er derfor, vi sikrede rækkefølgen af clusters):</p>
+<div class="sourceCode" id="cb655"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb655-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb655-1" tabindex="-1"></a>dend_data<span class="sc">$</span>labels <span class="ot">&lt;-</span> dend_data<span class="sc">$</span>labels <span class="sc">%&gt;%</span> </span>
+<span id="cb655-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb655-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cluster =</span> clusters)</span></code></pre></div>
+<p>Vi benytter <code>dend_data$segments</code> og <code>dend_data$labels</code> til at lave et informativt plot af dataene med <code>ggplot2</code>.</p>
+<div class="sourceCode" id="cb656"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb656-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-1" tabindex="-1"></a><span class="fu">ggplot</span>(dend_data<span class="sc">$</span>segments) <span class="sc">+</span> </span>
+<span id="cb656-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-2" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend)) <span class="sc">+</span></span>
+<span id="cb656-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-3" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb656-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-4" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> dend_data<span class="sc">$</span>labels, </span>
+<span id="cb656-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-5" tabindex="-1"></a>            <span class="fu">aes</span>(x, y, <span class="at">label =</span> label,<span class="at">col=</span><span class="fu">factor</span>(cluster)),</span>
+<span id="cb656-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-6" tabindex="-1"></a>            <span class="at">hjust=</span><span class="dv">1</span>,<span class="at">size=</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb656-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-7" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">10</span>) <span class="sc">+</span> </span>
+<span id="cb656-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb656-8" tabindex="-1"></a>  <span class="fu">theme_dendro</span>()</span></code></pre></div>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-484-1.png" alt="" width="480" /></p>
+<p>Så kan man se, der er fire clusters i dengrammet, og biler der er tætest på hinanden ligner hinanden mest - fk. Merc 280C og Merc 280 må være meget éns, og er som forventet lige ved siden af hinanden i plottet.</p>
+<p>Man kan godt tilpasse ovenstående kode til et andet datasæt - se problemstillinger, men man må også gerne udvide plottet med de forskellige viden vi har om ggplot2.</p>
+</div>
+<div id="afprøve-andre-metoder-på-hierachical-clustering" class="section level3 hasAnchor" number="10.4.3">
+<h3><span class="header-section-number">10.4.3</span> Afprøve andre metoder på hierachical clustering<a href="clustering.html?v=1ed786c4e7f0.html#afpr%C3%B8ve-andre-metoder-p%C3%A5-hierachical-clustering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Ekstra hvis du vil afprøve de fire metoder i <code>hclust</code> - “average”, “single”, “complete” og “ward.D”.</p>
+<p>Vi bruger <code>map()</code> til at gentage samme proces som ovenfor for hver af de fire metoder. Denne gang er det metoden, vi varierer. Vi bruger de samme afstande <code>d</code> hver gang.</p>
+<div class="sourceCode" id="cb657"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb657-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;average&quot;</span>, <span class="st">&quot;single&quot;</span>, <span class="st">&quot;complete&quot;</span>, <span class="st">&quot;ward.D&quot;</span>)</span>
+<span id="cb657-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-2" tabindex="-1"></a></span>
+<span id="cb657-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-3" tabindex="-1"></a>hc_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">method =</span> m) <span class="sc">%&gt;%</span></span>
+<span id="cb657-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-4" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb657-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-5" tabindex="-1"></a>    <span class="at">model =</span> <span class="fu">map</span>(method, <span class="sc">~</span> <span class="fu">hclust</span>(d, <span class="at">method =</span> .x)),</span>
+<span id="cb657-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-6" tabindex="-1"></a>    <span class="at">tree =</span> <span class="fu">map</span>(model, dendro_data),</span>
+<span id="cb657-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-7" tabindex="-1"></a>    <span class="at">branches =</span> <span class="fu">map</span>(tree, <span class="st">&quot;segments&quot;</span>),</span>
+<span id="cb657-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-8" tabindex="-1"></a>    <span class="at">car_labels =</span> <span class="fu">map</span>(tree, <span class="st">&quot;labels&quot;</span>)</span>
+<span id="cb657-9"><a href="clustering.html?v=1ed786c4e7f0.html#cb657-9" tabindex="-1"></a>  )</span></code></pre></div>
+<p>Som ovenfor bruger vi <code>segments</code> til at tegne grenene og <code>labels</code> til at sætte navne på bilerne. Vi pakker de to kolonner ud hver for sig med <code>unnest()</code>, da vi har flere linjestykker end bilnavne i hvert dendrogram.</p>
+<div class="sourceCode" id="cb658"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb658-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb658-1" tabindex="-1"></a>branches <span class="ot">&lt;-</span> hc_results <span class="sc">%&gt;%</span> <span class="fu">select</span>(method, branches) <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(branches)</span>
+<span id="cb658-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb658-2" tabindex="-1"></a>car_labels <span class="ot">&lt;-</span> hc_results <span class="sc">%&gt;%</span> <span class="fu">select</span>(method, car_labels) <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(car_labels)</span></code></pre></div>
+<p>Begge dataframes indeholder nu <code>method</code>, så vi kan bruge <code>facet_wrap()</code> til at få ét dendrogram for hver metode. Med <code>scales = "free_x"</code> får hvert dendrogram sin egen højdeskala, som ligger vandret, fordi vi bruger <code>coord_flip()</code>.</p>
+<div class="sourceCode" id="cb659"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb659-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb659-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-2" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="at">data =</span> branches,</span>
+<span id="cb659-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-3" tabindex="-1"></a>               <span class="fu">aes</span>(x, y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend)) <span class="sc">+</span></span>
+<span id="cb659-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-4" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> car_labels, <span class="fu">aes</span>(x, y, <span class="at">label =</span> label),</span>
+<span id="cb659-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-5" tabindex="-1"></a>            <span class="at">hjust =</span> <span class="fl">1.08</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb659-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-6" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb659-7"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> method, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">&quot;free_x&quot;</span>) <span class="sc">+</span></span>
+<span id="cb659-8"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-8" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.52</span>, <span class="fl">0.05</span>))) <span class="sc">+</span></span>
+<span id="cb659-9"><a href="clustering.html?v=1ed786c4e7f0.html#cb659-9" tabindex="-1"></a>  <span class="fu">theme_dendro</span>()</span></code></pre></div>
+<p><a href="visualisation_2027_files/figure-html/clustering-facets-1.png" target="_blank"><img src="visualisation_2027_files/figure-html/clustering-facets-1.png" alt="Dendrogrammer for de samme 32 biler i mtcars med metoderne average, complete, single og ward.D." width="100%" /></a></p>
+</div>
+</div>
+<div id="problemstillinger-7" class="section level2 hasAnchor" number="10.5">
+<h2><span class="header-section-number">10.5</span> Problemstillinger<a href="clustering.html?v=1ed786c4e7f0.html#problemstillinger-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Problem 1</strong>) Quiz - Clustering</p>
+<hr />
+<p><strong>Problem 2</strong>) <em>Funktionen kmeans</em>. I ovenstående brugte vi <code>mtcars</code> i hierarchical clustering, men lad os se, hvordan det ser ud med <code>k-means</code>. Du er velkommen til at tilpasse min ovenstående kode, som jeg brugte til <code>penguins</code> datasættet:</p>
+<p><strong>a</strong>) Benyt <code>kmeans</code> til at finde 2 clusters i datasættet <code>mtcars</code>:</p>
+<ul>
+<li>Husk at vælge kun de numeriske kolonner og skalér datasættet på forhånd.</li>
+<li>Gem din clustering som <code>my_clusters</code>.</li>
+<li>Hvor mange observationer er der i hver af de to clusters?</li>
+</ul>
+<p><strong>b</strong>) Brug funktionen <code>augment</code> til at forbinde det oprindelige datasæt til dine clusters fra <code>my_clusters</code> (skriv <code>mtcars</code> indenfor funktionen <code>augment</code>).</p>
+<p><strong>c</strong>) Brug dit “augmenterede” datasæt til at lave et scatterplot mellem to af de numeriske variabler (du vælger selv hvilke) i datasættet, og farvelæg dem efter dine beregnede klynger. Da du har knyttet det oprindelige datasæt (som ikke var skaleret) i <code>augment()</code>-funktionen, skal du skalere dine variabler i plottet.</p>
+<p><strong>d</strong>) Tilføj <code>tidy()</code>-funktionen for at få fat i middelværdierne/centroids for hver af de 2 clusters, og tilpas min kode fra notaterne (sektion <a href="clustering.html?v=1ed786c4e7f0.html#plotcentroids">10.2.5</a>) for at tilføje dem til plottet som ‘x’ (husk at din “centers”/centroids er allerede baserede på scaled data så du behøver ikke at anvende scale på deres værdier).</p>
+<hr />
+<p><span id="clustering-problem-3"><strong>Problem 3</strong>)</span> <em>Hierarchical clustering øvelse</em></p>
+<p>Vi laver en analyse af det <code>msleep</code> datasæt. Jeg har lavet oprydningen og scaling for dig:</p>
+<div class="sourceCode" id="cb660"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb660-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb660-1" tabindex="-1"></a><span class="fu">data</span>(msleep)</span>
+<span id="cb660-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb660-2" tabindex="-1"></a>msleep_clean <span class="ot">&lt;-</span> msleep <span class="sc">%&gt;%</span> <span class="fu">select</span>(name,<span class="fu">where</span>(is.numeric)) <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>()</span>
+<span id="cb660-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb660-3" tabindex="-1"></a>msleep_scaled <span class="ot">&lt;-</span> msleep_clean <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="sc">-</span>name) <span class="sc">%&gt;%</span> scale</span>
+<span id="cb660-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb660-4" tabindex="-1"></a><span class="fu">row.names</span>(msleep_scaled) <span class="ot">&lt;-</span> msleep_clean<span class="sc">$</span>name</span></code></pre></div>
+<p>Tilpas min kode fra kursusnotaterne (sektion <a href="clustering.html?v=1ed786c4e7f0.html#clustering-hierarkisk">10.4</a>) til at lave følgende:</p>
+<p><strong>a</strong>) Benyt funktioner <code>dist()</code> og dernæst <code>hclust()</code> på datasættet <code>msleep_scaled</code>.</p>
+<p><strong>b</strong>) Benyt <code>cutree</code> for at finde 5 clusters fra dine <code>hclust</code>-resultater, og kalde det for <code>clusters</code>. Husk at anvende <code>order_clusters_as_data = FALSE</code> så at vi har den korrekt rækkefølge for et plot (<em>OBS man skal installere/indlæse pakken <code>dendextend</code></em>)</p>
+<p><strong>c</strong>) Benyt <code>dendro_data</code> til at udtrække dendrogrammet fra resultaterne og tilføj <code>clusters</code> til <code>dend_data$labels</code> (kopier kode fra <a href="clustering.html?v=1ed786c4e7f0.html#clustering-dendrogram">10.4.2</a>). Match klyngerne efter dyrenavn med <code>clusters[label]</code>.</p>
+<p><strong>d</strong>) Lav et dendrogram med <code>ggplot2</code>. Tilpas koden fra <code>mtcars</code>-eksemplet (sektion <a href="clustering.html?v=1ed786c4e7f0.html#clustering-dendrogram">10.4.2</a>) til <code>msleep</code>.</p>
+<hr />
+<p><span id="clustering-problem-4"><strong>Problem 4)</strong></span></p>
+<p>Inlæs data fra Mayo Clinics forsøg med patienter med primær biliær kolangitis:</p>
+<div class="sourceCode" id="cb661"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb661-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb661-1" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb661-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb661-2" tabindex="-1"></a>  <span class="fu">select</span>(trt, stage, bili, copper, alk.phos, albumin, platelet, protime) <span class="sc">%&gt;%</span></span>
+<span id="cb661-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb661-3" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span></code></pre></div>
+<p>(<a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html">Dokumentation for datasættet</a>)</p>
+<p><strong>a</strong>) Foretag ændringer i datasættet i henhold til følgende instruktioner (og husk at gemme):</p>
+<ul>
+<li><code>trt</code> - anvend <code>recode</code> for at ændre til navne
+<ul>
+<li>1 = D-penicillamin</li>
+<li>2 = Placebo</li>
+</ul></li>
+<li><code>stage</code> - anvend <code>recode</code> for at ændre til navne
+<ul>
+<li>1 = Stadie I</li>
+<li>2 = Stadie II</li>
+<li>3 = Stadie III</li>
+<li>4 = Stadie IV</li>
+</ul></li>
+<li>Anvend <code>map_if</code> til at transformere <code>bili</code> (bilirubin), <code>copper</code> (kobber i urinen) og <code>alk.phos</code> (alkalisk fosfatase) med <code>log</code> (sektion <a href="functional-programming-med-purrr-pakken.html?v=4bac0b5194c3.html#map_if-til-transformering-af-numeriske-variabler">8.6.2</a>). Brug kolonnenavnene til at vælge de tre variabler.</li>
+</ul>
+<p><strong>b</strong>) Udvælg de seks numeriske målinger fra dit datasæt og anvend <code>scale()</code>. Kald dit nye datasæt for <code>pbc_scaled</code>.</p>
+<p><strong>c</strong>) Tilpas min kode fra sektion <a href="clustering.html?v=1ed786c4e7f0.html#clustering-broom-output">10.3.1</a> til at lave 10 clusterings (k=1:10) på <code>pbc_scaled</code> og gem dem i en dataframe, sammen med dine clusteringresultater i “tidy”, “glance” og “augment” form.</p>
+<p><strong>d</strong>) Lav et elbow plot fra dit output fra <code>glance</code> (sektion <a href="clustering.html?v=1ed786c4e7f0.html#clustering-elbow-plot">10.3.2</a>).</p>
+<p><strong>e</strong>) Udvælg clusterings hvor k er fra 2 til 7 fra dit output fra <code>augment</code> og lav scatter plots af de log-transformerede værdier for <code>bili</code> og <code>copper</code>, hvor du:</p>
+<ul>
+<li>Giver farve efter <code>.cluster</code></li>
+<li>Adskiller plots efter <code>k</code></li>
+<li>Prøver dernæst at adskille dine plots yderligere efter <code>trt</code></li>
+</ul>
+<p><strong>f)</strong> Tilpas koden fra <a href="clustering.html?v=1ed786c4e7f0.html#clustering-nest-map">10.3.5</a> til at lave en analyse for “D-penicillamin” og “Placebo” (variablen <code>trt</code>) hver for sig. Skalér de seks målinger inden for hver behandlingsgruppe og angiv 4 clusters i hver analyse.</p>
+<p><strong>g)</strong> Lav et plot af din clustering (adskilt efter variablen <code>trt</code>) og sæt “x” på plottene for at vise dine clustercentroider for <code>bili</code> og <code>copper</code>. Brug de samme skalerede værdier for punkter og centroider inden for hver behandlingsgruppe.</p>
+<p><strong>h</strong>) Lav også en hierarkisk clustering af det samlede datasæt <code>pbc_scaled</code> fra b, og del patienterne i 4 klynger (se afsnit <a href="clustering.html?v=1ed786c4e7f0.html#clustering-hierarkisk">10.4</a>).</p>
+<p><strong>i</strong>) Lav en 4 × 4-tabel, der for hver hierarkisk klynge viser, hvor mange af dens patienter der er i hver af de fire k-means-klynger fra c. Kommentér kort på, hvor ens de to metoder grupperer patienterne.</p>
+<hr />
+<p><strong>Problem 5)</strong> Sammenligning af k-means og hierarchical clustering</p>
+<p>Tag udgangspunkt i eukaryotes ved at indlæse følgende kode:</p>
+<div class="sourceCode" id="cb662"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb662-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb662-1" tabindex="-1"></a>eukaryotes <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;https://www.dropbox.com/s/3u4nuj039itzg8l/eukaryotes.tsv?dl=1&quot;</span>)</span></code></pre></div>
+<pre><code>## Rows: 11508 Columns: 19
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: &quot;\t&quot;
+## chr  (10): organism_name, bioproject_accession, group, subgroup, assembly_ac...
+## dbl   (7): taxid, bioproject_id, size_mb, gc, scaffolds, genes, proteins
+## date  (2): release_date, modify_date
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+<div class="sourceCode" id="cb664"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb664-1"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-1" tabindex="-1"></a>euk <span class="ot">&lt;-</span> eukaryotes <span class="sc">%&gt;%</span> </span>
+<span id="cb664-2"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.numeric)) <span class="sc">%&gt;%</span> </span>
+<span id="cb664-3"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>taxid, <span class="sc">-</span>bioproject_id) <span class="sc">%&gt;%</span> </span>
+<span id="cb664-4"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-4" tabindex="-1"></a>  <span class="fu">drop_na</span>()  <span class="sc">%&gt;%</span></span>
+<span id="cb664-5"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-5" tabindex="-1"></a>  <span class="fu">map_if</span>(is.numeric,log) <span class="sc">%&gt;%</span> <span class="co">#log skala</span></span>
+<span id="cb664-6"><a href="clustering.html?v=1ed786c4e7f0.html#cb664-6" tabindex="-1"></a>  <span class="fu">as_tibble</span>()</span></code></pre></div>
+<p><strong>a</strong>) Lav både k-means og hierarchical clustering for at få en clustering med 4 clusters hver (tilføj dine clustersings som to kolonner til din dataframe, kaldet henholdvis <code>.cluster_km</code> og <code>.cluster_hc</code>).</p>
+<p><strong>b</strong>) Lav følgende plot (dine clusters kan variere pga. tilfældighed)</p>
+<p><img src="visualisation_2027_files/figure-html/unnamed-chunk-498-1.png" alt="" width="480" /></p>
+<p><strong>c</strong>) <strong>Valgfri udfordring</strong>: Brug <code>map</code>-funktionerne med et argument <code>k</code>, så du kan variere antallet af klynger. Beregn kmeans og hierachical klusteringerne for <code>k = 2 : 5</code>, og lav derefter et facet grid plot, der sammenligner resultaterne for både k-means og hierarkisk clustering for hvert valgt <code>k</code>.</p>
+
+</div>
+</div>
+<script src="assets/downloads.js"></script>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="visualisering-af-trends.html?v=a6fcfde21e39.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js?v=c5d1340a9646"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": [
+    ["visualisation_2027.pdf", "Alle kursusnotater (PDF)"]
+  ],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

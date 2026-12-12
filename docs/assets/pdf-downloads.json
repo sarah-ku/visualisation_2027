@@ -42,5 +42,9 @@
   "visualisering-af-trends.html": {
     "path": "pdf/visualisering-af-trends.pdf",
     "title": "Kapitel 9 Visualisering af trends"
+  },
+  "clustering.html": {
+    "path": "pdf/clustering.pdf",
+    "title": "Kapitel 10 Clustering"
   }
 }
